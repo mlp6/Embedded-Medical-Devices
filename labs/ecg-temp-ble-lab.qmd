@@ -274,6 +274,28 @@ ease of interpretation.
 - Testing and analysis technical report will be graded based on presentation,
 completeness, and accuracy.
 
+- Final presentation of device functionality to Dr. Palmeri and answering questions.
+
+### Final Presentation Questions
+
+You will be asked questions during your final presentation that test your
+understanding of the material and your ability to apply it. Below are the types
+of questions you may be asked during your final presentation.
+
+- Review of state diagram and explaination of choises of states, use of
+entry/exit sub-states, transitioning events, etc.
+
+- Review of sequence diagram and explaination of how threads, timers, events,
+work queues, and callbacks interact to implement the functionality of your
+firmware.
+
+- Explain how and where in your code you would change some type of
+  functionality (that Dr. Palmeri chooses) in your firmware.
+
+- Dr. Palmeri will choose a snipped of your code and ask you to explain what it
+does, why it is there, and how it interacts with the rest of your code.
+
+
 ## How to Ask for Help
 
 {{< include _ask_for_help.qmd >}}
