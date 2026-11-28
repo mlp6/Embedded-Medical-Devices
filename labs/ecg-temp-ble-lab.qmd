@@ -128,8 +128,7 @@ than 80°F.  This interrupt should be valid in all other states, except for
 `ERROR`.
 
 - When you press `BUTTON2`, the device should measure "instantaneous" heart
-rate, expected to range from 40-200 BPM, using an ECG signal (ranging from -500
-- 500 mV, note this is bipolar) from the function generator (see video on how to
+rate, expected to range from 40-200 BPM, using an ECG signal (ranging from -500 - 500 mV, note this is bipolar) from the function generator (see [video](../resources/ecg-function-generator.mp4) on how to
 setup the function generator to output an ECG signal).
 
   - Pressing `BUTTON2` during ECG measurements will stop the "live" ECG
