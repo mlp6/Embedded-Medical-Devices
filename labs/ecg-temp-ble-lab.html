@@ -40,7 +40,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-fced259a1985fd972ecb57c7cd45153f.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c6afeb1f8928e9216c68ef3d8ba55faf.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-829b7bc925e76a330eeeee28fba3e8bb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -417,7 +417,10 @@ window.Quarto = {
   <li><a href="#temperature-sensor-measurement" id="toc-temperature-sensor-measurement" class="nav-link" data-scroll-target="#temperature-sensor-measurement">Temperature Sensor Measurement</a></li>
   </ul></li>
   <li><a href="#how-to-generate-an-ecg-signal" id="toc-how-to-generate-an-ecg-signal" class="nav-link" data-scroll-target="#how-to-generate-an-ecg-signal">How to Generate an ECG Signal</a></li>
-  <li><a href="#grading" id="toc-grading" class="nav-link" data-scroll-target="#grading">Grading</a></li>
+  <li><a href="#grading" id="toc-grading" class="nav-link" data-scroll-target="#grading">Grading</a>
+  <ul class="collapse">
+  <li><a href="#final-presentation-questions" id="toc-final-presentation-questions" class="nav-link" data-scroll-target="#final-presentation-questions">Final Presentation Questions</a></li>
+  </ul></li>
   <li><a href="#how-to-ask-for-help" id="toc-how-to-ask-for-help" class="nav-link" data-scroll-target="#how-to-ask-for-help">How to Ask for Help</a></li>
   <li><a href="#what-to-submit" id="toc-what-to-submit" class="nav-link" data-scroll-target="#what-to-submit">What to Submit</a></li>
   <li><a href="#resources" id="toc-resources" class="nav-link" data-scroll-target="#resources">Resources</a>
@@ -557,8 +560,7 @@ Your final firmware must be tagged and pushed to the <code>main</code> branch of
 </ul></li>
 </ul></li>
 <li><p>Implement the a hardware-triggered interrupt from the temperature sensor to trigger the same transition to the <code>SAFETY</code> state if the temperature is greater than 80°F. This interrupt should be valid in all other states, except for <code>ERROR</code>.</p></li>
-<li><p>When you press <code>BUTTON2</code>, the device should measure “instantaneous” heart rate, expected to range from 40-200 BPM, using an ECG signal (ranging from -500</p></li>
-<li><p>500 mV, note this is bipolar) from the function generator (see video on how to setup the function generator to output an ECG signal).</p>
+<li><p>When you press <code>BUTTON2</code>, the device should measure “instantaneous” heart rate, expected to range from 40-200 BPM, using an ECG signal (ranging from -500 - 500 mV, note this is bipolar) from the function generator (see <a href="../resources/ecg-function-generator.mp4">video</a> on how to setup the function generator to output an ECG signal).</p>
 <ul>
 <li><p>Pressing <code>BUTTON2</code> during ECG measurements will stop the “live” ECG measurements.</p></li>
 <li><p>Blink <code>LED2</code> with a 25% duty cycle (<code>ON:OFF</code> time) at the average heart rate you have calculated (updated as often as you feel is appropriate).</p></li>
@@ -658,7 +660,18 @@ Warning
 <li><p>Code organization and coding best practices will be graded.</p></li>
 <li><p>State and sequence diagrams will be graded based on completeness, accuracy and ease of interpretation.</p></li>
 <li><p>Testing and analysis technical report will be graded based on presentation, completeness, and accuracy.</p></li>
+<li><p>Final presentation of device functionality to Dr.&nbsp;Palmeri and answering questions.</p></li>
 </ul>
+<section id="final-presentation-questions" class="level3">
+<h3 class="anchored" data-anchor-id="final-presentation-questions">Final Presentation Questions</h3>
+<p>You will be asked questions during your final presentation that test your understanding of the material and your ability to apply it. Below are the types of questions you may be asked during your final presentation.</p>
+<ul>
+<li><p>Review of state diagram and explaination of choises of states, use of entry/exit sub-states, transitioning events, etc.</p></li>
+<li><p>Review of sequence diagram and explaination of how threads, timers, events, work queues, and callbacks interact to implement the functionality of your firmware.</p></li>
+<li><p>Explain how and where in your code you would change some type of functionality (that Dr.&nbsp;Palmeri chooses) in your firmware.</p></li>
+<li><p>Dr.&nbsp;Palmeri will choose a snipped of your code and ask you to explain what it does, why it is there, and how it interacts with the rest of your code.</p></li>
+</ul>
+</section>
 </section>
 <section id="how-to-ask-for-help" class="level2">
 <h2 class="anchored" data-anchor-id="how-to-ask-for-help">How to Ask for Help</h2>
