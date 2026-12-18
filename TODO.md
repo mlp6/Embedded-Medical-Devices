@@ -18,6 +18,7 @@
 
 ## F27
 
+- [ ] Look into implementing `llms.txt` (https://llmstxt.org/) to help AI agents digest the course content
 - [ ] leverage Nordic MCP server (?) https://docs.nordicsemi.com/r/bundle/nordic-mcp/page/user_guide.html?tocId=l70NzOy9tXgzHxNo_xL_~A
 - [ ] add sequence diagram template to project repo
 - [ ] post `F26` specific project repo
