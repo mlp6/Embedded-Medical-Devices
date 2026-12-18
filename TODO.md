@@ -9,6 +9,7 @@
 - [ ] Update schedule & syllabus
 - [ ] Change late submission policy (tie to attendance)
 - [ ] Update AI policy in syllabus
+- [ ] Add a statement about disability accommodation to syllabus
 - [ ] Setup Canvas
   - [ ] Add TAs and lab staff
   - [ ] Link syllabus
@@ -24,6 +25,9 @@
 - [ ] go straight to SMF (not `switch/case`); states can have logging messages with functionality added later
 - [ ] update Events lecture to give examples of what events could be (elapsed time, button presses, etc.)
 - [ ] Create Jupyter notebooks for each lab with questions to test understanding (or Canvas assignment?)
+- [ ] add use of `i2c` and `shell` tools to sensors lecture
+- [ ] update hex unwrap function to accomodate different bit depths instead of hard-coded value
+- [ ] add jupyter notebook task to setup lab exercise
 
 
 ## Sophie & Amelia Hardware Emulation (Testing)
