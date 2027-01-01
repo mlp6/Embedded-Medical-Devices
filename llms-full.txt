@@ -169,13 +169,13 @@ Any regrading requests need to be made **within one week of grades for a given a
 
 Some assignments will have an opportunity to be resubmitted based on grading feedback at the discretion of Dr. Palmeri.
 
-### Late Policy / SDAO Accomodations
+### Late Policy / SDAO Accommodations
 
-Late submission windows will be available for some assignments and should be used to accomodate acute illness, travel, high workload from other classes and other unforeseen circumstances. When available, this late submission window can be utilized without penalty and without prior approval.
+Late submission windows will be available for some assignments and should be used to accommodate acute illness, travel, high workload from other classes and other unforeseen circumstances. When available, this late submission window can be utilized without penalty and without prior approval.
 
-Students with SDAO accomodations for extended time on assignments can use this extended late submission window for all assignments.
+Students with SDAO accommodations for extended time on assignments can use this extended late submission window for all assignments.
 
-Any assignments submitted after the late submission window will only be accepted for partial credit at the discretion of Dr. Palmeri or if prior approval was sought **before the original due date**. Requests for late submission accomodation will be considered on a case-by-case basis and will result in a deduction in the course participation grade.
+Any assignments submitted after the late submission window will only be accepted for partial credit at the discretion of Dr. Palmeri or if prior approval was sought **before the original due date**. Requests for late submission accommodation will be considered on a case-by-case basis and will result in a deduction in the course participation grade.
 
 ## Duke Community Standard
 
@@ -6121,7 +6121,7 @@ Students who are paid hourly must submit timecards by 5 PM on Mondays when timec
 
 # Embedded Medical Devices
 
-BME554L (Fall 2025)
+BME554L (Fall 2026)
 
 Please use the links in the sidebar to navigate through the course materials.
 
