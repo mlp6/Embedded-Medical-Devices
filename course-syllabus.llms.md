@@ -163,11 +163,21 @@ Some assignments will have an opportunity to be resubmitted based on grading fee
 
 ### Late Policy / SDAO Accommodations
 
-Late submission windows will be available for some assignments and should be used to accommodate acute illness, travel, high workload from other classes and other unforeseen circumstances. When available, this late submission window can be utilized without penalty and without prior approval.
+Each student has three late extensions to use during the semester:
 
-Students with SDAO accommodations for extended time on assignments can use this extended late submission window for all assignments.
+1.  One assignment submitted up to **1 calendar day** late
+2.  One assignment submitted up to **2 calendar days** late
+3.  One assignment submitted up to **3 calendar days** late
 
-Any assignments submitted after the late submission window will only be accepted for partial credit at the discretion of Dr. Palmeri or if prior approval was sought **before the original due date**. Requests for late submission accommodation will be considered on a case-by-case basis and will result in a deduction in the course participation grade.
+There is no penalty for using these extensions. They are intended for illness, travel, and times when a high workload from other classes prevents you from submitting an assignment on time.
+
+You do not need to request an extension. When an assignment is submitted late, the shortest remaining extension that covers the delay will be applied automatically. Extensions cannot be combined on a single assignment.
+
+Some assignments cannot be submitted late, even with an extension. These are noted in the assignment or listed in this syllabus.
+
+If you will miss an extended period of time due to illness, a family emergency, or a similar event, you must discuss accommodations with Dr. Palmeri **before the original due dates** of any affected assignments, or as soon as possible if an emergency makes advance notice impossible. Otherwise, late submissions not covered by one of the three extensions will not be considered.
+
+SDAO accommodations will be applied to timed, in-class assignments (e.g., exams).
 
 ## Duke Community Standard
 
@@ -181,12 +191,44 @@ Engineering is inherently a collaborative field, and in this class, you are enco
 
 > **IMPORTANT:**
 >
-> All resources used in your projects that were developed by another person or company must be properly acknowledged using comments in your code and lab reports.
+> All resources used in your projects that were developed by another person or company must be properly acknowledged using comments in your code and lab reports. Permitted uses of AI do not need to be acknowledged.
 
 ### Can I use AI?
 
-The use of artificial intelligence is a rapidly developing resource / tool in engineering. In software development, there are many levels of AI-assistance available. Such form of assistance include the [IntelliCode](https://visualstudio.microsoft.com/services/intellicode/) , [GitHub CoPilot](https://github.com/features/copilot) (free to students through the [GitHub Education](https://github.com/education/students) program), and Codex/Claude Code. These tools can be leveraged to help with syntax.
+Yes, but only as a learning aid and to help draft **small snippets of code**. The design, logic, analysis, and writing that you submit must be your own.
 
-> **CAUTION:**
+These rules apply to all AI tools (e.g., ChatGPT, GitHub Copilot, Codex, Claude Code). What matters is how you use a tool, not which one you use.
+
+**You may use AI to:**
+
+- Explain a concept, datasheet, documentation, existing code, or error message
+- Look up syntax or draft a few lines of code that you then adapt and test
+- Help find a bug in code that you wrote
+- Check the spelling and grammar of text that you wrote
+
+**You may not use AI to:**
+
+- Write complete functions, programs, or lab solutions
+- Design the overall logic or structure of your code (e.g., state machines)
+- Solve assigned circuit analysis or circuit design problems
+- Write any descriptive text that you submit (e.g., report sections, figure captions, `README` files, presentation text)
+- Create or alter data, measurements, or test results
+- Complete in-person assessments (e.g., exams, lab practicals, code reviews)
+
+| Okay | Not okay |
+|:---|:---|
+| “What is the syntax for a `switch` statement in C?” | “Write a state machine that meets these lab requirements.” |
+| “Show me how to label the axes of a Matplotlib plot.” | “Write a script that does all of the analysis for this lab.” |
+| “What does this compiler error mean?” | Having an AI agent edit your project until it builds and passes its tests |
+| “Explain how a voltage divider works.” | “Solve for the output voltage of this homework circuit.” |
+| “Are there any grammar errors in this paragraph that I wrote?” | “Write the discussion section for these results.” |
+
+Examples of AI use {.caption-top .table}
+
+You do not need to disclose permitted uses of AI. You are responsible for verifying everything that you submit, and you must be able to explain it without AI assistance. Dr. Palmeri may ask you to do so for any assignment.
+
+> **IMPORTANT:**
 >
-> You are strongly cautioned to not rely on these tools for logical implementation, and they cannot be used during the in-person code reviews. You should not “blindly” feed the assignments into these tools to have them attempt to perform all of the coding for you. If Dr. Palmeri suspects that this has occurred, he reserves the right to question you about your understanding of your submission and will grade that submission based on that evaluation.
+> Misuse of AI will result in the **loss of all credit for the assignment**.
+
+If you are not sure if a use of AI is allowed, ask **before** you submit the assignment.

@@ -41,7 +41,7 @@ We will be using [Visual Studio Code](https://code.visualstudio.com/) as the IDE
 > You can get “Pro” status for GitHub CoPilot by signing up for a free [GitHub Education Student](https://github.com/education/students) account.\
 > You will need a document to verify your student status that includes your dates of enrollment, which your DukeCard does not contain. Instead, you can get an Enrollment Verification document through DukeHub (Academics Tab) and convert the downloaded PDF to a JPG or PNG file to upload to GitHub.
 
-- `Codex` for agentic AI (you can enroll in ChatGPT EDU through Duke’s [Software Manager](https://software-manager.oit.duke.edu/))
+- `Codex` for explaining code and drafting small snippets, as allowed by the [AI policy](course-syllabus.llms.md#can-i-use-ai) (you can enroll in ChatGPT EDU through Duke’s [Software Manager](https://software-manager.oit.duke.edu/))
 
 ## State Diagram Software
 
