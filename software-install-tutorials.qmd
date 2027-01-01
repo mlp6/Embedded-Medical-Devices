@@ -49,7 +49,8 @@ Enrollment Verification document through DukeHub (Academics Tab) and convert the
 downloaded PDF to a JPG or PNG file to upload to GitHub.
 :::
 
-- `Codex` for agentic AI (you can enroll in ChatGPT EDU through Duke's [Software Manager](https://software-manager.oit.duke.edu/))
+- `Codex` for explaining code and drafting small snippets, as allowed by the
+[AI policy](course-syllabus.qmd#can-i-use-ai) (you can enroll in ChatGPT EDU through Duke's [Software Manager](https://software-manager.oit.duke.edu/))
 
 
 ## State Diagram Software

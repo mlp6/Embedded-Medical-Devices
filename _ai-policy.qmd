@@ -1,0 +1,47 @@
+<!-- Shared across course syllabi: copy this file to the other course repos when it changes. -->
+
+### Can I use AI?
+
+Yes, but only as a learning aid and to help draft **small snippets of code**.
+The design, logic, analysis, and writing that you submit must be your own.
+
+These rules apply to all AI tools (e.g., ChatGPT, GitHub Copilot, Codex, Claude
+Code).  What matters is how you use a tool, not which one you use.
+
+**You may use AI to:**
+
+- Explain a concept, datasheet, documentation, existing code, or error message
+- Look up syntax or draft a few lines of code that you then adapt and test
+- Help find a bug in code that you wrote
+- Check the spelling and grammar of text that you wrote
+
+**You may not use AI to:**
+
+- Write complete functions, programs, or lab solutions
+- Design the overall logic or structure of your code (e.g., state machines)
+- Solve assigned circuit analysis or circuit design problems
+- Write any descriptive text that you submit (e.g., report sections, figure
+  captions, `README` files, presentation text)
+- Create or alter data, measurements, or test results
+- Complete in-person assessments (e.g., exams, lab practicals, code reviews)
+
+| Okay | Not okay |
+|:-----|:---------|
+| "What is the syntax for a `switch` statement in C?" | "Write a state machine that meets these lab requirements." |
+| "Show me how to label the axes of a Matplotlib plot." | "Write a script that does all of the analysis for this lab." |
+| "What does this compiler error mean?" | Having an AI agent edit your project until it builds and passes its tests |
+| "Explain how a voltage divider works." | "Solve for the output voltage of this homework circuit." |
+| "Are there any grammar errors in this paragraph that I wrote?" | "Write the discussion section for these results." |
+
+: Examples of AI use
+
+You do not need to disclose permitted uses of AI.  You are responsible for
+verifying everything that you submit, and you must be able to explain it without
+AI assistance.  Dr. Palmeri may ask you to do so for any assignment.
+
+::: callout-important
+Misuse of AI will result in the **loss of all credit for the assignment**.
+:::
+
+If you are not sure if a use of AI is allowed, ask **before** you submit the
+assignment.

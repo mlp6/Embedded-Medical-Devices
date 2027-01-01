@@ -9,7 +9,7 @@ Next offering: Fall 2027
   - go straight to timers (not test for elapsed time)
   - go straight to SMF (not `switch/case`); states can have logging messages with functionality added later
 - [ ] Finalize late submission policy (`_late-policy.qmd`) and copy to other course repos
-- [ ] Draft AI policy update for syllabus
+- [ ] Finalize AI policy (`_ai-policy.qmd`) and copy to other course repos
 - [ ] update Events lecture to give examples of what events could be (elapsed time, button presses, etc.)
 - [ ] add use of `i2c` and `shell` tools to sensors lecture
 - [ ] update hex unwrap function to accommodate different bit depths instead of hard-coded value
