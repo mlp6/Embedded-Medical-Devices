@@ -8,7 +8,7 @@ Next offering: Fall 2027
 - [ ] Outline new lab sequence (what each lab covers)
   - go straight to timers (not test for elapsed time)
   - go straight to SMF (not `switch/case`); states can have logging messages with functionality added later
-- [ ] Draft late submission policy change (tie to attendance)
+- [ ] Finalize late submission policy (`_late-policy.qmd`) and copy to other course repos
 - [ ] Draft AI policy update for syllabus
 - [ ] update Events lecture to give examples of what events could be (elapsed time, button presses, etc.)
 - [ ] add use of `i2c` and `shell` tools to sensors lecture

@@ -208,21 +208,7 @@ re-evaluated.
 Some assignments will have an opportunity to be resubmitted based on grading
 feedback at the discretion of Dr. Palmeri.
 
-### Late Policy / SDAO Accommodations
-
-Late submission windows will be available for some assignments and should be
-used to accommodate acute illness, travel, high workload from other classes and
-other unforeseen circumstances.  When available, this late submission window can
-be utilized without penalty and without prior approval.
-
-Students with SDAO accommodations for extended time on assignments can use this
-extended late submission window for all assignments.
-
-Any assignments submitted after the late submission window will only be accepted
-for partial credit at the discretion of Dr. Palmeri or if prior approval was
-sought **before the original due date**.  Requests for late submission
-accommodation will be considered on a case-by-case basis and will result in a
-deduction in the course participation grade.
+{{< include _late-policy.qmd >}}
 
 ## Duke Community Standard
 

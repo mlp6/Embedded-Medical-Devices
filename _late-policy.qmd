@@ -1,0 +1,28 @@
+<!-- Shared across course syllabi: copy this file to the other course repos when it changes. -->
+
+### Late Policy / SDAO Accommodations
+
+Each student has three late extensions to use during the semester:
+
+1. One assignment submitted up to **1 calendar day** late
+2. One assignment submitted up to **2 calendar days** late
+3. One assignment submitted up to **3 calendar days** late
+
+There is no penalty for using these extensions.  They are intended for illness,
+travel, and times when a high workload from other classes prevents you from
+submitting an assignment on time.
+
+You do not need to request an extension.  When an assignment is submitted late,
+the shortest remaining extension that covers the delay will be applied
+automatically.  Extensions cannot be combined on a single assignment.
+
+Some select assignments cannot be submitted late.
+
+If you will miss an extended period of time due to illness, a family emergency,
+or a similar event, you must discuss accommodations with Dr. Palmeri **before
+the original due dates** of any affected assignments, or as soon as possible if
+an emergency makes advance notice impossible.  Otherwise, late submissions not
+covered by one of the three extensions will not be considered.
+
+SDAO accommodations will be applied to timed, in-class assignments (e.g.,
+exams).
