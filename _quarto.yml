@@ -1,10 +1,19 @@
 project:
   type: website
+  render:
+    - "*.qmd"
+    - "*.ipynb"
+    - "*.md"
+    - "!TODO.md"
+    - "!grading/"
+  # Rebuild Quarto's llms.txt from the sidebar and write llms-full.txt.
+  post-render: scripts/build-llms-txt.py
 
 website:
   title: "Embedded Medical Devices"
   description: "Duke BME 554L - Fall 2026"
   site-url: "https://mlp6.github.io/Embedded-Medical-Devices/"
+  llms-txt: true
   
   repo-url: "https://github.com/mlp6/Embedded-Medical-Devices/"
   repo-actions: [issue]
