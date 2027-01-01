@@ -24,7 +24,7 @@ jobs:
         uses: quarto-dev/quarto-actions/setup@v2
         with:
           tinytex: true
-          version: 1.7.31
+          version: 1.11.10
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

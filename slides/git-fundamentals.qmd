@@ -321,7 +321,7 @@ $ git checkout -b BRANCHNAME
 OR
 
 $ git switch -c BRANCHNAME
-``>`
+```
 :::
 
 ---

@@ -19,7 +19,7 @@ dynamic range.
 
 ## Teamwork
 
-Use the same git workflow with your teammate that was described in the [ADC Lab: Teamwork](labs/zephyr-adc-lab.qmd#Teamwork) section.
+Use the same git workflow with your teammate that was described in the [ADC Lab: Teamwork](zephyr-adc-lab.qmd#teamwork) section.
 
 ## Firmware Expectations
 
