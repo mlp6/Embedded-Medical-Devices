@@ -6,6 +6,9 @@ With `website: llms-txt: true`, Quarto writes a Markdown copy of every page
 replaces that index with one that follows the site sidebar (its sections, order
 and link text), and writes llms-full.txt, all pages joined into one file.
 
+It also fixes links in the Markdown copies that point to a deck's custom output
+name, and gives llms-full.txt full URLs in place of relative links.
+
 See https://llmstxt.org/ for the format. Standard library only, so CI needs
 nothing beyond Python 3.
 """
@@ -14,11 +17,13 @@ import os
 import re
 import sys
 from pathlib import Path
+from urllib.parse import quote, unquote
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 OUTPUT_DIR = Path(os.environ.get("QUARTO_PROJECT_OUTPUT_DIR", "_site"))
 if not OUTPUT_DIR.is_absolute():
     OUTPUT_DIR = PROJECT_DIR / OUTPUT_DIR
+OUTPUT_DIR = Path(os.path.normpath(OUTPUT_DIR))
 
 # External links that need a login are useless to an agent.
 SKIP_EXTERNAL = ("canvas.duke.edu",)
@@ -94,6 +99,61 @@ def first_heading(path):
     return path.name.removesuffix(".llms.md")
 
 
+def norm(path):
+    return Path(os.path.normpath(path))
+
+
+def output_aliases():
+    """Map .llms.md names implied by custom output-file names to real files.
+
+    A deck with `output-file: foo-notes.html` has its Markdown written as
+    foo.llms.md, but Quarto rewrites links to it as foo-notes.llms.md.
+    """
+    aliases = {}
+    for md in OUTPUT_DIR.rglob("*.llms.md"):
+        rel = md.relative_to(OUTPUT_DIR)
+        src = PROJECT_DIR / rel.parent / (md.name.removesuffix(".llms.md") + ".qmd")
+        if not src.exists():
+            continue
+        m = re.match(r"---\n(.*?)\n---", src.read_text(), re.S)
+        if not m:
+            continue
+        for name in re.findall(r"^\s+output-file:\s*[\"']?([^\"'\s]+)", m.group(1), re.M):
+            alias = norm(md.parent / (Path(name).stem + ".llms.md"))
+            if alias != md:
+                aliases[alias] = md
+    return aliases
+
+
+# The destination of a Markdown link or image: ](dest) or ](dest "title").
+LINK_RE = re.compile(r'\]\(([^)\s]+)((?:\s+"[^"]*")?)\)')
+
+
+def rewrite_links(text, fix):
+    """Apply fix(dest) to each link destination outside fenced code blocks.
+
+    fix returns the new destination, or None to leave the link as it is.
+    """
+    def sub(m):
+        new = fix(m.group(1))
+        return m.group(0) if new is None else f"]({new}{m.group(2)})"
+
+    lines, in_code = [], False
+    for line in text.split("\n"):
+        if re.match(r"^\s*(```|~~~)", line):
+            in_code = not in_code
+        lines.append(line if in_code else LINK_RE.sub(sub, line))
+    return "\n".join(lines)
+
+
+def split_dest(dest):
+    """Split a relative destination into (path, '#fragment'), or None."""
+    if re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*:", dest) or dest.startswith("/"):
+        return None  # a URL, mailto: or site-absolute path
+    path, _, frag = dest.partition("#")
+    return unquote(path), f"#{frag}" if frag else ""
+
+
 def main():
     if not OUTPUT_DIR.is_dir():
         sys.exit(f"build-llms-txt: no output directory at {OUTPUT_DIR}")
@@ -104,7 +164,25 @@ def main():
     base = site_url if site_url.endswith("/") else site_url + "/"
 
     def url(path):
-        return base + path.relative_to(OUTPUT_DIR).as_posix()
+        return base + quote(path.relative_to(OUTPUT_DIR).as_posix())
+
+    # Point links at custom output names (foo-notes.llms.md) to the real file.
+    aliases = output_aliases()
+    for page in OUTPUT_DIR.rglob("*.llms.md"):
+
+        def fix_alias(dest, page=page):
+            parts = split_dest(dest)
+            if not parts or not parts[0]:
+                return None
+            target = aliases.get(norm(page.parent / parts[0]))
+            if target is None:
+                return None
+            return quote(os.path.relpath(target, page.parent)) + parts[1]
+
+        text = page.read_text()
+        fixed = rewrite_links(text, fix_alias)
+        if fixed != text:
+            page.write_text(fixed)
 
     out = [f"# {title}", "", f"> {description}", "", INTRO.format(base=base)]
     pages, listed = [], set()  # pages: (text, path) in sidebar order
@@ -138,9 +216,26 @@ def main():
 
     (OUTPUT_DIR / "llms.txt").write_text("\n".join(out))
 
+    # llms-full.txt sits at the site root, so relative links from pages in
+    # subfolders would resolve wrongly: make them full URLs.
+    def absolutize(page):
+        def fix(dest):
+            parts = split_dest(dest)
+            if not parts:
+                return None
+            path, frag = parts
+            if not path:
+                return url(page) + frag  # a link within the same page
+            target = norm(page.parent / path)
+            if target.is_relative_to(OUTPUT_DIR) and target.exists():
+                return url(target) + frag
+            return None
+
+        return fix
+
     full = [f"# {title}", "", f"> {description}", ""]
     for text, path in pages:
-        body = path.read_text().strip()
+        body = rewrite_links(path.read_text().strip(), absolutize(path))
         full += ["---", "", f"<!-- Source: {url(path)} -->", "", body, ""]
     (OUTPUT_DIR / "llms-full.txt").write_text("\n".join(full))
 
