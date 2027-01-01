@@ -231,7 +231,7 @@ of the material.
 ::: callout-important
 All resources used in your projects that were developed by another person or
 company must be properly acknowledged using comments in your code and lab
-reports.
+reports.  Permitted uses of AI do not need to be acknowledged.
 :::
 
 {{< include _ai-policy.qmd >}}
