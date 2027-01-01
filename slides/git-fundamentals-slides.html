@@ -6,24 +6,30 @@
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-fced259a1985fd972ecb57c7cd45153f.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5f292342ab800ddac2bca122714d00bd.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script>
 <link href="../site_libs/quarto-contrib/live-runtime/live-runtime.css" rel="stylesheet"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.7.31">
+  <meta name="generator" content="quarto-1.11.10">
 
   <meta name="author" content="Dr.&nbsp;Mark Palmeri, M.D., Ph.D.">
   <meta name="dcterms.date" content="2026-11-08">
   <title>Embedded Medical Devices – Git (Version Control) Fundamentals</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
   <style>
-    code{white-space: pre-wrap;}
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     ul.task-list{list-style: none;}
     ul.task-list li input[type="checkbox"] {
@@ -98,7 +104,7 @@
     code span.vs { color: #008000; } /* VerbatimString */
     code span.wa { color: #696969; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-f1d94928152c1c7297a88c13674de5fd.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-dcd005ab7c7c507956df097300071e7e.css">
   <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -207,7 +213,7 @@
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
 <div class="quarto-title-author-name">
-Dr.&nbsp;Mark Palmeri, M.D., Ph.D. 
+Dr.&nbsp;Mark Palmeri, M.D., Ph.D.
 </div>
         <p class="quarto-title-affiliation">
             Duke University
@@ -278,6 +284,7 @@ Dr.&nbsp;Mark Palmeri, M.D., Ph.D.
 <div>
 <p></p><figure class=""><p></p>
 <div>
+
 <pre class="mermaid mermaid-js">%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#eef3fb", "primaryBorderColor": "#2d63ba", "primaryTextColor": "#1e1e1e", "lineColor": "#2d63ba", "clusterBkg": "#f7f9fc", "clusterBorder": "#2d63ba", "edgeLabelBackground": "#ffffff"}}}%%
 flowchart LR
     subgraph shared["Class Group Space (GitLab)"]
@@ -370,13 +377,13 @@ flowchart LR
 <li>Please <strong>CHANGE THE THINGS IN ALL CAPS</strong>.</li>
 </ul></li>
 </ul>
-<div class="sourceCode" id="cb1"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a></a><span class="ex">$</span> cd DIRECTORY_WHERE_YOU_WANT_TO_CLONE</span>
-<span id="cb1-2"><a></a><span class="ex">$</span> git clone git@gitlab.oit.duke.edu:YOUR_NET_ID/my_first_git_repo.git</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a aria-label="1"></a><span class="ex">$</span> cd DIRECTORY_WHERE_YOU_WANT_TO_CLONE</span>
+<span id="cb1-2"><a aria-label="2"></a><span class="ex">$</span> git clone git@gitlab.oit.duke.edu:YOUR_NET_ID/my_first_git_repo.git</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="success-will-look-like" class="slide level2">
 <h2>Success will look like:</h2>
-<div class="sourceCode" id="cb2"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a></a><span class="ex">Cloning</span> into <span class="st">'my_first_git_repo'</span>...</span>
-<span id="cb2-2"><a></a><span class="ex">warning:</span> You appear to have cloned an empty repository.</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a aria-label="1"></a><span class="ex">Cloning</span> into <span class="st">'my_first_git_repo'</span>...</span>
+<span id="cb2-2"><a aria-label="2"></a><span class="ex">warning:</span> You appear to have cloned an empty repository.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>You will not see that warning if you chose to have GitLab create a <code>README.md</code> file when you created the repository.</li>
 </ul>
@@ -386,12 +393,12 @@ flowchart LR
 <ul>
 <li>Make sure you are at the root level of your desired project directory (the “main” folder of the project).</li>
 </ul>
-<div class="sourceCode" id="cb3"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a></a><span class="ex">$</span> git init</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a aria-label="1"></a><span class="ex">$</span> git init</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>A <code>.git/</code> directory will be created that stores all version history</li>
 <li>Success will look like:</li>
 </ul>
-<div class="sourceCode" id="cb4"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a></a><span class="ex">Initialized</span> empty Git repository in YOURPROJECTDIR/.git/</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a aria-label="1"></a><span class="ex">Initialized</span> empty Git repository in YOURPROJECTDIR/.git/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="local-workflow" class="slide level2">
 <h2>Local Workflow</h2>
@@ -399,7 +406,7 @@ flowchart LR
 </section>
 <section id="git-status" class="slide level2">
 <h2>Git Status</h2>
-<div class="sourceCode" id="cb5"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a></a><span class="ex">$</span> git status </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a aria-label="1"></a><span class="ex">$</span> git status </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Files that are not tracked (“<strong>untracked</strong>”).</li>
 <li>Tracked files that have been <strong>modified</strong> since last committed.</li>
@@ -414,7 +421,7 @@ flowchart LR
 <li>Directories are only tracked if they contain tracked files.</li>
 <li>Untracked files can be added to a queue (staged) to be <strong>committed</strong> to a git history (in a separate step) using:</li>
 </ul>
-<div class="sourceCode" id="cb6"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a></a><span class="ex">$</span> git add FILENAME<span class="er">(</span><span class="ex">S</span><span class="kw">)</span> </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a aria-label="1"></a><span class="ex">$</span> git add FILENAME<span class="er">(</span><span class="ex">S</span><span class="kw">)</span> </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li><strong>Adding</strong> a file <strong>stages</strong> it for <strong>commit</strong>.</li>
 <li><code>git stage</code> is a direct alias for <code>git add</code>. VS Code’s GitLens will use the term “stage” instead of “add”.</li>
@@ -445,7 +452,7 @@ flowchart LR
 <ul>
 <li>The following command will commit your staged files. A commit message is required, which can be entered in the editor that opens when you execute the command, or you can use the <code>-m</code> option to enter a one-line commit message on the commandline.</li>
 </ul>
-<div class="sourceCode" id="cb7"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a></a><span class="ex">$</span> git commit <span class="at">-m</span> <span class="st">'one line commit message goes between the quotes'</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a aria-label="1"></a><span class="ex">$</span> git commit <span class="at">-m</span> <span class="st">'one line commit message goes between the quotes'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Committing is the process of capturing the specific state of files in the version history.</li>
 </ul>
@@ -456,7 +463,7 @@ flowchart LR
 <li>Need to include a commit message that describes <strong>why</strong> you are making these changes.</li>
 <li>You do not need to describe <strong>what</strong> has changed; that is done automatically by:</li>
 </ul>
-<div class="sourceCode" id="cb8"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a></a><span class="ex">$</span> git diff FILE_NAME </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a aria-label="1"></a><span class="ex">$</span> git diff FILE_NAME </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section class="slide level2">
 
@@ -500,14 +507,14 @@ flowchart LR
 <li>A common operation is editing files that are already under version control and wanting to commit all of those changed files.</li>
 <li>There is a shortcut to do this quickly:</li>
 </ul>
-<div class="sourceCode" id="cb9"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a></a><span class="ex">$</span> git commit <span class="at">-am</span> <span class="st">'commit message'</span> </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a aria-label="1"></a><span class="ex">$</span> git commit <span class="at">-am</span> <span class="st">'commit message'</span> </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="git-log" class="slide level2">
 <h2>Git Log</h2>
 <ul>
 <li>You can view a history of your commits:</li>
 </ul>
-<div class="sourceCode" id="cb10"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a></a><span class="ex">$</span> git log</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a aria-label="1"></a><span class="ex">$</span> git log</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Note that the first line of your commit message will be displayed in the log output.</li>
 <li>Includes your name and email address, as configured in <code>.gitconfig</code>.</li>
@@ -532,15 +539,15 @@ flowchart LR
 </section>
 <section id="example-.gitignore" class="slide level2">
 <h2>Example <code>.gitignore</code>:</h2>
-<div class="sourceCode" id="cb11"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a></a><span class="ex">$</span> cat .gitignore </span>
-<span id="cb11-2"><a></a><span class="ex">build/*</span></span>
-<span id="cb11-3"><a></a><span class="ex">.idea</span></span>
-<span id="cb11-4"><a></a><span class="ex">.cache</span></span>
-<span id="cb11-5"><a></a><span class="ex">.ipynb_checkpoints</span></span>
-<span id="cb11-6"><a></a><span class="ex">.DS_Store</span></span>
-<span id="cb11-7"><a></a><span class="ex">env/</span></span>
-<span id="cb11-8"><a></a><span class="ex">venv/</span></span>
-<span id="cb11-9"><a></a><span class="ex">.venv/</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a aria-label="1"></a><span class="ex">$</span> cat .gitignore </span>
+<span id="cb11-2"><a aria-label="2"></a><span class="ex">build/*</span></span>
+<span id="cb11-3"><a aria-label="3"></a><span class="ex">.idea</span></span>
+<span id="cb11-4"><a aria-label="4"></a><span class="ex">.cache</span></span>
+<span id="cb11-5"><a aria-label="5"></a><span class="ex">.ipynb_checkpoints</span></span>
+<span id="cb11-6"><a aria-label="6"></a><span class="ex">.DS_Store</span></span>
+<span id="cb11-7"><a aria-label="7"></a><span class="ex">env/</span></span>
+<span id="cb11-8"><a aria-label="8"></a><span class="ex">venv/</span></span>
+<span id="cb11-9"><a aria-label="9"></a><span class="ex">.venv/</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="live-demo" class="slide level2">
 <h2>Live Demo</h2>
@@ -551,7 +558,7 @@ flowchart LR
 <ul>
 <li>If you have modified a file that was already tracked and want to restore it to the previously-committed version:</li>
 </ul>
-<div class="sourceCode" id="cb12"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a></a><span class="fu">git</span> restore <span class="pp">[</span><span class="ss">file</span><span class="pp">]</span> </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a aria-label="1"></a><span class="fu">git</span> restore <span class="pp">[</span><span class="ss">file</span><span class="pp">]</span> </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>You can also revert to previously-committed versions older than the latest commit… but that is a more advanced topic.</li>
 </ul>
@@ -607,8 +614,8 @@ flowchart LR
 </section>
 <section id="steps-to-create-and-use-a-development-branch" class="slide level2">
 <h2>Steps to Create and Use a Development Branch</h2>
-<div class="sourceCode" id="cb13"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a></a><span class="ex">$</span> git branch BRANCHNAME  <span class="co"># this creates a new branch</span></span>
-<span id="cb13-2"><a></a><span class="ex">$</span> git checkout BRANCHNAME  <span class="co"># this switches to the branch</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a aria-label="1"></a><span class="ex">$</span> git branch BRANCHNAME  <span class="co"># this creates a new branch</span></span>
+<span id="cb13-2"><a aria-label="2"></a><span class="ex">$</span> git checkout BRANCHNAME  <span class="co"># this switches to the branch</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>If a branch already exists, you can just switch to it using <code>git checkout</code>.</li>
 <li><a href="https://git-scm.com/docs/git-switch"><code>git switch</code></a> achieves the same behavior when swiching between branches.</li>
@@ -623,41 +630,43 @@ flowchart LR
 </div>
 <div class="callout-content">
 <p>You can create and checkout a branch using:</p>
-<div class="sourceCode" id="cb14"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a></a><span class="ex">$</span> git checkout <span class="at">-b</span> BRANCHNAME</span>
-<span id="cb14-2"><a></a> </span>
-<span id="cb14-3"><a></a><span class="ex">OR</span></span>
-<span id="cb14-4"><a></a></span>
-<span id="cb14-5"><a></a><span class="ex">$</span> git switch <span class="at">-c</span> BRANCHNAME</span>
-<span id="cb14-6"><a></a><span class="kw">``</span><span class="op">&gt;</span><span class="kw">`</span></span>
-<span id="cb14-7"><a></a><span class="ex">:::</span></span>
-<span id="cb14-8"><a></a></span>
-<span id="cb14-9"><a></a><span class="ex">---</span></span>
-<span id="cb14-10"><a></a></span>
-<span id="cb14-11"><a></a><span class="co">## Naming Branches</span></span>
-<span id="cb14-12"><a></a></span>
-<span id="cb14-13"><a></a><span class="ex">-</span> It is important to use good branch names! This will be helpful for you when breaking up your tasks, and knowing what you should focus on developing in the specified branch. </span>
-<span id="cb14-14"><a></a><span class="ex">-</span> There isn<span class="st">'t a **best** practice for naming branches, but consider using the template: `functionality-in-my-project`. </span></span>
-<span id="cb14-15"><a></a><span class="st">- For example, if you are developing a library to calculate heart rate from an ECG signal, a good branch name would be `dev-calc-ecg-hr`.</span></span>
-<span id="cb14-16"><a></a></span>
-<span id="cb14-17"><a></a><span class="st">## Branches on Remotes</span></span>
-<span id="cb14-18"><a></a></span>
-<span id="cb14-19"><a></a><span class="st">- You can push a branch to your remote just like you would `main`.</span></span>
-<span id="cb14-20"><a></a><span class="st">- Git may prompt you to have to create the branch on `origin` with the same name as the local branch:</span></span>
-<span id="cb14-21"><a></a></span>
-<span id="cb14-22"><a></a><span class="st">```sh</span></span>
-<span id="cb14-23"><a></a><span class="st">$ git push --set-upstream origin BRANCHNAME</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a aria-label="1"></a><span class="ex">$</span> git checkout <span class="at">-b</span> BRANCHNAME</span>
+<span id="cb14-2"><a aria-label="2"></a> </span>
+<span id="cb14-3"><a aria-label="3"></a><span class="ex">OR</span></span>
+<span id="cb14-4"><a aria-label="4"></a></span>
+<span id="cb14-5"><a aria-label="5"></a><span class="ex">$</span> git switch <span class="at">-c</span> BRANCHNAME</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</section>
+<section id="naming-branches" class="slide level2">
+<h2>Naming Branches</h2>
+<ul>
+<li>It is important to use good branch names! This will be helpful for you when breaking up your tasks, and knowing what you should focus on developing in the specified branch.</li>
+<li>There isn’t a <strong>best</strong> practice for naming branches, but consider using the template: <code>functionality-in-my-project</code>.</li>
+<li>For example, if you are developing a library to calculate heart rate from an ECG signal, a good branch name would be <code>dev-calc-ecg-hr</code>.</li>
+</ul>
+</section>
+<section id="branches-on-remotes" class="slide level2">
+<h2>Branches on Remotes</h2>
+<ul>
+<li>You can push a branch to your remote just like you would <code>main</code>.</li>
+<li>Git may prompt you to have to create the branch on <code>origin</code> with the same name as the local branch:</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a aria-label="1"></a><span class="ex">$</span> git push <span class="at">--set-upstream</span> origin BRANCHNAME</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>If you want to avoid having to manually set the upstream branch, you can set a configuration option to always do that for you. You probably set this up in the first week of class in your <code>.gitconfig</code> file, but if not:</li>
 </ul>
-<div class="sourceCode" id="cb15"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a></a><span class="ex">$</span> git config <span class="at">--global</span> push.autoSetupRemote true</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><a aria-label="1"></a><span class="ex">$</span> git config <span class="at">--global</span> push.autoSetupRemote true</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
 <section id="merging-a-branch" class="slide level2">
 <h2>Merging a Branch</h2>
 <ul>
 <li>Once you are “done” developing on a branch, you can <code>merge</code> your changes back into your <code>main</code> branch (or another branch).</li>
 <li>Merging is also the way that you can incorporate another developer’s code into your branches.</li>
 </ul>
-<div class="sourceCode" id="cb16"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><a></a><span class="ex">$</span> git checkout main  <span class="co"># switch to the branch you want to merge into</span></span>
-<span id="cb16-2"><a></a><span class="ex">$</span> git merge BRANCHNAME  <span class="co"># merge the branch into the current branch</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a aria-label="1"></a><span class="ex">$</span> git checkout main  <span class="co"># switch to the branch you want to merge into</span></span>
+<span id="cb17-2"><a aria-label="2"></a><span class="ex">$</span> git merge BRANCHNAME  <span class="co"># merge the branch into the current branch</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="merging-approaches" class="slide level2">
 <h2>Merging Approaches</h2>
@@ -691,20 +700,22 @@ flowchart LR
 <li><strong>Annotated tags</strong> are usually used to tags a <a href="https://semver.org/">semantic version number</a>–along with a message–to a specific commit.</li>
 <li>Example syntax to create a tag for the current commit checked out:</li>
 </ul>
-<div class="sourceCode" id="cb17"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a></a><span class="ex">$</span> git tag <span class="at">-a</span> <span class="st">'v1.0.0'</span> <span class="at">-m</span> <span class="st">'version of code for submission'</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a aria-label="1"></a><span class="ex">$</span> git tag <span class="at">-a</span> <span class="st">'v1.0.0'</span> <span class="at">-m</span> <span class="st">'version of code for submission'</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Example syntax to create a tag for a specified commit:</li>
 </ul>
-<div class="sourceCode" id="cb18"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a></a><span class="ex">$</span> git tag <span class="at">-a</span> <span class="st">'v1.0.0'</span> <span class="at">-m</span> <span class="st">'version of code for submission'</span> COMMIT_HASH</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<hr>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a aria-label="1"></a><span class="ex">$</span> git tag <span class="at">-a</span> <span class="st">'v1.0.0'</span> <span class="at">-m</span> <span class="st">'version of code for submission'</span> COMMIT_HASH</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section class="slide level2">
+
 <ul>
 <li>Locally-created tags have to be specifically pushed to remotes using:</li>
 </ul>
-<div class="sourceCode" id="cb19"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a></a><span class="ex">$</span> git push <span class="at">--tags</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb20-1"><a aria-label="1"></a><span class="ex">$</span> git push <span class="at">--tags</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>You can see what tags exist locally using:</li>
 </ul>
-<div class="sourceCode" id="cb20"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb20-1"><a></a><span class="ex">$</span> git tag <span class="at">--list</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a aria-label="1"></a><span class="ex">$</span> git tag <span class="at">--list</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Tags are available via the GitLab/GitHub web UI (and can be used to create Releases).</li>
 </ul>
@@ -725,7 +736,7 @@ flowchart LR
 <ul>
 <li>You can add a remote using the following syntax:</li>
 </ul>
-<div class="sourceCode" id="cb21"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a></a><span class="ex">$</span> git remote add origin git@gitlab.oit.duke.edu:YOUR_NET_ID/YOUR_PROJECT_NAME.git</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><a aria-label="1"></a><span class="ex">$</span> git remote add origin git@gitlab.oit.duke.edu:YOUR_NET_ID/YOUR_PROJECT_NAME.git</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>You can access the URL for a remote repository after you create it online.</li>
 <li>The default remote name is <code>origin</code>. That name is arbitrary, but widely used.</li>
@@ -733,9 +744,9 @@ flowchart LR
 <li>URLs that start with <code>git@</code> use SSH keys to authenticate you.</li>
 <li>You can see the remotes associated with your local git repository as follows:</li>
 </ul>
-<div class="sourceCode" id="cb22"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><a></a><span class="ex">$</span> git remote <span class="at">-v</span></span>
-<span id="cb22-2"><a></a><span class="ex">origin</span>  git@gitlab.oit.duke.edu:YOUR_NET_ID/YOUR_PROJECT_NAME.git <span class="er">(</span><span class="ex">fetch</span><span class="kw">)</span></span>
-<span id="cb22-3"><a></a><span class="ex">origin</span>  git@gitlab.oit.duke.edu:YOUR_NET_ID/YOUR_PROJECT_NAME.git <span class="er">(</span><span class="ex">push</span><span class="kw">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb23-1"><a aria-label="1"></a><span class="ex">$</span> git remote <span class="at">-v</span></span>
+<span id="cb23-2"><a aria-label="2"></a><span class="ex">origin</span>  git@gitlab.oit.duke.edu:YOUR_NET_ID/YOUR_PROJECT_NAME.git <span class="er">(</span><span class="ex">fetch</span><span class="kw">)</span></span>
+<span id="cb23-3"><a aria-label="3"></a><span class="ex">origin</span>  git@gitlab.oit.duke.edu:YOUR_NET_ID/YOUR_PROJECT_NAME.git <span class="er">(</span><span class="ex">push</span><span class="kw">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="git-team-workflow" class="slide level2">
 <h2>Git Team Workflow</h2>
@@ -744,6 +755,7 @@ flowchart LR
 <div>
 <p></p><figure class=""><p></p>
 <div>
+
 <pre class="mermaid mermaid-js">%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#eef3fb", "primaryBorderColor": "#2d63ba", "primaryTextColor": "#1e1e1e", "lineColor": "#2d63ba", "edgeLabelBackground": "#ffffff"}}}%%
 flowchart TB
     accTitle: Two students sharing one GitLab repository
@@ -776,6 +788,7 @@ flowchart TB
 <div>
 <p></p><figure class=""><p></p>
 <div>
+
 <pre class="mermaid mermaid-js">%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#eef3fb", "primaryBorderColor": "#2d63ba", "primaryTextColor": "#1e1e1e", "lineColor": "#2d63ba", "edgeLabelBackground": "#ffffff"}}}%%
 flowchart LR
     accTitle: Local development branches for each student
@@ -816,6 +829,7 @@ flowchart LR
 <div>
 <p></p><figure class=""><p></p>
 <div>
+
 <pre class="mermaid mermaid-js">%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#eef3fb", "primaryBorderColor": "#2d63ba", "primaryTextColor": "#1e1e1e", "lineColor": "#2d63ba", "edgeLabelBackground": "#ffffff"}}}%%
 sequenceDiagram
     accTitle: Share Student A's development work with Student B
@@ -856,6 +870,7 @@ sequenceDiagram
 <div>
 <p></p><figure class=""><p></p>
 <div>
+
 <pre class="mermaid mermaid-js">%%{init: {"theme": "base", "flowchart": {"nodeSpacing": 20, "rankSpacing": 20, "padding": 8}, "themeVariables": {"primaryColor": "#eef3fb", "primaryBorderColor": "#2d63ba", "primaryTextColor": "#1e1e1e", "lineColor": "#2d63ba", "edgeLabelBackground": "#ffffff"}}}%%
 flowchart TB
     accTitle: Apply one instructor commit to a student's fork
@@ -896,10 +911,6 @@ flowchart TB
 </div></div>
 
 
-</section>
-</div>
-</div>
-</div>
 <script type="ojs-module-contents">
 eyJjb250ZW50cyI6W119
 </script>
@@ -950,7 +961,7 @@ W10=
 'autoAnimateDuration': 1,
 'autoAnimateUnmatched': true,
 'jumpToSlide': true,
-'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
 'smaller': true,
  
         // Display controls in the bottom right corner
@@ -1104,7 +1115,7 @@ W10=
         margin: 0.1,
 
         math: {
-          mathjax: 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js',
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
           config: 'TeX-AMS_HTML-full',
           tex2jax: {
             inlineMath: [['\\(','\\)']],
@@ -1189,13 +1200,14 @@ W10=
           e.clearSelection();
         }
         const getTextToCopy = function(trigger) {
-            const codeEl = trigger.previousElementSibling.cloneNode(true);
-            for (const childEl of codeEl.children) {
-              if (isCodeAnnotation(childEl)) {
-                childEl.remove();
-              }
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
             }
-            return codeEl.innerText;
+          }
+          return codeEl.innerText;
         }
         const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
           text: getTextToCopy
@@ -1215,7 +1227,8 @@ W10=
               return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
           }
           // Inspect non-navigation links and adorn them if external
-         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
           for (var i=0; i<links.length; i++) {
             const link = links[i];
             if (!isInternal(link.href)) {
@@ -1224,8 +1237,69 @@ W10=
               if (link.dataset.originalHref !== undefined) {
                 link.href = link.dataset.originalHref;
               }
+              if (!link.classList.contains('no-external-icon')) {
+              }
             }
           }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
         function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
           const config = {
             allowHTML: true,
@@ -1239,6 +1313,7 @@ W10=
             interactiveBorder: 10,
             theme: 'light-border',
             placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
           };
           if (contentFn) {
             config.content = contentFn;

@@ -6,24 +6,30 @@
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-fced259a1985fd972ecb57c7cd45153f.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5f292342ab800ddac2bca122714d00bd.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script>
 <link href="../site_libs/quarto-contrib/live-runtime/live-runtime.css" rel="stylesheet"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.7.31">
+  <meta name="generator" content="quarto-1.11.10">
 
   <meta name="author" content="Dr.&nbsp;Mark Palmeri, M.D., Ph.D.">
   <meta name="dcterms.date" content="2026-10-18">
   <title>Embedded Medical Devices – Zephyr: State Machine Framework</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
   <style>
-    code{white-space: pre-wrap;}
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     ul.task-list{list-style: none;}
     ul.task-list li input[type="checkbox"] {
@@ -98,7 +104,7 @@
     code span.vs { color: #008000; } /* VerbatimString */
     code span.wa { color: #696969; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-f1d94928152c1c7297a88c13674de5fd.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-dcd005ab7c7c507956df097300071e7e.css">
   <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -204,7 +210,7 @@
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
 <div class="quarto-title-author-name">
-Dr.&nbsp;Mark Palmeri, M.D., Ph.D. 
+Dr.&nbsp;Mark Palmeri, M.D., Ph.D.
 </div>
         <p class="quarto-title-affiliation">
             Duke University
@@ -258,45 +264,45 @@ Dr.&nbsp;Mark Palmeri, M.D., Ph.D.
 </section>
 <section id="pseudo-code" class="slide level2">
 <h2>Pseudo-Code</h2>
-<div class="sourceCode" id="cb1"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb1-1"><a></a><span class="kw">enum</span> device_states <span class="op">{</span> init<span class="op">,</span> run<span class="op">,</span> error_entry<span class="op">,</span> error_run<span class="op">,</span> error_exit <span class="op">};</span></span>
-<span id="cb1-2"><a></a></span>
-<span id="cb1-3"><a></a><span class="dt">int</span> device_state <span class="op">=</span> init<span class="op">;</span> <span class="co">// initialize state</span></span>
-<span id="cb1-4"><a></a></span>
-<span id="cb1-5"><a></a><span class="co">/* structure to bookkeep state variables */</span></span>
-<span id="cb1-6"><a></a><span class="kw">struct</span> device_state_vars <span class="op">{</span></span>
-<span id="cb1-7"><a></a>    <span class="dt">int</span> var1<span class="op">;</span></span>
-<span id="cb1-8"><a></a>    <span class="dt">int</span> var2<span class="op">;</span></span>
-<span id="cb1-9"><a></a><span class="op">};</span></span>
-<span id="cb1-10"><a></a></span>
-<span id="cb1-11"><a></a><span class="cf">while</span> <span class="op">(</span><span class="dv">1</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb1-12"><a></a>    <span class="cf">switch</span> <span class="op">(</span>device_state<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb1-13"><a></a>        <span class="cf">case</span> init<span class="op">:</span></span>
-<span id="cb1-14"><a></a>            <span class="co">/* do stuff to initialize device */</span></span>
-<span id="cb1-15"><a></a>            device_state <span class="op">=</span> run<span class="op">;</span> <span class="co">// change the state</span></span>
-<span id="cb1-16"><a></a>            <span class="cf">break</span><span class="op">;</span></span>
-<span id="cb1-17"><a></a>        <span class="cf">case</span> run<span class="op">:</span></span>
-<span id="cb1-18"><a></a>            <span class="co">/* run device */</span></span>
-<span id="cb1-19"><a></a>            <span class="cf">if</span> <span class="op">(</span>condition<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb1-20"><a></a>                device_state <span class="op">=</span> error<span class="op">;</span></span>
-<span id="cb1-21"><a></a>            <span class="op">}</span></span>
-<span id="cb1-22"><a></a>            <span class="cf">break</span><span class="op">;</span></span>
-<span id="cb1-23"><a></a>        <span class="cf">case</span> error_entry<span class="op">:</span></span>
-<span id="cb1-24"><a></a>            illuminate_error_led<span class="op">();</span></span>
-<span id="cb1-25"><a></a>            <span class="cf">break</span><span class="op">;</span></span>
-<span id="cb1-26"><a></a>        <span class="cf">case</span> error_run<span class="op">:</span></span>
-<span id="cb1-27"><a></a>            <span class="cf">if</span> <span class="op">(</span>condition_to_leave_error<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb1-28"><a></a>                device_state <span class="op">=</span> error_exit<span class="op">;</span></span>
-<span id="cb1-29"><a></a>            <span class="op">}</span></span>
-<span id="cb1-30"><a></a>            <span class="cf">break</span></span>
-<span id="cb1-31"><a></a>        <span class="cf">case</span> error_entry<span class="op">:</span></span>
-<span id="cb1-32"><a></a>            turn_off_error_led<span class="op">();</span></span>
-<span id="cb1-33"><a></a>            device_state <span class="op">=</span> run<span class="op">;</span></span>
-<span id="cb1-34"><a></a>            <span class="cf">break</span><span class="op">;</span></span>
-<span id="cb1-35"><a></a>        <span class="cf">default</span><span class="op">:</span></span>
-<span id="cb1-36"><a></a>            <span class="co">/* handle unexpected state */</span></span>
-<span id="cb1-37"><a></a>            <span class="cf">break</span><span class="op">;</span></span>
-<span id="cb1-38"><a></a>    <span class="op">}</span></span>
-<span id="cb1-39"><a></a><span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb1-1"><a aria-label="1"></a><span class="kw">enum</span> device_states <span class="op">{</span> init<span class="op">,</span> run<span class="op">,</span> error_entry<span class="op">,</span> error_run<span class="op">,</span> error_exit <span class="op">};</span></span>
+<span id="cb1-2"><a aria-label="2"></a></span>
+<span id="cb1-3"><a aria-label="3"></a><span class="dt">int</span> device_state <span class="op">=</span> init<span class="op">;</span> <span class="co">// initialize state</span></span>
+<span id="cb1-4"><a aria-label="4"></a></span>
+<span id="cb1-5"><a aria-label="5"></a><span class="co">/* structure to bookkeep state variables */</span></span>
+<span id="cb1-6"><a aria-label="6"></a><span class="kw">struct</span> device_state_vars <span class="op">{</span></span>
+<span id="cb1-7"><a aria-label="7"></a>    <span class="dt">int</span> var1<span class="op">;</span></span>
+<span id="cb1-8"><a aria-label="8"></a>    <span class="dt">int</span> var2<span class="op">;</span></span>
+<span id="cb1-9"><a aria-label="9"></a><span class="op">};</span></span>
+<span id="cb1-10"><a aria-label="10"></a></span>
+<span id="cb1-11"><a aria-label="11"></a><span class="cf">while</span> <span class="op">(</span><span class="dv">1</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-12"><a aria-label="12"></a>    <span class="cf">switch</span> <span class="op">(</span>device_state<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-13"><a aria-label="13"></a>        <span class="cf">case</span> init<span class="op">:</span></span>
+<span id="cb1-14"><a aria-label="14"></a>            <span class="co">/* do stuff to initialize device */</span></span>
+<span id="cb1-15"><a aria-label="15"></a>            device_state <span class="op">=</span> run<span class="op">;</span> <span class="co">// change the state</span></span>
+<span id="cb1-16"><a aria-label="16"></a>            <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb1-17"><a aria-label="17"></a>        <span class="cf">case</span> run<span class="op">:</span></span>
+<span id="cb1-18"><a aria-label="18"></a>            <span class="co">/* run device */</span></span>
+<span id="cb1-19"><a aria-label="19"></a>            <span class="cf">if</span> <span class="op">(</span>condition<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-20"><a aria-label="20"></a>                device_state <span class="op">=</span> error<span class="op">;</span></span>
+<span id="cb1-21"><a aria-label="21"></a>            <span class="op">}</span></span>
+<span id="cb1-22"><a aria-label="22"></a>            <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb1-23"><a aria-label="23"></a>        <span class="cf">case</span> error_entry<span class="op">:</span></span>
+<span id="cb1-24"><a aria-label="24"></a>            illuminate_error_led<span class="op">();</span></span>
+<span id="cb1-25"><a aria-label="25"></a>            <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb1-26"><a aria-label="26"></a>        <span class="cf">case</span> error_run<span class="op">:</span></span>
+<span id="cb1-27"><a aria-label="27"></a>            <span class="cf">if</span> <span class="op">(</span>condition_to_leave_error<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-28"><a aria-label="28"></a>                device_state <span class="op">=</span> error_exit<span class="op">;</span></span>
+<span id="cb1-29"><a aria-label="29"></a>            <span class="op">}</span></span>
+<span id="cb1-30"><a aria-label="30"></a>            <span class="cf">break</span></span>
+<span id="cb1-31"><a aria-label="31"></a>        <span class="cf">case</span> error_entry<span class="op">:</span></span>
+<span id="cb1-32"><a aria-label="32"></a>            turn_off_error_led<span class="op">();</span></span>
+<span id="cb1-33"><a aria-label="33"></a>            device_state <span class="op">=</span> run<span class="op">;</span></span>
+<span id="cb1-34"><a aria-label="34"></a>            <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb1-35"><a aria-label="35"></a>        <span class="cf">default</span><span class="op">:</span></span>
+<span id="cb1-36"><a aria-label="36"></a>            <span class="co">/* handle unexpected state */</span></span>
+<span id="cb1-37"><a aria-label="37"></a>            <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb1-38"><a aria-label="38"></a>    <span class="op">}</span></span>
+<span id="cb1-39"><a aria-label="39"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The switch-case approach loses some of its elegance when there are many states and many transitions and states have entry / exit routines.</p>
 </section>
 <section id="state-machine-framework-1" class="slide level2">
@@ -310,7 +316,7 @@ Dr.&nbsp;Mark Palmeri, M.D., Ph.D.
 </section>
 <section id="prj.conf" class="slide level2">
 <h2>prj.conf</h2>
-<div class="sourceCode" id="cb2"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb2-1"><a></a>CONFIG_SMF<span class="op">=</span>y</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb2-1"><a aria-label="1"></a>CONFIG_SMF<span class="op">=</span>y</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section></section>
 <section>
 <section id="flat-state-machine-example" class="title-slide slide level1 center">
@@ -319,39 +325,39 @@ Dr.&nbsp;Mark Palmeri, M.D., Ph.D.
 </section>
 <section id="main.c" class="slide level2">
 <h2><code>main.c</code></h2>
-<div class="sourceCode" id="cb3"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb3-1"><a></a><span class="pp">#include </span><span class="im">&lt;zephyr/kernel.h&gt;</span></span>
-<span id="cb3-2"><a></a><span class="pp">#include </span><span class="im">&lt;zephyr/drivers/gpio.h&gt;</span></span>
-<span id="cb3-3"><a></a><span class="pp">#include </span><span class="im">&lt;zephyr/smf.h&gt;</span></span>
-<span id="cb3-4"><a></a></span>
-<span id="cb3-5"><a></a><span class="pp">#define SW0_NODE        DT_ALIAS</span><span class="op">(</span><span class="pp">sw0</span><span class="op">)</span></span>
-<span id="cb3-6"><a></a></span>
-<span id="cb3-7"><a></a><span class="co">/* List of events */</span></span>
-<span id="cb3-8"><a></a>K_EVENT_DEFINE<span class="op">(</span>button_events<span class="op">);</span></span>
-<span id="cb3-9"><a></a><span class="pp">#define FREQ_UP_BTN_PRESS BIT</span><span class="op">(</span><span class="dv">0</span><span class="op">)</span></span>
-<span id="cb3-10"><a></a><span class="pp">#define FREQ_DOWN_BTN_PRESS BIT</span><span class="op">(</span><span class="dv">1</span><span class="op">)</span></span>
-<span id="cb3-11"><a></a><span class="pp">#define SLEEP_BTN_PRESS BIT</span><span class="op">(</span><span class="dv">2</span><span class="op">)</span></span>
-<span id="cb3-12"><a></a><span class="pp">#define RESET_BTN_PRESS BIT</span><span class="op">(</span><span class="dv">3</span><span class="op">)</span></span>
-<span id="cb3-13"><a></a></span>
-<span id="cb3-14"><a></a><span class="dt">static</span> <span class="dt">const</span> <span class="kw">struct</span> gpio_dt_spec button <span class="op">=</span></span>
-<span id="cb3-15"><a></a>        GPIO_DT_SPEC_GET_OR<span class="op">(</span>SW0_NODE<span class="op">,</span> gpios<span class="op">,</span> <span class="op">{</span><span class="dv">0</span><span class="op">});</span></span>
-<span id="cb3-16"><a></a></span>
-<span id="cb3-17"><a></a><span class="dt">static</span> <span class="kw">struct</span> gpio_callback button_cb_data<span class="op">;</span></span>
-<span id="cb3-18"><a></a></span>
-<span id="cb3-19"><a></a><span class="co">/* Forward declaration of state table */</span></span>
-<span id="cb3-20"><a></a><span class="dt">static</span> <span class="dt">const</span> <span class="kw">struct</span> smf_state demo_states<span class="op">[];</span></span>
-<span id="cb3-21"><a></a></span>
-<span id="cb3-22"><a></a><span class="co">/* List of demo states */</span></span>
-<span id="cb3-23"><a></a><span class="kw">enum</span> demo_state <span class="op">{</span> INIT<span class="op">,</span> S0<span class="op">,</span> S1 <span class="op">};</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb3-1"><a aria-label="1"></a><span class="pp">#include </span><span class="im">&lt;zephyr/kernel.h&gt;</span></span>
+<span id="cb3-2"><a aria-label="2"></a><span class="pp">#include </span><span class="im">&lt;zephyr/drivers/gpio.h&gt;</span></span>
+<span id="cb3-3"><a aria-label="3"></a><span class="pp">#include </span><span class="im">&lt;zephyr/smf.h&gt;</span></span>
+<span id="cb3-4"><a aria-label="4"></a></span>
+<span id="cb3-5"><a aria-label="5"></a><span class="pp">#define SW0_NODE        DT_ALIAS</span><span class="op">(</span><span class="pp">sw0</span><span class="op">)</span></span>
+<span id="cb3-6"><a aria-label="6"></a></span>
+<span id="cb3-7"><a aria-label="7"></a><span class="co">/* List of events */</span></span>
+<span id="cb3-8"><a aria-label="8"></a>K_EVENT_DEFINE<span class="op">(</span>button_events<span class="op">);</span></span>
+<span id="cb3-9"><a aria-label="9"></a><span class="pp">#define FREQ_UP_BTN_PRESS BIT</span><span class="op">(</span><span class="dv">0</span><span class="op">)</span></span>
+<span id="cb3-10"><a aria-label="10"></a><span class="pp">#define FREQ_DOWN_BTN_PRESS BIT</span><span class="op">(</span><span class="dv">1</span><span class="op">)</span></span>
+<span id="cb3-11"><a aria-label="11"></a><span class="pp">#define SLEEP_BTN_PRESS BIT</span><span class="op">(</span><span class="dv">2</span><span class="op">)</span></span>
+<span id="cb3-12"><a aria-label="12"></a><span class="pp">#define RESET_BTN_PRESS BIT</span><span class="op">(</span><span class="dv">3</span><span class="op">)</span></span>
+<span id="cb3-13"><a aria-label="13"></a></span>
+<span id="cb3-14"><a aria-label="14"></a><span class="dt">static</span> <span class="dt">const</span> <span class="kw">struct</span> gpio_dt_spec button <span class="op">=</span></span>
+<span id="cb3-15"><a aria-label="15"></a>        GPIO_DT_SPEC_GET_OR<span class="op">(</span>SW0_NODE<span class="op">,</span> gpios<span class="op">,</span> <span class="op">{</span><span class="dv">0</span><span class="op">});</span></span>
+<span id="cb3-16"><a aria-label="16"></a></span>
+<span id="cb3-17"><a aria-label="17"></a><span class="dt">static</span> <span class="kw">struct</span> gpio_callback button_cb_data<span class="op">;</span></span>
+<span id="cb3-18"><a aria-label="18"></a></span>
+<span id="cb3-19"><a aria-label="19"></a><span class="co">/* Forward declaration of state table */</span></span>
+<span id="cb3-20"><a aria-label="20"></a><span class="dt">static</span> <span class="dt">const</span> <span class="kw">struct</span> smf_state demo_states<span class="op">[];</span></span>
+<span id="cb3-21"><a aria-label="21"></a></span>
+<span id="cb3-22"><a aria-label="22"></a><span class="co">/* List of demo states */</span></span>
+<span id="cb3-23"><a aria-label="23"></a><span class="kw">enum</span> demo_state <span class="op">{</span> INIT<span class="op">,</span> S0<span class="op">,</span> S1 <span class="op">};</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="smf-context-struct" class="slide level2">
 <h2>SMF Context Struct</h2>
-<div class="sourceCode" id="cb4"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb4-1"><a></a><span class="co">/* User defined object */</span></span>
-<span id="cb4-2"><a></a><span class="kw">struct</span> s_object <span class="op">{</span></span>
-<span id="cb4-3"><a></a>        <span class="co">/* This must be first */</span></span>
-<span id="cb4-4"><a></a>        <span class="kw">struct</span> smf_ctx ctx<span class="op">;</span></span>
-<span id="cb4-5"><a></a></span>
-<span id="cb4-6"><a></a>        <span class="co">/* Other state specific data add here */</span></span>
-<span id="cb4-7"><a></a><span class="op">}</span> s_obj<span class="op">;</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb4-1"><a aria-label="1"></a><span class="co">/* User defined object */</span></span>
+<span id="cb4-2"><a aria-label="2"></a><span class="kw">struct</span> s_object <span class="op">{</span></span>
+<span id="cb4-3"><a aria-label="3"></a>        <span class="co">/* This must be first */</span></span>
+<span id="cb4-4"><a aria-label="4"></a>        <span class="kw">struct</span> smf_ctx ctx<span class="op">;</span></span>
+<span id="cb4-5"><a aria-label="5"></a></span>
+<span id="cb4-6"><a aria-label="6"></a>        <span class="co">/* Other state specific data add here */</span></span>
+<span id="cb4-7"><a aria-label="7"></a><span class="op">}</span> s_obj<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Struct that stores information about the previous and current state.</li>
 <li>Stores state termination value.</li>
@@ -360,110 +366,110 @@ Dr.&nbsp;Mark Palmeri, M.D., Ph.D.
 </section>
 <section class="slide level2">
 
-<div class="sourceCode" id="cb5"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb5-1"><a></a><span class="co">// SMF Function Prototypes</span></span>
-<span id="cb5-2"><a></a><span class="co">// </span><span class="al">NOTE</span><span class="co">: return type for run functions is enum; the entry/exit functions return void</span></span>
-<span id="cb5-3"><a></a><span class="dt">static</span> <span class="kw">enum</span> smf_state_result init_run<span class="op">(</span><span class="dt">void</span> <span class="op">*</span>o<span class="op">);</span></span>
-<span id="cb5-4"><a></a><span class="dt">static</span> <span class="dt">void</span> s0_entry<span class="op">(</span><span class="dt">void</span> <span class="op">*</span>o<span class="op">);</span></span>
-<span id="cb5-5"><a></a><span class="dt">static</span> <span class="kw">enum</span> smf_state_result s0_run<span class="op">(</span><span class="dt">void</span> <span class="op">*</span>o<span class="op">);</span></span>
-<span id="cb5-6"><a></a><span class="dt">static</span> <span class="dt">void</span> s1_entry<span class="op">(</span><span class="dt">void</span> <span class="op">*</span>o<span class="op">);</span></span>
-<span id="cb5-7"><a></a><span class="dt">static</span> <span class="kw">enum</span> smf_state_result s1_run<span class="op">(</span><span class="dt">void</span> <span class="op">*</span>o<span class="op">);</span></span>
-<span id="cb5-8"><a></a></span>
-<span id="cb5-9"><a></a><span class="dt">static</span> <span class="kw">enum</span> smf_state_result init_run<span class="op">(</span><span class="dt">void</span> <span class="op">*</span>o<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb5-10"><a></a>    <span class="dt">int</span> ret<span class="op">;</span></span>
-<span id="cb5-11"><a></a></span>
-<span id="cb5-12"><a></a>    <span class="cf">if</span> <span class="op">(!</span>gpio_is_ready_dt<span class="op">(&amp;</span>button<span class="op">))</span> <span class="op">{</span></span>
-<span id="cb5-13"><a></a>            printk<span class="op">(</span><span class="st">"Error: button device </span><span class="sc">%s</span><span class="st"> is not ready</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span></span>
-<span id="cb5-14"><a></a>                    button<span class="op">.</span>port<span class="op">-&gt;</span>name<span class="op">);</span></span>
-<span id="cb5-15"><a></a>    <span class="op">}</span></span>
-<span id="cb5-16"><a></a></span>
-<span id="cb5-17"><a></a>    ret <span class="op">=</span> gpio_pin_configure_dt<span class="op">(&amp;</span>button<span class="op">,</span> GPIO_INPUT<span class="op">);</span></span>
-<span id="cb5-18"><a></a>    <span class="cf">if</span> <span class="op">(</span>ret <span class="op">!=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb5-19"><a></a>            printk<span class="op">(</span><span class="st">"Error </span><span class="sc">%d</span><span class="st">: failed to configure </span><span class="sc">%s</span><span class="st"> pin </span><span class="sc">%d\n</span><span class="st">"</span><span class="op">,</span></span>
-<span id="cb5-20"><a></a>                    ret<span class="op">,</span> button<span class="op">.</span>port<span class="op">-&gt;</span>name<span class="op">,</span> button<span class="op">.</span>pin<span class="op">);</span></span>
-<span id="cb5-21"><a></a>            <span class="cf">return</span><span class="op">;</span></span>
-<span id="cb5-22"><a></a>    <span class="op">}</span></span>
-<span id="cb5-23"><a></a></span>
-<span id="cb5-24"><a></a>    ret <span class="op">=</span> gpio_pin_interrupt_configure_dt<span class="op">(&amp;</span>button<span class="op">,</span></span>
-<span id="cb5-25"><a></a>            GPIO_INT_EDGE_TO_ACTIVE<span class="op">);</span></span>
-<span id="cb5-26"><a></a>    <span class="cf">if</span> <span class="op">(</span>ret <span class="op">!=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb5-27"><a></a>            printk<span class="op">(</span><span class="st">"Error </span><span class="sc">%d</span><span class="st">: failed to configure interrupt on </span><span class="sc">%s</span><span class="st"> pin </span><span class="sc">%d\n</span><span class="st">"</span><span class="op">,</span></span>
-<span id="cb5-28"><a></a>                    ret<span class="op">,</span> button<span class="op">.</span>port<span class="op">-&gt;</span>name<span class="op">,</span> button<span class="op">.</span>pin<span class="op">);</span></span>
-<span id="cb5-29"><a></a>            <span class="cf">return</span><span class="op">;</span></span>
-<span id="cb5-30"><a></a>    <span class="op">}</span></span>
-<span id="cb5-31"><a></a></span>
-<span id="cb5-32"><a></a>    gpio_init_callback<span class="op">(&amp;</span>button_cb_data<span class="op">,</span> button_pressed<span class="op">,</span> BIT<span class="op">(</span>button<span class="op">.</span>pin<span class="op">));</span></span>
-<span id="cb5-33"><a></a>    gpio_add_callback<span class="op">(</span>button<span class="op">.</span>port<span class="op">,</span> <span class="op">&amp;</span>button_cb_data<span class="op">);</span></span>
-<span id="cb5-34"><a></a></span>
-<span id="cb5-35"><a></a>    smf_set_state<span class="op">(</span>SMF_CTX<span class="op">(&amp;</span>s_obj<span class="op">),</span> <span class="op">&amp;</span>demo_states<span class="op">[</span>S0<span class="op">]);</span></span>
-<span id="cb5-36"><a></a></span>
-<span id="cb5-37"><a></a>    <span class="cf">return</span> SMF_EVENT_ERROR<span class="op">;</span></span>
-<span id="cb5-38"><a></a><span class="op">}</span></span>
-<span id="cb5-39"><a></a></span>
-<span id="cb5-40"><a></a><span class="co">/* State S0 */</span></span>
-<span id="cb5-41"><a></a><span class="dt">static</span> <span class="dt">void</span> s0_entry<span class="op">(</span><span class="dt">void</span> <span class="op">*</span>o<span class="op">)</span></span>
-<span id="cb5-42"><a></a><span class="op">{</span></span>
-<span id="cb5-43"><a></a>    printk<span class="op">(</span><span class="st">"STATE0</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
-<span id="cb5-44"><a></a><span class="op">}</span></span>
-<span id="cb5-45"><a></a></span>
-<span id="cb5-46"><a></a><span class="dt">static</span> <span class="kw">enum</span> smf_state_result s0_run<span class="op">(</span><span class="dt">void</span> <span class="op">*</span>o<span class="op">)</span></span>
-<span id="cb5-47"><a></a><span class="op">{</span></span>
-<span id="cb5-48"><a></a>    <span class="co">/* Change states on Button Press Event */</span></span>
-<span id="cb5-49"><a></a>    <span class="dt">int32_t</span> events <span class="op">=</span> k_event_wait<span class="op">(&amp;</span>button_events<span class="op">,</span> FREQ_UP_BTN_PRESS<span class="op">,</span> <span class="kw">true</span><span class="op">,</span> K_FOREVER<span class="op">);</span></span>
-<span id="cb5-50"><a></a>    <span class="cf">if</span> <span class="op">(</span>events <span class="op">&amp;</span> FREQ_UP_BTN_PRESS<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb5-51"><a></a>            smf_set_state<span class="op">(</span>SMF_CTX<span class="op">(&amp;</span>s_obj<span class="op">),</span> <span class="op">&amp;</span>demo_states<span class="op">[</span>S1<span class="op">]);</span></span>
-<span id="cb5-52"><a></a>    <span class="op">}</span></span>
-<span id="cb5-53"><a></a></span>
-<span id="cb5-54"><a></a>    <span class="cf">return</span> SMF_EVENT_HANDLED<span class="op">;</span></span>
-<span id="cb5-55"><a></a><span class="op">}</span></span>
-<span id="cb5-56"><a></a></span>
-<span id="cb5-57"><a></a><span class="co">/* State S1 */</span></span>
-<span id="cb5-58"><a></a><span class="dt">static</span> <span class="dt">void</span> s1_entry<span class="op">(</span><span class="dt">void</span> <span class="op">*</span>o<span class="op">)</span></span>
-<span id="cb5-59"><a></a><span class="op">{</span></span>
-<span id="cb5-60"><a></a>    printk<span class="op">(</span><span class="st">"STATE1</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
-<span id="cb5-61"><a></a><span class="op">}</span></span>
-<span id="cb5-62"><a></a></span>
-<span id="cb5-63"><a></a><span class="dt">static</span> <span class="kw">enum</span> smf_state_result s1_run<span class="op">(</span><span class="dt">void</span> <span class="op">*</span>o<span class="op">)</span></span>
-<span id="cb5-64"><a></a><span class="op">{</span></span>
-<span id="cb5-65"><a></a>    <span class="co">/* Change states on Button Press Event */</span></span>
-<span id="cb5-66"><a></a>    <span class="dt">int32_t</span> events <span class="op">=</span> k_event_wait<span class="op">(&amp;</span>button_events<span class="op">,</span> FREQ_DOWN_BTN_PRESS<span class="op">,</span> <span class="kw">true</span><span class="op">,</span> K_FOREVER<span class="op">);</span></span>
-<span id="cb5-67"><a></a>    <span class="cf">if</span> <span class="op">(</span>events <span class="op">&amp;</span> FREQ_DOWN_BTN_PRESS<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb5-68"><a></a>            smf_set_state<span class="op">(</span>SMF_CTX<span class="op">(&amp;</span>s_obj<span class="op">),</span> <span class="op">&amp;</span>demo_states<span class="op">[</span>S0<span class="op">]);</span></span>
-<span id="cb5-69"><a></a>    <span class="op">}</span></span>
-<span id="cb5-70"><a></a></span>
-<span id="cb5-71"><a></a>    <span class="cf">return</span> SMF_EVENT_HANDLED<span class="op">;</span></span>
-<span id="cb5-72"><a></a><span class="op">}</span></span>
-<span id="cb5-73"><a></a></span>
-<span id="cb5-74"><a></a><span class="co">/* Populate state table */</span></span>
-<span id="cb5-75"><a></a><span class="dt">static</span> <span class="dt">const</span> <span class="kw">struct</span> smf_state demo_states<span class="op">[]</span> <span class="op">=</span> <span class="op">{</span></span>
-<span id="cb5-76"><a></a>    <span class="op">[</span>INIT<span class="op">]</span> <span class="op">=</span> SMF_CREATE_STATE<span class="op">(</span>NULL<span class="op">,</span> init_run<span class="op">,</span> NULL<span class="op">,</span> NULL<span class="op">,</span> NULL<span class="op">),</span></span>
-<span id="cb5-77"><a></a>    <span class="op">[</span>S0<span class="op">]</span> <span class="op">=</span> SMF_CREATE_STATE<span class="op">(</span>s0_entry<span class="op">,</span> s0_run<span class="op">,</span> NULL<span class="op">,</span> NULL<span class="op">,</span> NULL<span class="op">),</span></span>
-<span id="cb5-78"><a></a>    <span class="op">[</span>S1<span class="op">]</span> <span class="op">=</span> SMF_CREATE_STATE<span class="op">(</span>s1_entry<span class="op">,</span> s1_run<span class="op">,</span> NULL<span class="op">,</span> NULL<span class="op">,</span> NULL<span class="op">),</span></span>
-<span id="cb5-79"><a></a><span class="op">};</span></span>
-<span id="cb5-80"><a></a></span>
-<span id="cb5-81"><a></a><span class="dt">void</span> button_pressed<span class="op">(</span><span class="dt">const</span> <span class="kw">struct</span> device <span class="op">*</span>dev<span class="op">,</span> <span class="kw">struct</span> gpio_callback <span class="op">*</span>cb<span class="op">,</span> <span class="dt">uint32_t</span> pins<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb5-82"><a></a>    <span class="co">/* Generate Button Press Event */</span></span>
-<span id="cb5-83"><a></a>    k_event_post<span class="op">(&amp;</span>button_events<span class="op">,</span> FREQ_UP_BTN_PRESS<span class="op">);</span></span>
-<span id="cb5-84"><a></a><span class="op">}</span></span>
-<span id="cb5-85"><a></a></span>
-<span id="cb5-86"><a></a><span class="dt">int</span> main<span class="op">(</span><span class="dt">void</span><span class="op">)</span></span>
-<span id="cb5-87"><a></a><span class="op">{</span></span>
-<span id="cb5-88"><a></a>    <span class="co">/* Set initial state */</span></span>
-<span id="cb5-89"><a></a>    smf_set_initial<span class="op">(</span>SMF_CTX<span class="op">(&amp;</span>s_obj<span class="op">),</span> <span class="op">&amp;</span>demo_states<span class="op">[</span>INIT<span class="op">]);</span></span>
-<span id="cb5-90"><a></a></span>
-<span id="cb5-91"><a></a>    <span class="co">/* Run the state machine */</span></span>
-<span id="cb5-92"><a></a>    <span class="cf">while</span><span class="op">(</span><span class="dv">1</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb5-93"><a></a>        <span class="co">/* Block until an event is detected */</span></span>
-<span id="cb5-94"><a></a>        <span class="dt">int</span> events <span class="op">=</span> k_event_wait<span class="op">(</span>button_events<span class="op">,</span> EVENT_BTN_PRESS<span class="op">,</span> <span class="kw">true</span><span class="op">,</span> K_FOREVER<span class="op">);</span></span>
-<span id="cb5-95"><a></a></span>
-<span id="cb5-96"><a></a>        <span class="co">/* State machine terminates if a non-zero value is returned */</span></span>
-<span id="cb5-97"><a></a>        ret <span class="op">=</span> smf_run_state<span class="op">(</span>SMF_CTX<span class="op">(&amp;</span>s_obj<span class="op">));</span></span>
-<span id="cb5-98"><a></a>        <span class="cf">if</span> <span class="op">(</span>ret<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb5-99"><a></a>            <span class="co">/* handle return code and terminate state machine */</span></span>
-<span id="cb5-100"><a></a>            smf_set_terminate<span class="op">(</span>SMF_CTX<span class="op">(&amp;</span>s_obj<span class="op">),</span> ret<span class="op">);</span></span>
-<span id="cb5-101"><a></a>            <span class="cf">break</span><span class="op">;</span></span>
-<span id="cb5-102"><a></a>        <span class="op">}</span></span>
-<span id="cb5-103"><a></a>    <span class="op">}</span></span>
-<span id="cb5-104"><a></a><span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb5-1"><a aria-label="1"></a><span class="co">// SMF Function Prototypes</span></span>
+<span id="cb5-2"><a aria-label="2"></a><span class="co">// </span><span class="al">NOTE</span><span class="co">: return type for run functions is enum; the entry/exit functions return void</span></span>
+<span id="cb5-3"><a aria-label="3"></a><span class="dt">static</span> <span class="kw">enum</span> smf_state_result init_run<span class="op">(</span><span class="dt">void</span> <span class="op">*</span>o<span class="op">);</span></span>
+<span id="cb5-4"><a aria-label="4"></a><span class="dt">static</span> <span class="dt">void</span> s0_entry<span class="op">(</span><span class="dt">void</span> <span class="op">*</span>o<span class="op">);</span></span>
+<span id="cb5-5"><a aria-label="5"></a><span class="dt">static</span> <span class="kw">enum</span> smf_state_result s0_run<span class="op">(</span><span class="dt">void</span> <span class="op">*</span>o<span class="op">);</span></span>
+<span id="cb5-6"><a aria-label="6"></a><span class="dt">static</span> <span class="dt">void</span> s1_entry<span class="op">(</span><span class="dt">void</span> <span class="op">*</span>o<span class="op">);</span></span>
+<span id="cb5-7"><a aria-label="7"></a><span class="dt">static</span> <span class="kw">enum</span> smf_state_result s1_run<span class="op">(</span><span class="dt">void</span> <span class="op">*</span>o<span class="op">);</span></span>
+<span id="cb5-8"><a aria-label="8"></a></span>
+<span id="cb5-9"><a aria-label="9"></a><span class="dt">static</span> <span class="kw">enum</span> smf_state_result init_run<span class="op">(</span><span class="dt">void</span> <span class="op">*</span>o<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb5-10"><a aria-label="10"></a>    <span class="dt">int</span> ret<span class="op">;</span></span>
+<span id="cb5-11"><a aria-label="11"></a></span>
+<span id="cb5-12"><a aria-label="12"></a>    <span class="cf">if</span> <span class="op">(!</span>gpio_is_ready_dt<span class="op">(&amp;</span>button<span class="op">))</span> <span class="op">{</span></span>
+<span id="cb5-13"><a aria-label="13"></a>            printk<span class="op">(</span><span class="st">"Error: button device </span><span class="sc">%s</span><span class="st"> is not ready</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span></span>
+<span id="cb5-14"><a aria-label="14"></a>                    button<span class="op">.</span>port<span class="op">-&gt;</span>name<span class="op">);</span></span>
+<span id="cb5-15"><a aria-label="15"></a>    <span class="op">}</span></span>
+<span id="cb5-16"><a aria-label="16"></a></span>
+<span id="cb5-17"><a aria-label="17"></a>    ret <span class="op">=</span> gpio_pin_configure_dt<span class="op">(&amp;</span>button<span class="op">,</span> GPIO_INPUT<span class="op">);</span></span>
+<span id="cb5-18"><a aria-label="18"></a>    <span class="cf">if</span> <span class="op">(</span>ret <span class="op">!=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb5-19"><a aria-label="19"></a>            printk<span class="op">(</span><span class="st">"Error </span><span class="sc">%d</span><span class="st">: failed to configure </span><span class="sc">%s</span><span class="st"> pin </span><span class="sc">%d\n</span><span class="st">"</span><span class="op">,</span></span>
+<span id="cb5-20"><a aria-label="20"></a>                    ret<span class="op">,</span> button<span class="op">.</span>port<span class="op">-&gt;</span>name<span class="op">,</span> button<span class="op">.</span>pin<span class="op">);</span></span>
+<span id="cb5-21"><a aria-label="21"></a>            <span class="cf">return</span><span class="op">;</span></span>
+<span id="cb5-22"><a aria-label="22"></a>    <span class="op">}</span></span>
+<span id="cb5-23"><a aria-label="23"></a></span>
+<span id="cb5-24"><a aria-label="24"></a>    ret <span class="op">=</span> gpio_pin_interrupt_configure_dt<span class="op">(&amp;</span>button<span class="op">,</span></span>
+<span id="cb5-25"><a aria-label="25"></a>            GPIO_INT_EDGE_TO_ACTIVE<span class="op">);</span></span>
+<span id="cb5-26"><a aria-label="26"></a>    <span class="cf">if</span> <span class="op">(</span>ret <span class="op">!=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb5-27"><a aria-label="27"></a>            printk<span class="op">(</span><span class="st">"Error </span><span class="sc">%d</span><span class="st">: failed to configure interrupt on </span><span class="sc">%s</span><span class="st"> pin </span><span class="sc">%d\n</span><span class="st">"</span><span class="op">,</span></span>
+<span id="cb5-28"><a aria-label="28"></a>                    ret<span class="op">,</span> button<span class="op">.</span>port<span class="op">-&gt;</span>name<span class="op">,</span> button<span class="op">.</span>pin<span class="op">);</span></span>
+<span id="cb5-29"><a aria-label="29"></a>            <span class="cf">return</span><span class="op">;</span></span>
+<span id="cb5-30"><a aria-label="30"></a>    <span class="op">}</span></span>
+<span id="cb5-31"><a aria-label="31"></a></span>
+<span id="cb5-32"><a aria-label="32"></a>    gpio_init_callback<span class="op">(&amp;</span>button_cb_data<span class="op">,</span> button_pressed<span class="op">,</span> BIT<span class="op">(</span>button<span class="op">.</span>pin<span class="op">));</span></span>
+<span id="cb5-33"><a aria-label="33"></a>    gpio_add_callback<span class="op">(</span>button<span class="op">.</span>port<span class="op">,</span> <span class="op">&amp;</span>button_cb_data<span class="op">);</span></span>
+<span id="cb5-34"><a aria-label="34"></a></span>
+<span id="cb5-35"><a aria-label="35"></a>    smf_set_state<span class="op">(</span>SMF_CTX<span class="op">(&amp;</span>s_obj<span class="op">),</span> <span class="op">&amp;</span>demo_states<span class="op">[</span>S0<span class="op">]);</span></span>
+<span id="cb5-36"><a aria-label="36"></a></span>
+<span id="cb5-37"><a aria-label="37"></a>    <span class="cf">return</span> SMF_EVENT_ERROR<span class="op">;</span></span>
+<span id="cb5-38"><a aria-label="38"></a><span class="op">}</span></span>
+<span id="cb5-39"><a aria-label="39"></a></span>
+<span id="cb5-40"><a aria-label="40"></a><span class="co">/* State S0 */</span></span>
+<span id="cb5-41"><a aria-label="41"></a><span class="dt">static</span> <span class="dt">void</span> s0_entry<span class="op">(</span><span class="dt">void</span> <span class="op">*</span>o<span class="op">)</span></span>
+<span id="cb5-42"><a aria-label="42"></a><span class="op">{</span></span>
+<span id="cb5-43"><a aria-label="43"></a>    printk<span class="op">(</span><span class="st">"STATE0</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb5-44"><a aria-label="44"></a><span class="op">}</span></span>
+<span id="cb5-45"><a aria-label="45"></a></span>
+<span id="cb5-46"><a aria-label="46"></a><span class="dt">static</span> <span class="kw">enum</span> smf_state_result s0_run<span class="op">(</span><span class="dt">void</span> <span class="op">*</span>o<span class="op">)</span></span>
+<span id="cb5-47"><a aria-label="47"></a><span class="op">{</span></span>
+<span id="cb5-48"><a aria-label="48"></a>    <span class="co">/* Change states on Button Press Event */</span></span>
+<span id="cb5-49"><a aria-label="49"></a>    <span class="dt">int32_t</span> events <span class="op">=</span> k_event_wait<span class="op">(&amp;</span>button_events<span class="op">,</span> FREQ_UP_BTN_PRESS<span class="op">,</span> <span class="kw">true</span><span class="op">,</span> K_FOREVER<span class="op">);</span></span>
+<span id="cb5-50"><a aria-label="50"></a>    <span class="cf">if</span> <span class="op">(</span>events <span class="op">&amp;</span> FREQ_UP_BTN_PRESS<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb5-51"><a aria-label="51"></a>            smf_set_state<span class="op">(</span>SMF_CTX<span class="op">(&amp;</span>s_obj<span class="op">),</span> <span class="op">&amp;</span>demo_states<span class="op">[</span>S1<span class="op">]);</span></span>
+<span id="cb5-52"><a aria-label="52"></a>    <span class="op">}</span></span>
+<span id="cb5-53"><a aria-label="53"></a></span>
+<span id="cb5-54"><a aria-label="54"></a>    <span class="cf">return</span> SMF_EVENT_HANDLED<span class="op">;</span></span>
+<span id="cb5-55"><a aria-label="55"></a><span class="op">}</span></span>
+<span id="cb5-56"><a aria-label="56"></a></span>
+<span id="cb5-57"><a aria-label="57"></a><span class="co">/* State S1 */</span></span>
+<span id="cb5-58"><a aria-label="58"></a><span class="dt">static</span> <span class="dt">void</span> s1_entry<span class="op">(</span><span class="dt">void</span> <span class="op">*</span>o<span class="op">)</span></span>
+<span id="cb5-59"><a aria-label="59"></a><span class="op">{</span></span>
+<span id="cb5-60"><a aria-label="60"></a>    printk<span class="op">(</span><span class="st">"STATE1</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb5-61"><a aria-label="61"></a><span class="op">}</span></span>
+<span id="cb5-62"><a aria-label="62"></a></span>
+<span id="cb5-63"><a aria-label="63"></a><span class="dt">static</span> <span class="kw">enum</span> smf_state_result s1_run<span class="op">(</span><span class="dt">void</span> <span class="op">*</span>o<span class="op">)</span></span>
+<span id="cb5-64"><a aria-label="64"></a><span class="op">{</span></span>
+<span id="cb5-65"><a aria-label="65"></a>    <span class="co">/* Change states on Button Press Event */</span></span>
+<span id="cb5-66"><a aria-label="66"></a>    <span class="dt">int32_t</span> events <span class="op">=</span> k_event_wait<span class="op">(&amp;</span>button_events<span class="op">,</span> FREQ_DOWN_BTN_PRESS<span class="op">,</span> <span class="kw">true</span><span class="op">,</span> K_FOREVER<span class="op">);</span></span>
+<span id="cb5-67"><a aria-label="67"></a>    <span class="cf">if</span> <span class="op">(</span>events <span class="op">&amp;</span> FREQ_DOWN_BTN_PRESS<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb5-68"><a aria-label="68"></a>            smf_set_state<span class="op">(</span>SMF_CTX<span class="op">(&amp;</span>s_obj<span class="op">),</span> <span class="op">&amp;</span>demo_states<span class="op">[</span>S0<span class="op">]);</span></span>
+<span id="cb5-69"><a aria-label="69"></a>    <span class="op">}</span></span>
+<span id="cb5-70"><a aria-label="70"></a></span>
+<span id="cb5-71"><a aria-label="71"></a>    <span class="cf">return</span> SMF_EVENT_HANDLED<span class="op">;</span></span>
+<span id="cb5-72"><a aria-label="72"></a><span class="op">}</span></span>
+<span id="cb5-73"><a aria-label="73"></a></span>
+<span id="cb5-74"><a aria-label="74"></a><span class="co">/* Populate state table */</span></span>
+<span id="cb5-75"><a aria-label="75"></a><span class="dt">static</span> <span class="dt">const</span> <span class="kw">struct</span> smf_state demo_states<span class="op">[]</span> <span class="op">=</span> <span class="op">{</span></span>
+<span id="cb5-76"><a aria-label="76"></a>    <span class="op">[</span>INIT<span class="op">]</span> <span class="op">=</span> SMF_CREATE_STATE<span class="op">(</span>NULL<span class="op">,</span> init_run<span class="op">,</span> NULL<span class="op">,</span> NULL<span class="op">,</span> NULL<span class="op">),</span></span>
+<span id="cb5-77"><a aria-label="77"></a>    <span class="op">[</span>S0<span class="op">]</span> <span class="op">=</span> SMF_CREATE_STATE<span class="op">(</span>s0_entry<span class="op">,</span> s0_run<span class="op">,</span> NULL<span class="op">,</span> NULL<span class="op">,</span> NULL<span class="op">),</span></span>
+<span id="cb5-78"><a aria-label="78"></a>    <span class="op">[</span>S1<span class="op">]</span> <span class="op">=</span> SMF_CREATE_STATE<span class="op">(</span>s1_entry<span class="op">,</span> s1_run<span class="op">,</span> NULL<span class="op">,</span> NULL<span class="op">,</span> NULL<span class="op">),</span></span>
+<span id="cb5-79"><a aria-label="79"></a><span class="op">};</span></span>
+<span id="cb5-80"><a aria-label="80"></a></span>
+<span id="cb5-81"><a aria-label="81"></a><span class="dt">void</span> button_pressed<span class="op">(</span><span class="dt">const</span> <span class="kw">struct</span> device <span class="op">*</span>dev<span class="op">,</span> <span class="kw">struct</span> gpio_callback <span class="op">*</span>cb<span class="op">,</span> <span class="dt">uint32_t</span> pins<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb5-82"><a aria-label="82"></a>    <span class="co">/* Generate Button Press Event */</span></span>
+<span id="cb5-83"><a aria-label="83"></a>    k_event_post<span class="op">(&amp;</span>button_events<span class="op">,</span> FREQ_UP_BTN_PRESS<span class="op">);</span></span>
+<span id="cb5-84"><a aria-label="84"></a><span class="op">}</span></span>
+<span id="cb5-85"><a aria-label="85"></a></span>
+<span id="cb5-86"><a aria-label="86"></a><span class="dt">int</span> main<span class="op">(</span><span class="dt">void</span><span class="op">)</span></span>
+<span id="cb5-87"><a aria-label="87"></a><span class="op">{</span></span>
+<span id="cb5-88"><a aria-label="88"></a>    <span class="co">/* Set initial state */</span></span>
+<span id="cb5-89"><a aria-label="89"></a>    smf_set_initial<span class="op">(</span>SMF_CTX<span class="op">(&amp;</span>s_obj<span class="op">),</span> <span class="op">&amp;</span>demo_states<span class="op">[</span>INIT<span class="op">]);</span></span>
+<span id="cb5-90"><a aria-label="90"></a></span>
+<span id="cb5-91"><a aria-label="91"></a>    <span class="co">/* Run the state machine */</span></span>
+<span id="cb5-92"><a aria-label="92"></a>    <span class="cf">while</span><span class="op">(</span><span class="dv">1</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb5-93"><a aria-label="93"></a>        <span class="co">/* Block until an event is detected */</span></span>
+<span id="cb5-94"><a aria-label="94"></a>        <span class="dt">int</span> events <span class="op">=</span> k_event_wait<span class="op">(</span>button_events<span class="op">,</span> EVENT_BTN_PRESS<span class="op">,</span> <span class="kw">true</span><span class="op">,</span> K_FOREVER<span class="op">);</span></span>
+<span id="cb5-95"><a aria-label="95"></a></span>
+<span id="cb5-96"><a aria-label="96"></a>        <span class="co">/* State machine terminates if a non-zero value is returned */</span></span>
+<span id="cb5-97"><a aria-label="97"></a>        ret <span class="op">=</span> smf_run_state<span class="op">(</span>SMF_CTX<span class="op">(&amp;</span>s_obj<span class="op">));</span></span>
+<span id="cb5-98"><a aria-label="98"></a>        <span class="cf">if</span> <span class="op">(</span>ret<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb5-99"><a aria-label="99"></a>            <span class="co">/* handle return code and terminate state machine */</span></span>
+<span id="cb5-100"><a aria-label="100"></a>            smf_set_terminate<span class="op">(</span>SMF_CTX<span class="op">(&amp;</span>s_obj<span class="op">),</span> ret<span class="op">);</span></span>
+<span id="cb5-101"><a aria-label="101"></a>            <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb5-102"><a aria-label="102"></a>        <span class="op">}</span></span>
+<span id="cb5-103"><a aria-label="103"></a>    <span class="op">}</span></span>
+<span id="cb5-104"><a aria-label="104"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="heirarchical-state-machine-example" class="slide level2">
 <h2>Heirarchical State Machine Example</h2>
@@ -483,123 +489,123 @@ Dr.&nbsp;Mark Palmeri, M.D., Ph.D.
 <h2>Avoiding Global Variables with <code>s_object</code> Struct</h2>
 <p>As you implement functionality within the SMF, you may wonder how to make a variable available in two different states — which is a good question, because a natural instinct might be to utilize a global variable, which we want to avoid.</p>
 <p>Generally, you can leverage the fact that the <code>s_object</code> struct we create for <code>smf_ctx</code> (ie, state machine context) is passed to all states as a pointer and populate it with members for your own purpose. You can declare an <code>s_object</code> struct template in the global scope that contains anything you need to access between states. Something like:</p>
-<div class="sourceCode" id="cb6"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb6-1"><a></a><span class="kw">struct</span> s_object <span class="op">{</span></span>
-<span id="cb6-2"><a></a>    <span class="kw">struct</span> smf_ctx ctx<span class="op">;</span> <span class="co">// must be first element</span></span>
-<span id="cb6-3"><a></a>    <span class="kw">struct</span> struct_type my_struct<span class="op">;</span></span>
-<span id="cb6-4"><a></a>    <span class="dt">int16_t</span> my_variable<span class="op">;</span></span>
-<span id="cb6-5"><a></a>    <span class="dt">int16_t</span> my_array<span class="op">[</span>ARR_LENGTH<span class="op">];</span></span>
-<span id="cb6-6"><a></a><span class="op">};</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb6-1"><a aria-label="1"></a><span class="kw">struct</span> s_object <span class="op">{</span></span>
+<span id="cb6-2"><a aria-label="2"></a>    <span class="kw">struct</span> smf_ctx ctx<span class="op">;</span> <span class="co">// must be first element</span></span>
+<span id="cb6-3"><a aria-label="3"></a>    <span class="kw">struct</span> struct_type my_struct<span class="op">;</span></span>
+<span id="cb6-4"><a aria-label="4"></a>    <span class="dt">int16_t</span> my_variable<span class="op">;</span></span>
+<span id="cb6-5"><a aria-label="5"></a>    <span class="dt">int16_t</span> my_array<span class="op">[</span>ARR_LENGTH<span class="op">];</span></span>
+<span id="cb6-6"><a aria-label="6"></a><span class="op">};</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>To be clear, this is merely defining a struct type and does not constitute creating a variable. Then, within <code>main()</code>, you can create an instance of this struct (that will be local to main) and populate the members with initial values — here, this example shows how to do this with a helper function:</p>
-<div class="sourceCode" id="cb7"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb7-1"><a></a><span class="pp">#define S_OBJ_SUCCESS         </span><span class="dv">0</span></span>
-<span id="cb7-2"><a></a><span class="pp">#define S_OBJ_ERR_NULL_PTR   </span><span class="op">-</span><span class="dv">1</span></span>
-<span id="cb7-3"><a></a><span class="pp">#define S_OBJ_ERR_BAD_CONFIG </span><span class="op">-</span><span class="dv">2</span><span class="pp"> </span><span class="co">// define your own error codes</span></span>
-<span id="cb7-4"><a></a></span>
-<span id="cb7-5"><a></a><span class="dt">int8_t</span> init_s_object<span class="op">(</span><span class="kw">struct</span> s_object <span class="op">*</span>s<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb7-6"><a></a>    <span class="cf">if</span> <span class="op">(</span>s <span class="op">==</span> NULL<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb7-7"><a></a>        <span class="cf">return</span> S_OBJ_ERR_NULL_PTR<span class="op">;</span>  <span class="co">// invalid pointer</span></span>
-<span id="cb7-8"><a></a>    <span class="op">}</span></span>
-<span id="cb7-9"><a></a>    s<span class="op">-&gt;</span>my_variable <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> <span class="co">// initial value</span></span>
-<span id="cb7-10"><a></a>    s<span class="op">-&gt;</span>my_struct<span class="op">.</span>member <span class="op">=</span> <span class="op">&amp;</span>s<span class="op">-&gt;</span>my_variable<span class="op">;</span> <span class="co">// assign member of my_struct pointer to my_variable </span></span>
-<span id="cb7-11"><a></a>    s<span class="op">-&gt;</span>my_struct<span class="op">.</span>array_size <span class="op">=</span> <span class="kw">sizeof</span><span class="op">(</span>s<span class="op">-&gt;</span>my_array<span class="op">[</span><span class="dv">0</span><span class="op">])*</span>ARR_LENGTH<span class="op">;</span></span>
-<span id="cb7-12"><a></a>    <span class="cf">if</span> <span class="op">(</span>s<span class="op">-&gt;</span>my_struct<span class="op">.</span>member <span class="op">==</span> NULL<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb7-13"><a></a>        <span class="cf">return</span> S_OBJ_ERR_BAD_CONFIG<span class="op">;</span></span>
-<span id="cb7-14"><a></a>    <span class="op">}</span></span>
-<span id="cb7-15"><a></a>    <span class="cf">return</span> S_OBJ_SUCCESS<span class="op">;</span></span>
-<span id="cb7-16"><a></a><span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb7-1"><a aria-label="1"></a><span class="pp">#define S_OBJ_SUCCESS         </span><span class="dv">0</span></span>
+<span id="cb7-2"><a aria-label="2"></a><span class="pp">#define S_OBJ_ERR_NULL_PTR   </span><span class="op">-</span><span class="dv">1</span></span>
+<span id="cb7-3"><a aria-label="3"></a><span class="pp">#define S_OBJ_ERR_BAD_CONFIG </span><span class="op">-</span><span class="dv">2</span><span class="pp"> </span><span class="co">// define your own error codes</span></span>
+<span id="cb7-4"><a aria-label="4"></a></span>
+<span id="cb7-5"><a aria-label="5"></a><span class="dt">int8_t</span> init_s_object<span class="op">(</span><span class="kw">struct</span> s_object <span class="op">*</span>s<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb7-6"><a aria-label="6"></a>    <span class="cf">if</span> <span class="op">(</span>s <span class="op">==</span> NULL<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb7-7"><a aria-label="7"></a>        <span class="cf">return</span> S_OBJ_ERR_NULL_PTR<span class="op">;</span>  <span class="co">// invalid pointer</span></span>
+<span id="cb7-8"><a aria-label="8"></a>    <span class="op">}</span></span>
+<span id="cb7-9"><a aria-label="9"></a>    s<span class="op">-&gt;</span>my_variable <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> <span class="co">// initial value</span></span>
+<span id="cb7-10"><a aria-label="10"></a>    s<span class="op">-&gt;</span>my_struct<span class="op">.</span>member <span class="op">=</span> <span class="op">&amp;</span>s<span class="op">-&gt;</span>my_variable<span class="op">;</span> <span class="co">// assign member of my_struct pointer to my_variable </span></span>
+<span id="cb7-11"><a aria-label="11"></a>    s<span class="op">-&gt;</span>my_struct<span class="op">.</span>array_size <span class="op">=</span> <span class="kw">sizeof</span><span class="op">(</span>s<span class="op">-&gt;</span>my_array<span class="op">[</span><span class="dv">0</span><span class="op">])*</span>ARR_LENGTH<span class="op">;</span></span>
+<span id="cb7-12"><a aria-label="12"></a>    <span class="cf">if</span> <span class="op">(</span>s<span class="op">-&gt;</span>my_struct<span class="op">.</span>member <span class="op">==</span> NULL<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb7-13"><a aria-label="13"></a>        <span class="cf">return</span> S_OBJ_ERR_BAD_CONFIG<span class="op">;</span></span>
+<span id="cb7-14"><a aria-label="14"></a>    <span class="op">}</span></span>
+<span id="cb7-15"><a aria-label="15"></a>    <span class="cf">return</span> S_OBJ_SUCCESS<span class="op">;</span></span>
+<span id="cb7-16"><a aria-label="16"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>As always, utilize function returns for error handling using exit codes.</p>
-<div class="sourceCode" id="cb8"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb8-1"><a></a><span class="dt">int</span> main<span class="op">(</span><span class="dt">void</span><span class="op">){</span></span>
-<span id="cb8-2"><a></a>    <span class="dt">static</span> <span class="kw">struct</span> s_object s_obj<span class="op">;</span> <span class="co">// create an instance of s_object called s_obj</span></span>
-<span id="cb8-3"><a></a>    <span class="dt">int</span> ret <span class="op">=</span> init_s_object<span class="op">(&amp;</span>s_obj<span class="op">);</span> <span class="co">// initialize s_obj using helper function</span></span>
-<span id="cb8-4"><a></a>    <span class="cf">if</span> <span class="op">(</span>ret <span class="op">!=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb8-5"><a></a>        LOG_ERR<span class="op">(</span><span class="st">"could not initialize s_object stuct (</span><span class="sc">%d</span><span class="st">)"</span><span class="op">,</span> ret<span class="op">);</span></span>
-<span id="cb8-6"><a></a>        <span class="cf">break</span><span class="op">;</span></span>
-<span id="cb8-7"><a></a>    <span class="op">}</span></span>
-<span id="cb8-8"><a></a>    smf_set_initial<span class="op">(</span>SMF_CTX<span class="op">(&amp;</span>s_obj<span class="op">),</span> <span class="op">&amp;</span>fsm_states<span class="op">[</span>INIT<span class="op">]);</span></span>
-<span id="cb8-9"><a></a>    <span class="cf">for</span> <span class="op">(;;)</span> <span class="op">{</span></span>
-<span id="cb8-10"><a></a>        ret <span class="op">=</span> smf_run_state<span class="op">(</span>SMF_CTX<span class="op">(&amp;</span>s_obj<span class="op">));</span></span>
-<span id="cb8-11"><a></a>        <span class="cf">if</span> <span class="op">(</span>ret <span class="op">!=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb8-12"><a></a>            LOG_ERR<span class="op">(</span><span class="st">"terminating state machine (</span><span class="sc">%d</span><span class="st">)"</span><span class="op">,</span> ret<span class="op">);</span></span>
-<span id="cb8-13"><a></a>            <span class="cf">break</span><span class="op">;</span></span>
-<span id="cb8-14"><a></a>        <span class="op">}</span></span>
-<span id="cb8-15"><a></a>    <span class="op">}</span></span>
-<span id="cb8-16"><a></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb8-17"><a></a><span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb8-1"><a aria-label="1"></a><span class="dt">int</span> main<span class="op">(</span><span class="dt">void</span><span class="op">){</span></span>
+<span id="cb8-2"><a aria-label="2"></a>    <span class="dt">static</span> <span class="kw">struct</span> s_object s_obj<span class="op">;</span> <span class="co">// create an instance of s_object called s_obj</span></span>
+<span id="cb8-3"><a aria-label="3"></a>    <span class="dt">int</span> ret <span class="op">=</span> init_s_object<span class="op">(&amp;</span>s_obj<span class="op">);</span> <span class="co">// initialize s_obj using helper function</span></span>
+<span id="cb8-4"><a aria-label="4"></a>    <span class="cf">if</span> <span class="op">(</span>ret <span class="op">!=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb8-5"><a aria-label="5"></a>        LOG_ERR<span class="op">(</span><span class="st">"could not initialize s_object stuct (</span><span class="sc">%d</span><span class="st">)"</span><span class="op">,</span> ret<span class="op">);</span></span>
+<span id="cb8-6"><a aria-label="6"></a>        <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb8-7"><a aria-label="7"></a>    <span class="op">}</span></span>
+<span id="cb8-8"><a aria-label="8"></a>    smf_set_initial<span class="op">(</span>SMF_CTX<span class="op">(&amp;</span>s_obj<span class="op">),</span> <span class="op">&amp;</span>fsm_states<span class="op">[</span>INIT<span class="op">]);</span></span>
+<span id="cb8-9"><a aria-label="9"></a>    <span class="cf">for</span> <span class="op">(;;)</span> <span class="op">{</span></span>
+<span id="cb8-10"><a aria-label="10"></a>        ret <span class="op">=</span> smf_run_state<span class="op">(</span>SMF_CTX<span class="op">(&amp;</span>s_obj<span class="op">));</span></span>
+<span id="cb8-11"><a aria-label="11"></a>        <span class="cf">if</span> <span class="op">(</span>ret <span class="op">!=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb8-12"><a aria-label="12"></a>            LOG_ERR<span class="op">(</span><span class="st">"terminating state machine (</span><span class="sc">%d</span><span class="st">)"</span><span class="op">,</span> ret<span class="op">);</span></span>
+<span id="cb8-13"><a aria-label="13"></a>            <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb8-14"><a aria-label="14"></a>        <span class="op">}</span></span>
+<span id="cb8-15"><a aria-label="15"></a>    <span class="op">}</span></span>
+<span id="cb8-16"><a aria-label="16"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb8-17"><a aria-label="17"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Then, within a state:</p>
-<div class="sourceCode" id="cb9"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb9-1"><a></a> <span class="dt">static</span> <span class="dt">void</span> state_run<span class="op">(</span><span class="dt">void</span> <span class="op">*</span>o<span class="op">){</span></span>
-<span id="cb9-2"><a></a>    <span class="kw">struct</span> s_object <span class="op">*</span>s <span class="op">=</span> <span class="op">(</span><span class="kw">struct</span> s_object <span class="op">*)</span>o<span class="op">;</span> <span class="co">// cast explicitly for compiler</span></span>
-<span id="cb9-3"><a></a>    <span class="op">(</span><span class="dt">void</span><span class="op">)</span>my_function<span class="op">(&amp;</span>s<span class="op">-&gt;</span>my_variable<span class="op">);</span> <span class="co">// pass pointer to my_variable to my_function</span></span>
-<span id="cb9-4"><a></a>    <span class="co">// remainder of state code</span></span>
-<span id="cb9-5"><a></a><span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb9-1"><a aria-label="1"></a> <span class="dt">static</span> <span class="dt">void</span> state_run<span class="op">(</span><span class="dt">void</span> <span class="op">*</span>o<span class="op">){</span></span>
+<span id="cb9-2"><a aria-label="2"></a>    <span class="kw">struct</span> s_object <span class="op">*</span>s <span class="op">=</span> <span class="op">(</span><span class="kw">struct</span> s_object <span class="op">*)</span>o<span class="op">;</span> <span class="co">// cast explicitly for compiler</span></span>
+<span id="cb9-3"><a aria-label="3"></a>    <span class="op">(</span><span class="dt">void</span><span class="op">)</span>my_function<span class="op">(&amp;</span>s<span class="op">-&gt;</span>my_variable<span class="op">);</span> <span class="co">// pass pointer to my_variable to my_function</span></span>
+<span id="cb9-4"><a aria-label="4"></a>    <span class="co">// remainder of state code</span></span>
+<span id="cb9-5"><a aria-label="5"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Because the default argument for states is a generic pointer (<code>void *o</code>), you will need to cast the input to a pointer for the <code>s_object struct</code> to safely access its members. If you’re unfamiliar with the arrow operator (<code>-&gt;</code>), this allows you to access members of a struct via a pointer. This syntax is equivalent to <code>(*s).member</code> , where the <code>.</code> is how we would typically access a member directly (ie, not as a pointer).</p>
 </section>
 <section id="passing-state-object-data-to-timer-handlers" class="slide level2">
 <h2>Passing State Object Data to Timer Handlers</h2>
 <p>In <code>main()</code>:</p>
-<div class="sourceCode" id="cb10"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb10-1"><a></a>k_timer_user_data_set<span class="op">(&amp;</span>my_timer<span class="op">,</span> <span class="op">&amp;</span>s_obj<span class="op">);</span> <span class="co">// make *s_obj available to my_timer</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb10-1"><a aria-label="1"></a>k_timer_user_data_set<span class="op">(&amp;</span>my_timer<span class="op">,</span> <span class="op">&amp;</span>s_obj<span class="op">);</span> <span class="co">// make *s_obj available to my_timer</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Docs for <a href="https://docs.zephyrproject.org/latest/doxygen/html/group__timer__apis.html#gadba1884961e790dd9c5d567de91cc7e2"><code>k_timer_user_data_set()</code></a></p>
 <p>Within the timer handler:</p>
-<div class="sourceCode" id="cb11"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb11-1"><a></a><span class="dt">void</span> timer_handler<span class="op">(</span><span class="kw">struct</span> k_timer <span class="op">*</span>my_timer<span class="op">){</span></span>
-<span id="cb11-2"><a></a>    <span class="kw">struct</span> s_object <span class="op">*</span>s <span class="op">=</span> k_timer_user_data_get<span class="op">(</span>my_timer<span class="op">);</span></span>
-<span id="cb11-3"><a></a>    <span class="co">// use s-&gt;member as needed</span></span>
-<span id="cb11-4"><a></a><span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb11-1"><a aria-label="1"></a><span class="dt">void</span> timer_handler<span class="op">(</span><span class="kw">struct</span> k_timer <span class="op">*</span>my_timer<span class="op">){</span></span>
+<span id="cb11-2"><a aria-label="2"></a>    <span class="kw">struct</span> s_object <span class="op">*</span>s <span class="op">=</span> k_timer_user_data_get<span class="op">(</span>my_timer<span class="op">);</span></span>
+<span id="cb11-3"><a aria-label="3"></a>    <span class="co">// use s-&gt;member as needed</span></span>
+<span id="cb11-4"><a aria-label="4"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>So, we can make <code>*s_obj</code> available inside a timer handler.</p>
 </section>
 <section id="passing-state-object-data-to-work-queue-handlers" class="slide level2">
 <h2>Passing State Object Data to Work Queue Handlers</h2>
 <p>Now, what if we want to pass the same pointer to a work queue thread and what if we want to do so from inside the above timer handler? (in the context where the timer submits work to be done).</p>
 <p>One way to do this is to create a struct wrapped around <code>struct k_work</code> work and declare a placeholder pointer as a secondary member:</p>
-<div class="sourceCode" id="cb12"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb12-1"><a></a><span class="kw">struct</span> my_work <span class="op">{</span></span>
-<span id="cb12-2"><a></a>    <span class="kw">struct</span> k_work work<span class="op">;</span></span>
-<span id="cb12-3"><a></a>    <span class="dt">void</span> <span class="op">*</span>s_obj_ptr<span class="op">;</span></span>
-<span id="cb12-4"><a></a><span class="op">};</span> </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb12-1"><a aria-label="1"></a><span class="kw">struct</span> my_work <span class="op">{</span></span>
+<span id="cb12-2"><a aria-label="2"></a>    <span class="kw">struct</span> k_work work<span class="op">;</span></span>
+<span id="cb12-3"><a aria-label="3"></a>    <span class="dt">void</span> <span class="op">*</span>s_obj_ptr<span class="op">;</span></span>
+<span id="cb12-4"><a aria-label="4"></a><span class="op">};</span> </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Note here that this just a template for a struct of this type (my_work) and does not constitute creating an instance of such a struct. We can create an instance of this wrapper struct from inside timer_handler() (or elsewhere, as needed):</p>
-<div class="sourceCode" id="cb13"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb13-1"><a></a><span class="dt">void</span> timer_handler<span class="op">(</span><span class="kw">struct</span> k_timer <span class="op">*</span>my_timer<span class="op">){</span></span>
-<span id="cb13-2"><a></a>    <span class="kw">struct</span> s_object <span class="op">*</span>s <span class="op">=</span> k_timer_user_data_get<span class="op">(</span>my_timer<span class="op">);</span> <span class="co">// from before</span></span>
-<span id="cb13-3"><a></a>    <span class="dt">static</span> <span class="kw">struct</span> my_work mw<span class="op">;</span> <span class="co">// create a static instance of wrapper struct</span></span>
-<span id="cb13-4"><a></a>    mw<span class="op">.</span>s_obj_ptr <span class="op">=</span> s<span class="op">;</span> <span class="co">// assign desired pointer to placeholder</span></span>
-<span id="cb13-5"><a></a>    k_work_init<span class="op">(&amp;</span>mw<span class="op">.</span>work<span class="op">,</span> my_work_handler<span class="op">);</span> <span class="co">// use wrapper to init work</span></span>
-<span id="cb13-6"><a></a>    k_work_submit<span class="op">(&amp;</span>mw<span class="op">.</span>work<span class="op">);</span> <span class="co">// use wrapper to submit work</span></span>
-<span id="cb13-7"><a></a><span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb13-1"><a aria-label="1"></a><span class="dt">void</span> timer_handler<span class="op">(</span><span class="kw">struct</span> k_timer <span class="op">*</span>my_timer<span class="op">){</span></span>
+<span id="cb13-2"><a aria-label="2"></a>    <span class="kw">struct</span> s_object <span class="op">*</span>s <span class="op">=</span> k_timer_user_data_get<span class="op">(</span>my_timer<span class="op">);</span> <span class="co">// from before</span></span>
+<span id="cb13-3"><a aria-label="3"></a>    <span class="dt">static</span> <span class="kw">struct</span> my_work mw<span class="op">;</span> <span class="co">// create a static instance of wrapper struct</span></span>
+<span id="cb13-4"><a aria-label="4"></a>    mw<span class="op">.</span>s_obj_ptr <span class="op">=</span> s<span class="op">;</span> <span class="co">// assign desired pointer to placeholder</span></span>
+<span id="cb13-5"><a aria-label="5"></a>    k_work_init<span class="op">(&amp;</span>mw<span class="op">.</span>work<span class="op">,</span> my_work_handler<span class="op">);</span> <span class="co">// use wrapper to init work</span></span>
+<span id="cb13-6"><a aria-label="6"></a>    k_work_submit<span class="op">(&amp;</span>mw<span class="op">.</span>work<span class="op">);</span> <span class="co">// use wrapper to submit work</span></span>
+<span id="cb13-7"><a aria-label="7"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Now, within <code>my_work_handler()</code>:</p>
-<div class="sourceCode" id="cb14"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb14-1"><a></a><span class="dt">void</span> my_work_handler<span class="op">(</span><span class="kw">struct</span> k_work <span class="op">*</span>work<span class="op">){</span></span>
-<span id="cb14-2"><a></a>    <span class="kw">struct</span> my_work <span class="op">*</span>mw <span class="op">=</span> CONTAINER_OF<span class="op">(</span>work<span class="op">,</span> <span class="kw">struct</span> my_work<span class="op">,</span> work<span class="op">);</span></span>
-<span id="cb14-3"><a></a>    <span class="kw">struct</span> s_object <span class="op">*</span>s <span class="op">=</span> mw<span class="op">-&gt;</span>s_obj_ptr<span class="op">;</span></span>
-<span id="cb14-4"><a></a>    <span class="co">// use s-&gt; member as needed</span></span>
-<span id="cb14-5"><a></a><span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb14-1"><a aria-label="1"></a><span class="dt">void</span> my_work_handler<span class="op">(</span><span class="kw">struct</span> k_work <span class="op">*</span>work<span class="op">){</span></span>
+<span id="cb14-2"><a aria-label="2"></a>    <span class="kw">struct</span> my_work <span class="op">*</span>mw <span class="op">=</span> CONTAINER_OF<span class="op">(</span>work<span class="op">,</span> <span class="kw">struct</span> my_work<span class="op">,</span> work<span class="op">);</span></span>
+<span id="cb14-3"><a aria-label="3"></a>    <span class="kw">struct</span> s_object <span class="op">*</span>s <span class="op">=</span> mw<span class="op">-&gt;</span>s_obj_ptr<span class="op">;</span></span>
+<span id="cb14-4"><a aria-label="4"></a>    <span class="co">// use s-&gt; member as needed</span></span>
+<span id="cb14-5"><a aria-label="5"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Here, we make use of the <code>CONTAINER_OF</code> macro (<a href="https://docs.zephyrproject.org/3.7.0/kernel/util/index.html#c.CONTAINER_OF">documentation</a>) to obtain a pointer to the structure containing the element <code>work</code>, in this case <code>my_work</code>, the wrapper struct. From this, we can then recover a pointer to our <code>s_object</code> instance, <code>s_obj</code>, and use it as needed thereafter.</p>
 <p>More generically, how can we pass a pointer to a user created thread?</p>
-<div class="sourceCode" id="cb15"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb15-1"><a></a><span class="dt">void</span> my_thread<span class="op">(</span><span class="dt">void</span> <span class="op">*</span>p1<span class="op">,</span> <span class="dt">void</span> <span class="op">*</span>p2<span class="op">,</span> <span class="dt">void</span> <span class="op">*</span>p3<span class="op">);</span> <span class="co">// forward declaration</span></span>
-<span id="cb15-2"><a></a></span>
-<span id="cb15-3"><a></a>K_THREAD_STACK_DEFINE<span class="op">(</span>thread_stack<span class="op">,</span> <span class="dv">1024</span><span class="op">);</span></span>
-<span id="cb15-4"><a></a><span class="kw">struct</span> k_thread thread_id<span class="op">;</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb15-1"><a aria-label="1"></a><span class="dt">void</span> my_thread<span class="op">(</span><span class="dt">void</span> <span class="op">*</span>p1<span class="op">,</span> <span class="dt">void</span> <span class="op">*</span>p2<span class="op">,</span> <span class="dt">void</span> <span class="op">*</span>p3<span class="op">);</span> <span class="co">// forward declaration</span></span>
+<span id="cb15-2"><a aria-label="2"></a></span>
+<span id="cb15-3"><a aria-label="3"></a>K_THREAD_STACK_DEFINE<span class="op">(</span>thread_stack<span class="op">,</span> <span class="dv">1024</span><span class="op">);</span></span>
+<span id="cb15-4"><a aria-label="4"></a><span class="kw">struct</span> k_thread thread_id<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Then from <code>main()</code>:</p>
-<div class="sourceCode" id="cb16"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb16-1"><a></a><span class="dt">int</span> main<span class="op">(</span><span class="dt">void</span><span class="op">){</span></span>
-<span id="cb16-2"><a></a>    <span class="dt">static</span> <span class="kw">struct</span> s_object s_obj<span class="op">;</span> <span class="co">// create an instance of s_object called s_obj</span></span>
-<span id="cb16-3"><a></a>    <span class="dt">int</span> ret <span class="op">=</span> init_s_object<span class="op">(&amp;</span>s_obj<span class="op">);</span> <span class="co">// initialize s_obj using helper function</span></span>
-<span id="cb16-4"><a></a>    <span class="cf">if</span> <span class="op">(</span>ret <span class="op">!=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb16-5"><a></a>        LOG_ERR<span class="op">(</span><span class="st">"could not initialize s_object stuct (</span><span class="sc">%d</span><span class="st">)"</span><span class="op">,</span> ret<span class="op">);</span></span>
-<span id="cb16-6"><a></a>    <span class="op">}</span></span>
-<span id="cb16-7"><a></a>    k_thread_create<span class="op">(&amp;</span>thread_id<span class="op">,</span> thread_stack<span class="op">,</span> <span class="dv">1024</span><span class="op">,</span> my_thread<span class="op">,</span> </span>
-<span id="cb16-8"><a></a>                    <span class="op">&amp;</span>s_obj<span class="op">,</span> NULL<span class="op">,</span> NULL<span class="op">,</span> <span class="co">// p1, p2, p3</span></span>
-<span id="cb16-9"><a></a>                    <span class="dv">5</span><span class="op">,</span> <span class="dv">0</span><span class="op">,</span> K_NO_WAIT<span class="op">);</span></span>
-<span id="cb16-10"><a></a>    k_timer_user_data_set<span class="op">(&amp;</span>my_timer<span class="op">,</span> <span class="op">&amp;</span>s_obj<span class="op">);</span> <span class="co">// make *s_obj available to my_timer</span></span>
-<span id="cb16-11"><a></a>    smf_set_initial<span class="op">(</span>SMF_CTX<span class="op">(&amp;</span>s_obj<span class="op">),</span> <span class="op">&amp;</span>fsm_states<span class="op">[</span>INIT<span class="op">]);</span></span>
-<span id="cb16-12"><a></a>    <span class="cf">for</span> <span class="op">(;;)</span> <span class="op">{</span></span>
-<span id="cb16-13"><a></a>        ret <span class="op">=</span> smf_run_state<span class="op">(</span>SMF_CTX<span class="op">(&amp;</span>s_obj<span class="op">));</span></span>
-<span id="cb16-14"><a></a>        <span class="cf">if</span> <span class="op">(</span>ret <span class="op">!=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb16-15"><a></a>            LOG_ERR<span class="op">(</span><span class="st">"terminating state machine (</span><span class="sc">%d</span><span class="st">)"</span><span class="op">,</span> ret<span class="op">);</span></span>
-<span id="cb16-16"><a></a>        <span class="op">}</span></span>
-<span id="cb16-17"><a></a>    <span class="op">}</span></span>
-<span id="cb16-18"><a></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb16-19"><a></a><span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb16-1"><a aria-label="1"></a><span class="dt">int</span> main<span class="op">(</span><span class="dt">void</span><span class="op">){</span></span>
+<span id="cb16-2"><a aria-label="2"></a>    <span class="dt">static</span> <span class="kw">struct</span> s_object s_obj<span class="op">;</span> <span class="co">// create an instance of s_object called s_obj</span></span>
+<span id="cb16-3"><a aria-label="3"></a>    <span class="dt">int</span> ret <span class="op">=</span> init_s_object<span class="op">(&amp;</span>s_obj<span class="op">);</span> <span class="co">// initialize s_obj using helper function</span></span>
+<span id="cb16-4"><a aria-label="4"></a>    <span class="cf">if</span> <span class="op">(</span>ret <span class="op">!=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb16-5"><a aria-label="5"></a>        LOG_ERR<span class="op">(</span><span class="st">"could not initialize s_object stuct (</span><span class="sc">%d</span><span class="st">)"</span><span class="op">,</span> ret<span class="op">);</span></span>
+<span id="cb16-6"><a aria-label="6"></a>    <span class="op">}</span></span>
+<span id="cb16-7"><a aria-label="7"></a>    k_thread_create<span class="op">(&amp;</span>thread_id<span class="op">,</span> thread_stack<span class="op">,</span> <span class="dv">1024</span><span class="op">,</span> my_thread<span class="op">,</span> </span>
+<span id="cb16-8"><a aria-label="8"></a>                    <span class="op">&amp;</span>s_obj<span class="op">,</span> NULL<span class="op">,</span> NULL<span class="op">,</span> <span class="co">// p1, p2, p3</span></span>
+<span id="cb16-9"><a aria-label="9"></a>                    <span class="dv">5</span><span class="op">,</span> <span class="dv">0</span><span class="op">,</span> K_NO_WAIT<span class="op">);</span></span>
+<span id="cb16-10"><a aria-label="10"></a>    k_timer_user_data_set<span class="op">(&amp;</span>my_timer<span class="op">,</span> <span class="op">&amp;</span>s_obj<span class="op">);</span> <span class="co">// make *s_obj available to my_timer</span></span>
+<span id="cb16-11"><a aria-label="11"></a>    smf_set_initial<span class="op">(</span>SMF_CTX<span class="op">(&amp;</span>s_obj<span class="op">),</span> <span class="op">&amp;</span>fsm_states<span class="op">[</span>INIT<span class="op">]);</span></span>
+<span id="cb16-12"><a aria-label="12"></a>    <span class="cf">for</span> <span class="op">(;;)</span> <span class="op">{</span></span>
+<span id="cb16-13"><a aria-label="13"></a>        ret <span class="op">=</span> smf_run_state<span class="op">(</span>SMF_CTX<span class="op">(&amp;</span>s_obj<span class="op">));</span></span>
+<span id="cb16-14"><a aria-label="14"></a>        <span class="cf">if</span> <span class="op">(</span>ret <span class="op">!=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb16-15"><a aria-label="15"></a>            LOG_ERR<span class="op">(</span><span class="st">"terminating state machine (</span><span class="sc">%d</span><span class="st">)"</span><span class="op">,</span> ret<span class="op">);</span></span>
+<span id="cb16-16"><a aria-label="16"></a>        <span class="op">}</span></span>
+<span id="cb16-17"><a aria-label="17"></a>    <span class="op">}</span></span>
+<span id="cb16-18"><a aria-label="18"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb16-19"><a aria-label="19"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>In the call to <code>k_thread_create()</code> the 5th through 7th arguments are the pointers <code>*p1</code>, <code>*p2</code>, <code>*p3</code> that appear as arguments to the thread itself:</p>
-<div class="sourceCode" id="cb17"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb17-1"><a></a><span class="dt">void</span> my_thread<span class="op">(</span><span class="dt">void</span> <span class="op">*</span>p1<span class="op">,</span> <span class="dt">void</span> <span class="op">*</span>p2<span class="op">,</span> <span class="dt">void</span> <span class="op">*</span>p3<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb17-2"><a></a>    <span class="kw">struct</span> s_object <span class="op">*</span>s <span class="op">=</span> <span class="op">(</span><span class="kw">struct</span> s_object <span class="op">*)</span>p1<span class="op">;</span> <span class="co">// type cast generic pointer</span></span>
-<span id="cb17-3"><a></a>    <span class="cf">while</span> <span class="op">(</span><span class="dv">1</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb17-4"><a></a>        <span class="co">// access s-&gt;members</span></span>
-<span id="cb17-5"><a></a>        <span class="co">// do things in thread</span></span>
-<span id="cb17-6"><a></a>    <span class="op">}</span></span>
-<span id="cb17-7"><a></a><span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb17-1"><a aria-label="1"></a><span class="dt">void</span> my_thread<span class="op">(</span><span class="dt">void</span> <span class="op">*</span>p1<span class="op">,</span> <span class="dt">void</span> <span class="op">*</span>p2<span class="op">,</span> <span class="dt">void</span> <span class="op">*</span>p3<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb17-2"><a aria-label="2"></a>    <span class="kw">struct</span> s_object <span class="op">*</span>s <span class="op">=</span> <span class="op">(</span><span class="kw">struct</span> s_object <span class="op">*)</span>p1<span class="op">;</span> <span class="co">// type cast generic pointer</span></span>
+<span id="cb17-3"><a aria-label="3"></a>    <span class="cf">while</span> <span class="op">(</span><span class="dv">1</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb17-4"><a aria-label="4"></a>        <span class="co">// access s-&gt;members</span></span>
+<span id="cb17-5"><a aria-label="5"></a>        <span class="co">// do things in thread</span></span>
+<span id="cb17-6"><a aria-label="6"></a>    <span class="op">}</span></span>
+<span id="cb17-7"><a aria-label="7"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="resources" class="slide level2">
 <h2>Resources</h2>
@@ -659,7 +665,7 @@ W10=
 'autoAnimateDuration': 1,
 'autoAnimateUnmatched': true,
 'jumpToSlide': true,
-'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
 'smaller': true,
  
         // Display controls in the bottom right corner
@@ -813,7 +819,7 @@ W10=
         margin: 0.1,
 
         math: {
-          mathjax: 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js',
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
           config: 'TeX-AMS_HTML-full',
           tex2jax: {
             inlineMath: [['\\(','\\)']],
@@ -898,13 +904,14 @@ W10=
           e.clearSelection();
         }
         const getTextToCopy = function(trigger) {
-            const codeEl = trigger.previousElementSibling.cloneNode(true);
-            for (const childEl of codeEl.children) {
-              if (isCodeAnnotation(childEl)) {
-                childEl.remove();
-              }
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
             }
-            return codeEl.innerText;
+          }
+          return codeEl.innerText;
         }
         const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
           text: getTextToCopy
@@ -924,7 +931,8 @@ W10=
               return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
           }
           // Inspect non-navigation links and adorn them if external
-         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
           for (var i=0; i<links.length; i++) {
             const link = links[i];
             if (!isInternal(link.href)) {
@@ -933,8 +941,69 @@ W10=
               if (link.dataset.originalHref !== undefined) {
                 link.href = link.dataset.originalHref;
               }
+              if (!link.classList.contains('no-external-icon')) {
+              }
             }
           }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
         function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
           const config = {
             allowHTML: true,
@@ -948,6 +1017,7 @@ W10=
             interactiveBorder: 10,
             theme: 'light-border',
             placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
           };
           if (contentFn) {
             config.content = contentFn;

@@ -6,24 +6,30 @@
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-fced259a1985fd972ecb57c7cd45153f.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5f292342ab800ddac2bca122714d00bd.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script>
 <link href="../site_libs/quarto-contrib/live-runtime/live-runtime.css" rel="stylesheet"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.7.31">
+  <meta name="generator" content="quarto-1.11.10">
 
   <meta name="author" content="Dr.&nbsp;Mark Palmeri, M.D., Ph.D.">
   <meta name="dcterms.date" content="2025-09-08">
   <title>Embedded Medical Devices – C Programming</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
   <style>
-    code{white-space: pre-wrap;}
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     ul.task-list{list-style: none;}
     ul.task-list li input[type="checkbox"] {
@@ -98,7 +104,7 @@
     code span.vs { color: #008000; } /* VerbatimString */
     code span.wa { color: #696969; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-f1d94928152c1c7297a88c13674de5fd.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-dcd005ab7c7c507956df097300071e7e.css">
   <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -204,7 +210,7 @@
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
 <div class="quarto-title-author-name">
-Dr.&nbsp;Mark Palmeri, M.D., Ph.D. 
+Dr.&nbsp;Mark Palmeri, M.D., Ph.D.
 </div>
         <p class="quarto-title-affiliation">
             Duke University
@@ -389,10 +395,10 @@ Dr.&nbsp;Mark Palmeri, M.D., Ph.D.
 <section id="why-not-just-make-all-numbers-floatsdoubles" class="slide level2">
 <h2>Why not just make all numbers floats/doubles?</h2>
 <p>The <code>nRF52833</code> only has 128 kB of RAM. If we can use smaller data types, we can store more data in memory.</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb1-1"><a></a></span>
-<span id="cb1-2"><a></a><span class="dt">int16_t</span> my_int <span class="op">=</span> <span class="dv">5</span><span class="op">;</span> <span class="co">// 16-bit signed integer</span></span>
-<span id="cb1-3"><a></a><span class="dt">uint16_t</span> my_uint <span class="op">=</span> <span class="dv">5</span><span class="op">;</span> <span class="co">// 16-bit unsigned integer</span></span>
-<span id="cb1-4"><a></a><span class="dt">float</span> my_float <span class="op">=</span> <span class="fl">5.0</span><span class="op">;</span> <span class="co">// 32-bit floating point</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb1-1"><a aria-label="1"></a></span>
+<span id="cb1-2"><a aria-label="2"></a><span class="dt">int16_t</span> my_int <span class="op">=</span> <span class="dv">5</span><span class="op">;</span> <span class="co">// 16-bit signed integer</span></span>
+<span id="cb1-3"><a aria-label="3"></a><span class="dt">uint16_t</span> my_uint <span class="op">=</span> <span class="dv">5</span><span class="op">;</span> <span class="co">// 16-bit unsigned integer</span></span>
+<span id="cb1-4"><a aria-label="4"></a><span class="dt">float</span> my_float <span class="op">=</span> <span class="fl">5.0</span><span class="op">;</span> <span class="co">// 32-bit floating point</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="variable-scope" class="slide level2">
 <h2>Variable Scope</h2>
@@ -401,14 +407,14 @@ Dr.&nbsp;Mark Palmeri, M.D., Ph.D.
 <li><strong>Global</strong> variables are defined outside of functions and are globally available to everything in your program.</li>
 <li><strong>Local</strong> variables are defined inside of functions and are only visible within that function.</li>
 </ul>
-<div class="sourceCode" id="cb2"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb2-1"><a></a><span class="pp">#include </span><span class="im">&lt;zephyr/kernel.h&gt;</span></span>
-<span id="cb2-2"><a></a></span>
-<span id="cb2-3"><a></a><span class="dt">int</span> my_global_variable<span class="op">;</span> <span class="co">// global variable</span></span>
-<span id="cb2-4"><a></a></span>
-<span id="cb2-5"><a></a><span class="dt">void</span> my_function<span class="op">(</span><span class="dt">int</span> my_input<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb2-6"><a></a>  <span class="dt">int</span> my_local_variable<span class="op">;</span> <span class="co">// local variable</span></span>
-<span id="cb2-7"><a></a>  <span class="co">// do something</span></span>
-<span id="cb2-8"><a></a><span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb2-1"><a aria-label="1"></a><span class="pp">#include </span><span class="im">&lt;zephyr/kernel.h&gt;</span></span>
+<span id="cb2-2"><a aria-label="2"></a></span>
+<span id="cb2-3"><a aria-label="3"></a><span class="dt">int</span> my_global_variable<span class="op">;</span> <span class="co">// global variable</span></span>
+<span id="cb2-4"><a aria-label="4"></a></span>
+<span id="cb2-5"><a aria-label="5"></a><span class="dt">void</span> my_function<span class="op">(</span><span class="dt">int</span> my_input<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-6"><a aria-label="6"></a>  <span class="dt">int</span> my_local_variable<span class="op">;</span> <span class="co">// local variable</span></span>
+<span id="cb2-7"><a aria-label="7"></a>  <span class="co">// do something</span></span>
+<span id="cb2-8"><a aria-label="8"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="constants-const" class="slide level2">
 <h2>Constants (<code>const</code>)</h2>
@@ -425,14 +431,14 @@ Dr.&nbsp;Mark Palmeri, M.D., Ph.D.
 <li>Defined with the <code>#define</code> directive after <code>#include</code> preprocessor directives and are typically typed in <code>ALLCAPS</code>.</li>
 <li>VS Code will color highlight MACROs differently than variables.</li>
 </ul>
-<div class="sourceCode" id="cb3"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb3-1"><a></a><span class="pp">#include </span><span class="im">&lt;zephyr/kernel.h&gt;</span></span>
-<span id="cb3-2"><a></a></span>
-<span id="cb3-3"><a></a><span class="pp">#define MY_MACRO </span><span class="dv">1</span></span>
-<span id="cb3-4"><a></a></span>
-<span id="cb3-5"><a></a><span class="dt">void</span> my_function<span class="op">(</span><span class="dt">int</span> my_input<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb3-6"><a></a>  <span class="co">// do something</span></span>
-<span id="cb3-7"><a></a>  <span class="dt">int</span> a <span class="op">=</span> MY_MACRO <span class="op">*</span> my_input<span class="op">;</span></span>
-<span id="cb3-8"><a></a><span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb3-1"><a aria-label="1"></a><span class="pp">#include </span><span class="im">&lt;zephyr/kernel.h&gt;</span></span>
+<span id="cb3-2"><a aria-label="2"></a></span>
+<span id="cb3-3"><a aria-label="3"></a><span class="pp">#define MY_MACRO </span><span class="dv">1</span></span>
+<span id="cb3-4"><a aria-label="4"></a></span>
+<span id="cb3-5"><a aria-label="5"></a><span class="dt">void</span> my_function<span class="op">(</span><span class="dt">int</span> my_input<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-6"><a aria-label="6"></a>  <span class="co">// do something</span></span>
+<span id="cb3-7"><a aria-label="7"></a>  <span class="dt">int</span> a <span class="op">=</span> MY_MACRO <span class="op">*</span> my_input<span class="op">;</span></span>
+<span id="cb3-8"><a aria-label="8"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="static-variables" class="slide level2">
 <h2>Static Variables</h2>
@@ -446,13 +452,13 @@ Dr.&nbsp;Mark Palmeri, M.D., Ph.D.
 <ul>
 <li>Static variables defined in functions retain their value between function calls (exit and re-entry).</li>
 </ul>
-<div class="sourceCode" id="cb4"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb4-1"><a></a><span class="pp">#include </span><span class="im">&lt;zephyr/kernel.h&gt;</span></span>
-<span id="cb4-2"><a></a></span>
-<span id="cb4-3"><a></a><span class="dt">void</span> my_function<span class="op">(</span><span class="dt">int</span> my_input<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb4-4"><a></a>  <span class="dt">static</span> <span class="dt">int</span> my_static_variable <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> <span class="co">// static local variable</span></span>
-<span id="cb4-5"><a></a>  my_static_variable <span class="op">+=</span> my_input<span class="op">;</span></span>
-<span id="cb4-6"><a></a>  printk<span class="op">(</span><span class="st">"The value of my_static_variable is </span><span class="sc">%d\n</span><span class="st">"</span><span class="op">,</span> my_static_variable<span class="op">);</span></span>
-<span id="cb4-7"><a></a><span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb4-1"><a aria-label="1"></a><span class="pp">#include </span><span class="im">&lt;zephyr/kernel.h&gt;</span></span>
+<span id="cb4-2"><a aria-label="2"></a></span>
+<span id="cb4-3"><a aria-label="3"></a><span class="dt">void</span> my_function<span class="op">(</span><span class="dt">int</span> my_input<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb4-4"><a aria-label="4"></a>  <span class="dt">static</span> <span class="dt">int</span> my_static_variable <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> <span class="co">// static local variable</span></span>
+<span id="cb4-5"><a aria-label="5"></a>  my_static_variable <span class="op">+=</span> my_input<span class="op">;</span></span>
+<span id="cb4-6"><a aria-label="6"></a>  printk<span class="op">(</span><span class="st">"The value of my_static_variable is </span><span class="sc">%d\n</span><span class="st">"</span><span class="op">,</span> my_static_variable<span class="op">);</span></span>
+<span id="cb4-7"><a aria-label="7"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="typecasting" class="slide level2">
 <h2>Typecasting</h2>
@@ -472,13 +478,13 @@ Dr.&nbsp;Mark Palmeri, M.D., Ph.D.
 </div>
 </div>
 </div>
-<div class="sourceCode" id="cb5"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb5-1"><a></a><span class="dt">void</span> main<span class="op">(</span><span class="dt">void</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb5-2"><a></a>  <span class="dt">int</span> a <span class="op">=</span> <span class="dv">5</span><span class="op">;</span></span>
-<span id="cb5-3"><a></a>  <span class="dt">int</span> b <span class="op">=</span> <span class="dv">3</span><span class="op">;</span></span>
-<span id="cb5-4"><a></a>  <span class="dt">float</span> c<span class="op">;</span></span>
-<span id="cb5-5"><a></a></span>
-<span id="cb5-6"><a></a>  c <span class="op">=</span> a <span class="op">/</span> b<span class="op">;</span> <span class="co">// c = 1.0</span></span>
-<span id="cb5-7"><a></a><span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb5-1"><a aria-label="1"></a><span class="dt">void</span> main<span class="op">(</span><span class="dt">void</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb5-2"><a aria-label="2"></a>  <span class="dt">int</span> a <span class="op">=</span> <span class="dv">5</span><span class="op">;</span></span>
+<span id="cb5-3"><a aria-label="3"></a>  <span class="dt">int</span> b <span class="op">=</span> <span class="dv">3</span><span class="op">;</span></span>
+<span id="cb5-4"><a aria-label="4"></a>  <span class="dt">float</span> c<span class="op">;</span></span>
+<span id="cb5-5"><a aria-label="5"></a></span>
+<span id="cb5-6"><a aria-label="6"></a>  c <span class="op">=</span> a <span class="op">/</span> b<span class="op">;</span> <span class="co">// c = 1.0</span></span>
+<span id="cb5-7"><a aria-label="7"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section class="slide level2">
 
@@ -486,12 +492,12 @@ Dr.&nbsp;Mark Palmeri, M.D., Ph.D.
 <li><strong>Typecasting</strong> is performed by placing the desired data type in parentheses before the value or variable.</li>
 <li>Once a typecasted variable is encountered in the expression (by order of operations), then the rest of the operation is performed in that typecast unless typecasted again.</li>
 </ul>
-<div class="sourceCode" id="cb6"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb6-1"><a></a><span class="dt">int</span> a <span class="op">=</span> <span class="dv">5</span><span class="op">;</span></span>
-<span id="cb6-2"><a></a><span class="dt">int</span> b <span class="op">=</span> <span class="dv">3</span><span class="op">;</span></span>
-<span id="cb6-3"><a></a><span class="dt">float</span> c<span class="op">;</span></span>
-<span id="cb6-4"><a></a></span>
-<span id="cb6-5"><a></a>c <span class="op">=</span> <span class="op">(</span><span class="dt">float</span><span class="op">)</span>a <span class="op">/</span> b<span class="op">;</span> <span class="co">// b is typecasted to float </span></span>
-<span id="cb6-6"><a></a>                  <span class="co">// because a is typecasted to float</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb6-1"><a aria-label="1"></a><span class="dt">int</span> a <span class="op">=</span> <span class="dv">5</span><span class="op">;</span></span>
+<span id="cb6-2"><a aria-label="2"></a><span class="dt">int</span> b <span class="op">=</span> <span class="dv">3</span><span class="op">;</span></span>
+<span id="cb6-3"><a aria-label="3"></a><span class="dt">float</span> c<span class="op">;</span></span>
+<span id="cb6-4"><a aria-label="4"></a></span>
+<span id="cb6-5"><a aria-label="5"></a>c <span class="op">=</span> <span class="op">(</span><span class="dt">float</span><span class="op">)</span>a <span class="op">/</span> b<span class="op">;</span> <span class="co">// b is typecasted to float </span></span>
+<span id="cb6-6"><a aria-label="6"></a>                  <span class="co">// because a is typecasted to float</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="bit-depth" class="slide level2">
 <h2>Bit Depth</h2>
@@ -508,10 +514,10 @@ Dr.&nbsp;Mark Palmeri, M.D., Ph.D.
 </div>
 </div>
 </div>
-<div class="sourceCode" id="cb7"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb7-1"><a></a></span>
-<span id="cb7-2"><a></a><span class="dt">uint8_t</span> a <span class="op">=</span> <span class="dv">255</span><span class="op">;</span> <span class="co">// 8-bit unsigned integer</span></span>
-<span id="cb7-3"><a></a></span>
-<span id="cb7-4"><a></a>a <span class="op">=</span> a <span class="op">+</span> <span class="dv">1</span><span class="op">;</span> <span class="co">// a = 0</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb7-1"><a aria-label="1"></a></span>
+<span id="cb7-2"><a aria-label="2"></a><span class="dt">uint8_t</span> a <span class="op">=</span> <span class="dv">255</span><span class="op">;</span> <span class="co">// 8-bit unsigned integer</span></span>
+<span id="cb7-3"><a aria-label="3"></a></span>
+<span id="cb7-4"><a aria-label="4"></a>a <span class="op">=</span> a <span class="op">+</span> <span class="dv">1</span><span class="op">;</span> <span class="co">// a = 0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="printing-logging-data-types" class="slide level2">
 <h2>Printing / Logging Data Types</h2>
@@ -565,7 +571,7 @@ Dr.&nbsp;Mark Palmeri, M.D., Ph.D.
 </tr>
 </tbody>
 </table>
-<div class="sourceCode" id="cb8"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb8-1"><a></a>printk<span class="op">(</span><span class="st">"The value of a is </span><span class="sc">%d\n</span><span class="st">"</span><span class="op">,</span> a<span class="op">);</span> <span class="co">// %d must match the data type of a to properly print its value</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb8-1"><a aria-label="1"></a>printk<span class="op">(</span><span class="st">"The value of a is </span><span class="sc">%d\n</span><span class="st">"</span><span class="op">,</span> a<span class="op">);</span> <span class="co">// %d must match the data type of a to properly print its value</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="pointers" class="slide level2">
 <h2>Pointers</h2>
@@ -574,18 +580,18 @@ Dr.&nbsp;Mark Palmeri, M.D., Ph.D.
 </section>
 <section class="slide level2">
 
-<div class="sourceCode" id="cb9"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb9-1"><a></a><span class="dt">int</span> a <span class="op">=</span> <span class="dv">5</span><span class="op">;</span></span>
-<span id="cb9-2"><a></a></span>
-<span id="cb9-3"><a></a><span class="dt">void</span> my_function<span class="op">(</span><span class="dt">int</span> <span class="op">*</span>a_ptr<span class="op">)</span> <span class="op">{</span>  <span class="co">// *a_ptr is a pointer to int a</span></span>
-<span id="cb9-4"><a></a>  <span class="op">*</span>a_ptr <span class="op">=</span> <span class="dv">10</span><span class="op">;</span> <span class="co">// dereference a_ptr to change the value of a</span></span>
-<span id="cb9-5"><a></a>  <span class="co">// note no value is returned; it is assigned directly to the memory address</span></span>
-<span id="cb9-6"><a></a><span class="op">}</span></span>
-<span id="cb9-7"><a></a></span>
-<span id="cb9-8"><a></a><span class="dt">void</span> main<span class="op">()</span> <span class="op">{</span></span>
-<span id="cb9-9"><a></a>  printk<span class="op">(</span><span class="st">"The value of a is </span><span class="sc">%d\n</span><span class="st">"</span><span class="op">,</span> a<span class="op">);</span> <span class="co">// prints 5</span></span>
-<span id="cb9-10"><a></a>  my_function<span class="op">(&amp;</span>a<span class="op">);</span> <span class="co">// pass the memory address (&amp;) of a to my_function</span></span>
-<span id="cb9-11"><a></a>  printk<span class="op">(</span><span class="st">"The value of a is </span><span class="sc">%d\n</span><span class="st">"</span><span class="op">,</span> a<span class="op">);</span> <span class="co">// prints 10</span></span>
-<span id="cb9-12"><a></a><span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb9-1"><a aria-label="1"></a><span class="dt">int</span> a <span class="op">=</span> <span class="dv">5</span><span class="op">;</span></span>
+<span id="cb9-2"><a aria-label="2"></a></span>
+<span id="cb9-3"><a aria-label="3"></a><span class="dt">void</span> my_function<span class="op">(</span><span class="dt">int</span> <span class="op">*</span>a_ptr<span class="op">)</span> <span class="op">{</span>  <span class="co">// *a_ptr is a pointer to int a</span></span>
+<span id="cb9-4"><a aria-label="4"></a>  <span class="op">*</span>a_ptr <span class="op">=</span> <span class="dv">10</span><span class="op">;</span> <span class="co">// dereference a_ptr to change the value of a</span></span>
+<span id="cb9-5"><a aria-label="5"></a>  <span class="co">// note no value is returned; it is assigned directly to the memory address</span></span>
+<span id="cb9-6"><a aria-label="6"></a><span class="op">}</span></span>
+<span id="cb9-7"><a aria-label="7"></a></span>
+<span id="cb9-8"><a aria-label="8"></a><span class="dt">void</span> main<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb9-9"><a aria-label="9"></a>  printk<span class="op">(</span><span class="st">"The value of a is </span><span class="sc">%d\n</span><span class="st">"</span><span class="op">,</span> a<span class="op">);</span> <span class="co">// prints 5</span></span>
+<span id="cb9-10"><a aria-label="10"></a>  my_function<span class="op">(&amp;</span>a<span class="op">);</span> <span class="co">// pass the memory address (&amp;) of a to my_function</span></span>
+<span id="cb9-11"><a aria-label="11"></a>  printk<span class="op">(</span><span class="st">"The value of a is </span><span class="sc">%d\n</span><span class="st">"</span><span class="op">,</span> a<span class="op">);</span> <span class="co">// prints 10</span></span>
+<span id="cb9-12"><a aria-label="12"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="general-c-code-structure" class="slide level2">
 <h2>General C Code Structure</h2>
@@ -596,19 +602,19 @@ Dr.&nbsp;Mark Palmeri, M.D., Ph.D.
 </section>
 <section class="slide level2">
 
-<div class="sourceCode" id="cb10"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb10-1"><a></a><span class="pp">#include </span><span class="im">&lt;zephyr/kernel.h&gt;</span><span class="pp">  </span><span class="co">// include system libraries</span></span>
-<span id="cb10-2"><a></a><span class="pp">#include </span><span class="im">"my_great_library.h"</span><span class="pp"> </span><span class="co">// include your own libraries</span></span>
-<span id="cb10-3"><a></a></span>
-<span id="cb10-4"><a></a><span class="pp">#define MY_MACRO </span><span class="dv">1</span><span class="pp"> </span><span class="co">// define MACROs</span></span>
-<span id="cb10-5"><a></a></span>
-<span id="cb10-6"><a></a><span class="dt">void</span> my_function<span class="op">(</span><span class="dt">int32_t</span> my_input<span class="op">);</span> <span class="co">// function prototype</span></span>
-<span id="cb10-7"><a></a></span>
-<span id="cb10-8"><a></a><span class="dt">int32_t</span> my_global_variable<span class="op">;</span> <span class="co">// global variable</span></span>
-<span id="cb10-9"><a></a></span>
-<span id="cb10-10"><a></a><span class="dt">void</span> my_function<span class="op">(</span><span class="dt">int32_t</span> my_input<span class="op">)</span> <span class="op">{</span> <span class="co">// function definition</span></span>
-<span id="cb10-11"><a></a>  <span class="co">// do something</span></span>
-<span id="cb10-12"><a></a>  <span class="co">// no return b/c of void return type</span></span>
-<span id="cb10-13"><a></a><span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb10-1"><a aria-label="1"></a><span class="pp">#include </span><span class="im">&lt;zephyr/kernel.h&gt;</span><span class="pp">  </span><span class="co">// include system libraries</span></span>
+<span id="cb10-2"><a aria-label="2"></a><span class="pp">#include </span><span class="im">"my_great_library.h"</span><span class="pp"> </span><span class="co">// include your own libraries</span></span>
+<span id="cb10-3"><a aria-label="3"></a></span>
+<span id="cb10-4"><a aria-label="4"></a><span class="pp">#define MY_MACRO </span><span class="dv">1</span><span class="pp"> </span><span class="co">// define MACROs</span></span>
+<span id="cb10-5"><a aria-label="5"></a></span>
+<span id="cb10-6"><a aria-label="6"></a><span class="dt">void</span> my_function<span class="op">(</span><span class="dt">int32_t</span> my_input<span class="op">);</span> <span class="co">// function prototype</span></span>
+<span id="cb10-7"><a aria-label="7"></a></span>
+<span id="cb10-8"><a aria-label="8"></a><span class="dt">int32_t</span> my_global_variable<span class="op">;</span> <span class="co">// global variable</span></span>
+<span id="cb10-9"><a aria-label="9"></a></span>
+<span id="cb10-10"><a aria-label="10"></a><span class="dt">void</span> my_function<span class="op">(</span><span class="dt">int32_t</span> my_input<span class="op">)</span> <span class="op">{</span> <span class="co">// function definition</span></span>
+<span id="cb10-11"><a aria-label="11"></a>  <span class="co">// do something</span></span>
+<span id="cb10-12"><a aria-label="12"></a>  <span class="co">// no return b/c of void return type</span></span>
+<span id="cb10-13"><a aria-label="13"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="coding-style" class="slide level2">
 <h2>Coding Style</h2>
@@ -639,19 +645,19 @@ Dr.&nbsp;Mark Palmeri, M.D., Ph.D.
 </section>
 <section class="slide level2">
 
-<div class="sourceCode" id="cb11"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb11-1"><a></a><span class="dt">int</span> my_function<span class="op">(</span><span class="dt">void</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb11-2"><a></a>  <span class="co">// do something</span></span>
-<span id="cb11-3"><a></a>  <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span> <span class="co">// return 0 for success</span></span>
-<span id="cb11-4"><a></a><span class="op">}</span></span>
-<span id="cb11-5"><a></a></span>
-<span id="cb11-6"><a></a><span class="dt">void</span> main<span class="op">(</span><span class="dt">void</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb11-7"><a></a>  <span class="dt">int</span> return_code <span class="op">=</span> my_function<span class="op">();</span></span>
-<span id="cb11-8"><a></a>  <span class="cf">if</span> <span class="op">(</span>return_code<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb11-9"><a></a>    printk<span class="op">(</span><span class="st">"Failure!</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
-<span id="cb11-10"><a></a>  <span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
-<span id="cb11-11"><a></a>    printk<span class="op">(</span><span class="st">"Success!</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
-<span id="cb11-12"><a></a>  <span class="op">}</span></span>
-<span id="cb11-13"><a></a><span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb11-1"><a aria-label="1"></a><span class="dt">int</span> my_function<span class="op">(</span><span class="dt">void</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb11-2"><a aria-label="2"></a>  <span class="co">// do something</span></span>
+<span id="cb11-3"><a aria-label="3"></a>  <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span> <span class="co">// return 0 for success</span></span>
+<span id="cb11-4"><a aria-label="4"></a><span class="op">}</span></span>
+<span id="cb11-5"><a aria-label="5"></a></span>
+<span id="cb11-6"><a aria-label="6"></a><span class="dt">void</span> main<span class="op">(</span><span class="dt">void</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb11-7"><a aria-label="7"></a>  <span class="dt">int</span> return_code <span class="op">=</span> my_function<span class="op">();</span></span>
+<span id="cb11-8"><a aria-label="8"></a>  <span class="cf">if</span> <span class="op">(</span>return_code<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb11-9"><a aria-label="9"></a>    printk<span class="op">(</span><span class="st">"Failure!</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb11-10"><a aria-label="10"></a>  <span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
+<span id="cb11-11"><a aria-label="11"></a>    printk<span class="op">(</span><span class="st">"Success!</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb11-12"><a aria-label="12"></a>  <span class="op">}</span></span>
+<span id="cb11-13"><a aria-label="13"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="function-arguments" class="slide level2">
 <h2>Function Arguments</h2>
@@ -703,30 +709,30 @@ Dr.&nbsp;Mark Palmeri, M.D., Ph.D.
 </section>
 <section class="slide level2">
 
-<div class="sourceCode" id="cb12"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb12-1"><a></a><span class="kw">enum</span> Level <span class="op">{</span></span>
-<span id="cb12-2"><a></a>  LOW<span class="op">,</span>    <span class="co">// by default, 0</span></span>
-<span id="cb12-3"><a></a>  MEDIUM<span class="op">,</span> <span class="co">// 1</span></span>
-<span id="cb12-4"><a></a>  HIGH    <span class="co">// 2</span></span>
-<span id="cb12-5"><a></a><span class="op">};</span></span>
-<span id="cb12-6"><a></a></span>
-<span id="cb12-7"><a></a><span class="dt">void</span> main<span class="op">(</span><span class="dt">void</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb12-8"><a></a>  <span class="kw">enum</span> Level my_level <span class="op">=</span> MEDIUM<span class="op">;</span></span>
-<span id="cb12-9"><a></a></span>
-<span id="cb12-10"><a></a>  <span class="cf">switch</span> <span class="op">(</span>my_level<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb12-11"><a></a>    <span class="cf">case</span> LOW<span class="op">:</span></span>
-<span id="cb12-12"><a></a>      printk<span class="op">(</span><span class="st">"Low level</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
-<span id="cb12-13"><a></a>      <span class="cf">break</span><span class="op">;</span> <span class="co">// break out of switch statement</span></span>
-<span id="cb12-14"><a></a>    <span class="cf">case</span> MEDIUM<span class="op">:</span></span>
-<span id="cb12-15"><a></a>      printk<span class="op">(</span><span class="st">"Medium level</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
-<span id="cb12-16"><a></a>      <span class="cf">break</span><span class="op">;</span></span>
-<span id="cb12-17"><a></a>    <span class="cf">case</span> HIGH<span class="op">:</span></span>
-<span id="cb12-18"><a></a>      printk<span class="op">(</span><span class="st">"High level</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
-<span id="cb12-19"><a></a>      <span class="cf">break</span><span class="op">;</span></span>
-<span id="cb12-20"><a></a>    <span class="cf">default</span><span class="op">:</span></span>
-<span id="cb12-21"><a></a>      printk<span class="op">(</span><span class="st">"Unknown level</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
-<span id="cb12-22"><a></a>      <span class="cf">break</span><span class="op">;</span></span>
-<span id="cb12-23"><a></a>  <span class="op">}</span></span>
-<span id="cb12-24"><a></a><span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb12-1"><a aria-label="1"></a><span class="kw">enum</span> Level <span class="op">{</span></span>
+<span id="cb12-2"><a aria-label="2"></a>  LOW<span class="op">,</span>    <span class="co">// by default, 0</span></span>
+<span id="cb12-3"><a aria-label="3"></a>  MEDIUM<span class="op">,</span> <span class="co">// 1</span></span>
+<span id="cb12-4"><a aria-label="4"></a>  HIGH    <span class="co">// 2</span></span>
+<span id="cb12-5"><a aria-label="5"></a><span class="op">};</span></span>
+<span id="cb12-6"><a aria-label="6"></a></span>
+<span id="cb12-7"><a aria-label="7"></a><span class="dt">void</span> main<span class="op">(</span><span class="dt">void</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb12-8"><a aria-label="8"></a>  <span class="kw">enum</span> Level my_level <span class="op">=</span> MEDIUM<span class="op">;</span></span>
+<span id="cb12-9"><a aria-label="9"></a></span>
+<span id="cb12-10"><a aria-label="10"></a>  <span class="cf">switch</span> <span class="op">(</span>my_level<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb12-11"><a aria-label="11"></a>    <span class="cf">case</span> LOW<span class="op">:</span></span>
+<span id="cb12-12"><a aria-label="12"></a>      printk<span class="op">(</span><span class="st">"Low level</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb12-13"><a aria-label="13"></a>      <span class="cf">break</span><span class="op">;</span> <span class="co">// break out of switch statement</span></span>
+<span id="cb12-14"><a aria-label="14"></a>    <span class="cf">case</span> MEDIUM<span class="op">:</span></span>
+<span id="cb12-15"><a aria-label="15"></a>      printk<span class="op">(</span><span class="st">"Medium level</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb12-16"><a aria-label="16"></a>      <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb12-17"><a aria-label="17"></a>    <span class="cf">case</span> HIGH<span class="op">:</span></span>
+<span id="cb12-18"><a aria-label="18"></a>      printk<span class="op">(</span><span class="st">"High level</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb12-19"><a aria-label="19"></a>      <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb12-20"><a aria-label="20"></a>    <span class="cf">default</span><span class="op">:</span></span>
+<span id="cb12-21"><a aria-label="21"></a>      printk<span class="op">(</span><span class="st">"Unknown level</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb12-22"><a aria-label="22"></a>      <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb12-23"><a aria-label="23"></a>  <span class="op">}</span></span>
+<span id="cb12-24"><a aria-label="24"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="structs" class="slide level2">
 <h2>Structs</h2>
@@ -735,19 +741,19 @@ Dr.&nbsp;Mark Palmeri, M.D., Ph.D.
 <li>Structures are declared with a fixed length.</li>
 <li>Nice data structure to organize variables that are related to each other.</li>
 </ul>
-<div class="sourceCode" id="cb13"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb13-1"><a></a><span class="kw">struct</span> Person <span class="op">{</span></span>
-<span id="cb13-2"><a></a>  <span class="dt">char</span> name<span class="op">[</span><span class="dv">50</span><span class="op">];</span></span>
-<span id="cb13-3"><a></a>  <span class="dt">int</span> age<span class="op">;</span></span>
-<span id="cb13-4"><a></a>  <span class="dt">float</span> height<span class="op">;</span></span>
-<span id="cb13-5"><a></a><span class="op">};</span></span>
-<span id="cb13-6"><a></a></span>
-<span id="cb13-7"><a></a><span class="dt">void</span> main<span class="op">(</span><span class="dt">void</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb13-8"><a></a>  <span class="kw">struct</span> Person my_person <span class="op">=</span> <span class="op">{</span><span class="st">"John"</span><span class="op">,</span> <span class="dv">32</span><span class="op">,</span> <span class="fl">1.8</span><span class="op">};</span></span>
-<span id="cb13-9"><a></a></span>
-<span id="cb13-10"><a></a>  printk<span class="op">(</span><span class="st">"My name is </span><span class="sc">%s\n</span><span class="st">"</span><span class="op">,</span> my_person<span class="op">.</span>name<span class="op">);</span></span>
-<span id="cb13-11"><a></a>  printk<span class="op">(</span><span class="st">"I am </span><span class="sc">%d</span><span class="st"> years old</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> my_person<span class="op">.</span>age<span class="op">);</span></span>
-<span id="cb13-12"><a></a>  printk<span class="op">(</span><span class="st">"I am </span><span class="sc">%f</span><span class="st"> meters tall</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> my_person<span class="op">.</span>height<span class="op">);</span></span>
-<span id="cb13-13"><a></a><span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb13-1"><a aria-label="1"></a><span class="kw">struct</span> Person <span class="op">{</span></span>
+<span id="cb13-2"><a aria-label="2"></a>  <span class="dt">char</span> name<span class="op">[</span><span class="dv">50</span><span class="op">];</span></span>
+<span id="cb13-3"><a aria-label="3"></a>  <span class="dt">int</span> age<span class="op">;</span></span>
+<span id="cb13-4"><a aria-label="4"></a>  <span class="dt">float</span> height<span class="op">;</span></span>
+<span id="cb13-5"><a aria-label="5"></a><span class="op">};</span></span>
+<span id="cb13-6"><a aria-label="6"></a></span>
+<span id="cb13-7"><a aria-label="7"></a><span class="dt">void</span> main<span class="op">(</span><span class="dt">void</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb13-8"><a aria-label="8"></a>  <span class="kw">struct</span> Person my_person <span class="op">=</span> <span class="op">{</span><span class="st">"John"</span><span class="op">,</span> <span class="dv">32</span><span class="op">,</span> <span class="fl">1.8</span><span class="op">};</span></span>
+<span id="cb13-9"><a aria-label="9"></a></span>
+<span id="cb13-10"><a aria-label="10"></a>  printk<span class="op">(</span><span class="st">"My name is </span><span class="sc">%s\n</span><span class="st">"</span><span class="op">,</span> my_person<span class="op">.</span>name<span class="op">);</span></span>
+<span id="cb13-11"><a aria-label="11"></a>  printk<span class="op">(</span><span class="st">"I am </span><span class="sc">%d</span><span class="st"> years old</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> my_person<span class="op">.</span>age<span class="op">);</span></span>
+<span id="cb13-12"><a aria-label="12"></a>  printk<span class="op">(</span><span class="st">"I am </span><span class="sc">%f</span><span class="st"> meters tall</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> my_person<span class="op">.</span>height<span class="op">);</span></span>
+<span id="cb13-13"><a aria-label="13"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section></section>
 <section>
 <section id="flow-control" class="title-slide slide level1 center">
@@ -756,31 +762,31 @@ Dr.&nbsp;Mark Palmeri, M.D., Ph.D.
 </section>
 <section id="conditional-statements" class="slide level2">
 <h2>Conditional Statements</h2>
-<div class="sourceCode" id="cb14"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb14-1"><a></a><span class="cf">if</span> <span class="op">(</span>a <span class="op">==</span> <span class="dv">5</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb14-2"><a></a>  <span class="co">// do something</span></span>
-<span id="cb14-3"><a></a><span class="op">}</span> <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>b <span class="op">!=</span> <span class="dv">3</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb14-4"><a></a>  <span class="co">// do something else</span></span>
-<span id="cb14-5"><a></a><span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
-<span id="cb14-6"><a></a>  <span class="co">// do something else</span></span>
-<span id="cb14-7"><a></a><span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb14-1"><a aria-label="1"></a><span class="cf">if</span> <span class="op">(</span>a <span class="op">==</span> <span class="dv">5</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb14-2"><a aria-label="2"></a>  <span class="co">// do something</span></span>
+<span id="cb14-3"><a aria-label="3"></a><span class="op">}</span> <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>b <span class="op">!=</span> <span class="dv">3</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb14-4"><a aria-label="4"></a>  <span class="co">// do something else</span></span>
+<span id="cb14-5"><a aria-label="5"></a><span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
+<span id="cb14-6"><a aria-label="6"></a>  <span class="co">// do something else</span></span>
+<span id="cb14-7"><a aria-label="7"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="loops" class="slide level2">
 <h2>Loops</h2>
-<div class="sourceCode" id="cb15"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb15-1"><a></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="dv">10</span><span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb15-2"><a></a>  <span class="co">// do something</span></span>
-<span id="cb15-3"><a></a><span class="op">}</span></span>
-<span id="cb15-4"><a></a></span>
-<span id="cb15-5"><a></a><span class="cf">while</span> <span class="op">(</span>a <span class="op">&lt;</span> <span class="dv">10</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb15-6"><a></a>  <span class="co">// do something</span></span>
-<span id="cb15-7"><a></a>  a<span class="op">++;</span></span>
-<span id="cb15-8"><a></a><span class="op">}</span></span>
-<span id="cb15-9"><a></a></span>
-<span id="cb15-10"><a></a><span class="cf">while</span> <span class="op">()</span> <span class="op">{</span></span>
-<span id="cb15-11"><a></a>  <span class="co">// do something</span></span>
-<span id="cb15-12"><a></a>  <span class="cf">if</span> <span class="op">(</span>a <span class="op">==</span> <span class="dv">10</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb15-13"><a></a>    <span class="cf">break</span><span class="op">;</span> <span class="co">// break out of loop</span></span>
-<span id="cb15-14"><a></a>  <span class="op">}</span></span>
-<span id="cb15-15"><a></a><span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb15-1"><a aria-label="1"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="dv">10</span><span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb15-2"><a aria-label="2"></a>  <span class="co">// do something</span></span>
+<span id="cb15-3"><a aria-label="3"></a><span class="op">}</span></span>
+<span id="cb15-4"><a aria-label="4"></a></span>
+<span id="cb15-5"><a aria-label="5"></a><span class="cf">while</span> <span class="op">(</span>a <span class="op">&lt;</span> <span class="dv">10</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb15-6"><a aria-label="6"></a>  <span class="co">// do something</span></span>
+<span id="cb15-7"><a aria-label="7"></a>  a<span class="op">++;</span></span>
+<span id="cb15-8"><a aria-label="8"></a><span class="op">}</span></span>
+<span id="cb15-9"><a aria-label="9"></a></span>
+<span id="cb15-10"><a aria-label="10"></a><span class="cf">while</span> <span class="op">()</span> <span class="op">{</span></span>
+<span id="cb15-11"><a aria-label="11"></a>  <span class="co">// do something</span></span>
+<span id="cb15-12"><a aria-label="12"></a>  <span class="cf">if</span> <span class="op">(</span>a <span class="op">==</span> <span class="dv">10</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb15-13"><a aria-label="13"></a>    <span class="cf">break</span><span class="op">;</span> <span class="co">// break out of loop</span></span>
+<span id="cb15-14"><a aria-label="14"></a>  <span class="op">}</span></span>
+<span id="cb15-15"><a aria-label="15"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="project-libraries" class="slide level2">
 <h2>Project Libraries</h2>
@@ -798,17 +804,17 @@ Dr.&nbsp;Mark Palmeri, M.D., Ph.D.
 </section>
 <section class="slide level2">
 
-<div class="sourceCode" id="cb16"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb16-1"><a></a><span class="pp">#ifndef YOUR_LIBRARY_H</span></span>
-<span id="cb16-2"><a></a><span class="pp">#define YOUR_LIBRARY_H</span></span>
-<span id="cb16-3"><a></a></span>
-<span id="cb16-4"><a></a><span class="co">// function prototypes and macro definitions</span></span>
-<span id="cb16-5"><a></a></span>
-<span id="cb16-6"><a></a><span class="pp">#endif</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb16-1"><a aria-label="1"></a><span class="pp">#ifndef YOUR_LIBRARY_H</span></span>
+<span id="cb16-2"><a aria-label="2"></a><span class="pp">#define YOUR_LIBRARY_H</span></span>
+<span id="cb16-3"><a aria-label="3"></a></span>
+<span id="cb16-4"><a aria-label="4"></a><span class="co">// function prototypes and macro definitions</span></span>
+<span id="cb16-5"><a aria-label="5"></a></span>
+<span id="cb16-6"><a aria-label="6"></a><span class="pp">#endif</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>The definition of the macro <code>YOUR_LIBRARY_H</code> is tested for, and it is defined, then it has already been included into the code.</li>
 <li>In your library source code (<code>your_library.c</code>), you need to include this header file:</li>
 </ul>
-<div class="sourceCode" id="cb17"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb17-1"><a></a><span class="pp">#include </span><span class="im">"your_library.h"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb17-1"><a aria-label="1"></a><span class="pp">#include </span><span class="im">"your_library.h"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="cmake-build-system" class="slide level2">
 <h2>CMake Build System</h2>
@@ -816,7 +822,7 @@ Dr.&nbsp;Mark Palmeri, M.D., Ph.D.
 <li>Zephyr uses <code>cmake</code> as its build system, which helps link libraries used in your source code.</li>
 <li>You will also need to add the library to your <code>CMakeLists.txt</code> file:</li>
 </ul>
-<div class="sourceCode" id="cb18"><pre class="sourceCode numberSource cmake number-lines code-with-copy"><code class="sourceCode cmake"><span id="cb18-1"><a></a><span class="kw">target_sources</span>(<span class="bn">app</span> <span class="ot">PRIVATE</span> src/main.c src/your_library.c)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode numberSource cmake number-lines code-with-copy"><code class="sourceCode cmake"><span id="cb18-1"><a aria-label="1"></a><span class="kw">target_sources</span>(<span class="bn">app</span> <span class="ot">PRIVATE</span> src/main.c src/your_library.c)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="memory-management" class="slide level2">
 <h2>Memory Management</h2>
@@ -919,7 +925,7 @@ W10=
 'autoAnimateDuration': 1,
 'autoAnimateUnmatched': true,
 'jumpToSlide': true,
-'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
 'smaller': true,
  
         // Display controls in the bottom right corner
@@ -1073,7 +1079,7 @@ W10=
         margin: 0.1,
 
         math: {
-          mathjax: 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js',
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
           config: 'TeX-AMS_HTML-full',
           tex2jax: {
             inlineMath: [['\\(','\\)']],
@@ -1158,13 +1164,14 @@ W10=
           e.clearSelection();
         }
         const getTextToCopy = function(trigger) {
-            const codeEl = trigger.previousElementSibling.cloneNode(true);
-            for (const childEl of codeEl.children) {
-              if (isCodeAnnotation(childEl)) {
-                childEl.remove();
-              }
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
             }
-            return codeEl.innerText;
+          }
+          return codeEl.innerText;
         }
         const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
           text: getTextToCopy
@@ -1184,7 +1191,8 @@ W10=
               return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
           }
           // Inspect non-navigation links and adorn them if external
-         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
           for (var i=0; i<links.length; i++) {
             const link = links[i];
             if (!isInternal(link.href)) {
@@ -1193,8 +1201,69 @@ W10=
               if (link.dataset.originalHref !== undefined) {
                 link.href = link.dataset.originalHref;
               }
+              if (!link.classList.contains('no-external-icon')) {
+              }
             }
           }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
         function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
           const config = {
             allowHTML: true,
@@ -1208,6 +1277,7 @@ W10=
             interactiveBorder: 10,
             theme: 'light-border',
             placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
           };
           if (contentFn) {
             config.content = contentFn;

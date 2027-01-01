@@ -6,24 +6,30 @@
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-fced259a1985fd972ecb57c7cd45153f.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5f292342ab800ddac2bca122714d00bd.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script>
 <link href="../site_libs/quarto-contrib/live-runtime/live-runtime.css" rel="stylesheet"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.7.31">
+  <meta name="generator" content="quarto-1.11.10">
 
   <meta name="author" content="Dr.&nbsp;Mark Palmeri, M.D., Ph.D.">
   <meta name="dcterms.date" content="2026-11-08">
   <title>Embedded Medical Devices – Zephyr: Pulse Width Modulation</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
   <style>
-    code{white-space: pre-wrap;}
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     ul.task-list{list-style: none;}
     ul.task-list li input[type="checkbox"] {
@@ -98,7 +104,7 @@
     code span.vs { color: #008000; } /* VerbatimString */
     code span.wa { color: #696969; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-f1d94928152c1c7297a88c13674de5fd.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-dcd005ab7c7c507956df097300071e7e.css">
   <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -204,7 +210,7 @@
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
 <div class="quarto-title-author-name">
-Dr.&nbsp;Mark Palmeri, M.D., Ph.D. 
+Dr.&nbsp;Mark Palmeri, M.D., Ph.D.
 </div>
         <p class="quarto-title-affiliation">
             Duke University
@@ -270,77 +276,86 @@ Dr.&nbsp;Mark Palmeri, M.D., Ph.D.
 <li>Each PWM timer has multiple channels.</li>
 <li>Zephyr has a “compatibility” label called <code>pwm-leds</code>.</li>
 </ul>
-<div class="sourceCode" id="cb1"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb1-1"><a></a>aliases <span class="op">=</span> <span class="op">{</span></span>
-<span id="cb1-2"><a></a>    pwm1 <span class="op">=</span> <span class="op">&amp;</span>pwmch1<span class="op">;</span></span>
-<span id="cb1-3"><a></a>    pwm2 <span class="op">=</span> <span class="op">&amp;</span>pwmch2<span class="op">;</span></span>
-<span id="cb1-4"><a></a><span class="op">};</span></span>
-<span id="cb1-5"><a></a>pwm <span class="op">{</span></span>
-<span id="cb1-6"><a></a>    compatible <span class="op">=</span> <span class="st">"pwm-leds"</span><span class="op">;</span></span>
-<span id="cb1-7"><a></a>    pwmch1<span class="op">:</span> pwm_1 <span class="op">{</span></span>
-<span id="cb1-8"><a></a>        pwms <span class="op">=</span> <span class="op">&lt;</span> <span class="op">&amp;</span>pwm0 <span class="dv">0</span> PWM_MSEC<span class="op">(</span><span class="dv">1</span><span class="op">)</span> PWM_POLARITY_NORMAL<span class="op">&gt;;</span>  <span class="co">// 0 - channel</span></span>
-<span id="cb1-9"><a></a>        label <span class="op">=</span> <span class="st">"PWM_CH1"</span><span class="op">;</span></span>
-<span id="cb1-10"><a></a>    <span class="op">};</span></span>
-<span id="cb1-11"><a></a>    pwmch2<span class="op">:</span> pwm_2 <span class="op">{</span></span>
-<span id="cb1-12"><a></a>        pwms <span class="op">=</span> <span class="op">&lt;</span> <span class="op">&amp;</span>pwm0 <span class="dv">1</span> PWM_MSEC<span class="op">(</span><span class="dv">1</span><span class="op">)</span> PWM_POLARITY_NORMAL<span class="op">&gt;;</span> <span class="co">// 1 - channel</span></span>
-<span id="cb1-13"><a></a>        label <span class="op">=</span> <span class="st">"PWM_CH2"</span><span class="op">;</span></span>
-<span id="cb1-14"><a></a>    <span class="op">};</span></span>
-<span id="cb1-15"><a></a><span class="op">};</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb1-1"><a aria-label="1"></a>aliases <span class="op">=</span> <span class="op">{</span></span>
+<span id="cb1-2"><a aria-label="2"></a>    pwm1 <span class="op">=</span> <span class="op">&amp;</span>pwmch1<span class="op">;</span></span>
+<span id="cb1-3"><a aria-label="3"></a>    pwm2 <span class="op">=</span> <span class="op">&amp;</span>pwmch2<span class="op">;</span></span>
+<span id="cb1-4"><a aria-label="4"></a><span class="op">};</span></span>
+<span id="cb1-5"><a aria-label="5"></a>pwm <span class="op">{</span></span>
+<span id="cb1-6"><a aria-label="6"></a>    compatible <span class="op">=</span> <span class="st">"pwm-leds"</span><span class="op">;</span></span>
+<span id="cb1-7"><a aria-label="7"></a>    pwmch1<span class="op">:</span> pwm_1 <span class="op">{</span></span>
+<span id="cb1-8"><a aria-label="8"></a>        pwms <span class="op">=</span> <span class="op">&lt;</span> <span class="op">&amp;</span>pwm0 <span class="dv">0</span> PWM_MSEC<span class="op">(</span><span class="dv">1</span><span class="op">)</span> PWM_POLARITY_NORMAL<span class="op">&gt;;</span>  <span class="co">// 0 - channel</span></span>
+<span id="cb1-9"><a aria-label="9"></a>        label <span class="op">=</span> <span class="st">"PWM_CH1"</span><span class="op">;</span></span>
+<span id="cb1-10"><a aria-label="10"></a>    <span class="op">};</span></span>
+<span id="cb1-11"><a aria-label="11"></a>    pwmch2<span class="op">:</span> pwm_2 <span class="op">{</span></span>
+<span id="cb1-12"><a aria-label="12"></a>        pwms <span class="op">=</span> <span class="op">&lt;</span> <span class="op">&amp;</span>pwm0 <span class="dv">1</span> PWM_MSEC<span class="op">(</span><span class="dv">1</span><span class="op">)</span> PWM_POLARITY_NORMAL<span class="op">&gt;;</span> <span class="co">// 1 - channel</span></span>
+<span id="cb1-13"><a aria-label="13"></a>        label <span class="op">=</span> <span class="st">"PWM_CH2"</span><span class="op">;</span></span>
+<span id="cb1-14"><a aria-label="14"></a>    <span class="op">};</span></span>
+<span id="cb1-15"><a aria-label="15"></a><span class="op">};</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="configure-the-controllers" class="slide level2">
 <h2>Configure the controller(s)</h2>
-<div class="sourceCode" id="cb2"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb2-1"><a></a><span class="op">&amp;</span>pwm0 <span class="op">{</span></span>
-<span id="cb2-2"><a></a>    compatible <span class="op">=</span> <span class="st">"nordic,nrf-pwm"</span><span class="op">;</span></span>
-<span id="cb2-3"><a></a>    reg <span class="op">=</span> <span class="op">&lt;</span><span class="bn">0x4001c000</span> <span class="bn">0x1000</span><span class="op">&gt;;</span></span>
-<span id="cb2-4"><a></a>    interrupts <span class="op">=</span> <span class="op">&lt;</span><span class="dv">28</span> NRF_DEFAULT_IRQ_PRIORITY<span class="op">&gt;;</span></span>
-<span id="cb2-5"><a></a>    status <span class="op">=</span> <span class="st">"okay"</span><span class="op">;</span></span>
-<span id="cb2-6"><a></a>    <span class="pp">#</span><span class="er">pwm-cells = &lt;3&gt;;</span></span>
-<span id="cb2-7"><a></a>    pinctrl<span class="op">-</span><span class="dv">0</span> <span class="op">=</span> <span class="op">&lt;&amp;</span>pwm0_default<span class="op">&gt;;</span></span>
-<span id="cb2-8"><a></a>    pinctrl<span class="op">-</span><span class="dv">1</span> <span class="op">=</span> <span class="op">&lt;&amp;</span>pwm0_sleep<span class="op">&gt;;</span></span>
-<span id="cb2-9"><a></a>    pinctrl<span class="op">-</span>names <span class="op">=</span> <span class="st">"default"</span><span class="op">,</span> <span class="st">"sleep"</span><span class="op">;</span></span>
-<span id="cb2-10"><a></a><span class="op">};</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" data-llms-code-original="&amp;pwm0 {
+    compatible = &quot;nordic,nrf-pwm&quot;;
+    reg = <0x4001c000 0x1000>;
+    interrupts = <28 NRF_DEFAULT_IRQ_PRIORITY>;
+    status = &quot;okay&quot;;
+    #pwm-cells = <3>;
+    pinctrl-0 = <&amp;pwm0_default>;
+    pinctrl-1 = <&amp;pwm0_sleep>;
+    pinctrl-names = &quot;default&quot;, &quot;sleep&quot;;
+};"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb2-1"><a aria-label="1"></a><span class="op">&amp;</span>pwm0 <span class="op">{</span></span>
+<span id="cb2-2"><a aria-label="2"></a>    compatible <span class="op">=</span> <span class="st">"nordic,nrf-pwm"</span><span class="op">;</span></span>
+<span id="cb2-3"><a aria-label="3"></a>    reg <span class="op">=</span> <span class="op">&lt;</span><span class="bn">0x4001c000</span> <span class="bn">0x1000</span><span class="op">&gt;;</span></span>
+<span id="cb2-4"><a aria-label="4"></a>    interrupts <span class="op">=</span> <span class="op">&lt;</span><span class="dv">28</span> NRF_DEFAULT_IRQ_PRIORITY<span class="op">&gt;;</span></span>
+<span id="cb2-5"><a aria-label="5"></a>    status <span class="op">=</span> <span class="st">"okay"</span><span class="op">;</span></span>
+<span id="cb2-6"><a aria-label="6"></a>    <span class="pp">#</span><span class="er">pwm-cells = &lt;3&gt;;</span></span>
+<span id="cb2-7"><a aria-label="7"></a>    pinctrl<span class="op">-</span><span class="dv">0</span> <span class="op">=</span> <span class="op">&lt;&amp;</span>pwm0_default<span class="op">&gt;;</span></span>
+<span id="cb2-8"><a aria-label="8"></a>    pinctrl<span class="op">-</span><span class="dv">1</span> <span class="op">=</span> <span class="op">&lt;&amp;</span>pwm0_sleep<span class="op">&gt;;</span></span>
+<span id="cb2-9"><a aria-label="9"></a>    pinctrl<span class="op">-</span>names <span class="op">=</span> <span class="st">"default"</span><span class="op">,</span> <span class="st">"sleep"</span><span class="op">;</span></span>
+<span id="cb2-10"><a aria-label="10"></a><span class="op">};</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="use-pinctrl-to-configure-io-behavior-for-non-gpio-pins." class="slide level2">
 <h2>Use <code>pinctrl</code> to configure IO behavior for non-GPIO pins.</h2>
-<div class="sourceCode" id="cb3"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb3-1"><a></a><span class="op">&amp;</span>pinctrl <span class="op">{</span></span>
-<span id="cb3-2"><a></a>    compatible <span class="op">=</span> <span class="st">"nordic,nrf-pinctrl"</span><span class="op">;</span></span>
-<span id="cb3-3"><a></a>    status <span class="op">=</span> <span class="st">"okay"</span><span class="op">;</span></span>
-<span id="cb3-4"><a></a>    pwm0_default<span class="op">:</span> pwm0_default <span class="op">{</span></span>
-<span id="cb3-5"><a></a>        group1 <span class="op">{</span></span>
-<span id="cb3-6"><a></a>            psels <span class="op">=</span> <span class="op">&lt;</span>NRF_PSEL<span class="op">(</span>PWM_OUT0<span class="op">,</span> <span class="dv">0</span><span class="op">,</span> <span class="dv">28</span><span class="op">)&gt;,</span> <span class="co">// P0.28, channel 0</span></span>
-<span id="cb3-7"><a></a>                    <span class="op">&lt;</span>NRF_PSEL<span class="op">(</span>PWM_OUT1<span class="op">,</span> <span class="dv">0</span><span class="op">,</span> <span class="dv">30</span><span class="op">)&gt;;</span> <span class="co">// P0.30, channel 1</span></span>
-<span id="cb3-8"><a></a>            nordic<span class="op">,</span>invert<span class="op">;</span></span>
-<span id="cb3-9"><a></a>        <span class="op">};</span></span>
-<span id="cb3-10"><a></a>    <span class="op">};</span></span>
-<span id="cb3-11"><a></a>    pwm0_sleep<span class="op">:</span> pwm0_sleep <span class="op">{</span></span>
-<span id="cb3-12"><a></a>        group1 <span class="op">{</span></span>
-<span id="cb3-13"><a></a>            psels <span class="op">=</span> <span class="op">&lt;</span>NRF_PSEL<span class="op">(</span>PWM_OUT0<span class="op">,</span> <span class="dv">0</span><span class="op">,</span> <span class="dv">28</span><span class="op">)&gt;,</span> <span class="co">// P0.28, channel 0</span></span>
-<span id="cb3-14"><a></a>                    <span class="op">&lt;</span>NRF_PSEL<span class="op">(</span>PWM_OUT1<span class="op">,</span> <span class="dv">0</span><span class="op">,</span> <span class="dv">30</span><span class="op">)&gt;;</span> <span class="co">// P0.30, channel 1</span></span>
-<span id="cb3-15"><a></a>            low<span class="op">-</span>power<span class="op">-</span>enable<span class="op">;</span></span>
-<span id="cb3-16"><a></a>        <span class="op">};</span></span>
-<span id="cb3-17"><a></a>    <span class="op">};</span></span>
-<span id="cb3-18"><a></a><span class="op">};</span>  </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb3-1"><a aria-label="1"></a><span class="op">&amp;</span>pinctrl <span class="op">{</span></span>
+<span id="cb3-2"><a aria-label="2"></a>    compatible <span class="op">=</span> <span class="st">"nordic,nrf-pinctrl"</span><span class="op">;</span></span>
+<span id="cb3-3"><a aria-label="3"></a>    status <span class="op">=</span> <span class="st">"okay"</span><span class="op">;</span></span>
+<span id="cb3-4"><a aria-label="4"></a>    pwm0_default<span class="op">:</span> pwm0_default <span class="op">{</span></span>
+<span id="cb3-5"><a aria-label="5"></a>        group1 <span class="op">{</span></span>
+<span id="cb3-6"><a aria-label="6"></a>            psels <span class="op">=</span> <span class="op">&lt;</span>NRF_PSEL<span class="op">(</span>PWM_OUT0<span class="op">,</span> <span class="dv">0</span><span class="op">,</span> <span class="dv">28</span><span class="op">)&gt;,</span> <span class="co">// P0.28, channel 0</span></span>
+<span id="cb3-7"><a aria-label="7"></a>                    <span class="op">&lt;</span>NRF_PSEL<span class="op">(</span>PWM_OUT1<span class="op">,</span> <span class="dv">0</span><span class="op">,</span> <span class="dv">30</span><span class="op">)&gt;;</span> <span class="co">// P0.30, channel 1</span></span>
+<span id="cb3-8"><a aria-label="8"></a>            nordic<span class="op">,</span>invert<span class="op">;</span></span>
+<span id="cb3-9"><a aria-label="9"></a>        <span class="op">};</span></span>
+<span id="cb3-10"><a aria-label="10"></a>    <span class="op">};</span></span>
+<span id="cb3-11"><a aria-label="11"></a>    pwm0_sleep<span class="op">:</span> pwm0_sleep <span class="op">{</span></span>
+<span id="cb3-12"><a aria-label="12"></a>        group1 <span class="op">{</span></span>
+<span id="cb3-13"><a aria-label="13"></a>            psels <span class="op">=</span> <span class="op">&lt;</span>NRF_PSEL<span class="op">(</span>PWM_OUT0<span class="op">,</span> <span class="dv">0</span><span class="op">,</span> <span class="dv">28</span><span class="op">)&gt;,</span> <span class="co">// P0.28, channel 0</span></span>
+<span id="cb3-14"><a aria-label="14"></a>                    <span class="op">&lt;</span>NRF_PSEL<span class="op">(</span>PWM_OUT1<span class="op">,</span> <span class="dv">0</span><span class="op">,</span> <span class="dv">30</span><span class="op">)&gt;;</span> <span class="co">// P0.30, channel 1</span></span>
+<span id="cb3-15"><a aria-label="15"></a>            low<span class="op">-</span>power<span class="op">-</span>enable<span class="op">;</span></span>
+<span id="cb3-16"><a aria-label="16"></a>        <span class="op">};</span></span>
+<span id="cb3-17"><a aria-label="17"></a>    <span class="op">};</span></span>
+<span id="cb3-18"><a aria-label="18"></a><span class="op">};</span>  </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="main-code" class="slide level2">
 <h2>Main Code</h2>
-<div class="sourceCode" id="cb4"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb4-1"><a></a><span class="co">// load in the Zephyr library</span></span>
-<span id="cb4-2"><a></a><span class="pp">#include </span><span class="im">&lt;zephyr/drivers/pwm.h&gt;</span></span>
-<span id="cb4-3"><a></a></span>
-<span id="cb4-4"><a></a><span class="co">// define structs based on DT aliases</span></span>
-<span id="cb4-5"><a></a><span class="dt">static</span> <span class="dt">const</span> <span class="kw">struct</span> pwm_dt_spec pwm1 <span class="op">=</span> PWM_DT_SPEC_GET<span class="op">(</span>DT_ALIAS<span class="op">(</span>pwm1<span class="op">));</span></span>
-<span id="cb4-6"><a></a><span class="dt">static</span> <span class="dt">const</span> <span class="kw">struct</span> pwm_dt_spec pwm2 <span class="op">=</span> PWM_DT_SPEC_GET<span class="op">(</span>DT_ALIAS<span class="op">(</span>pwm2<span class="op">));</span></span>
-<span id="cb4-7"><a></a></span>
-<span id="cb4-8"><a></a><span class="co">// check that the PWM controller is ready</span></span>
-<span id="cb4-9"><a></a><span class="cf">if</span> <span class="op">(!</span>pwm_is_ready_dt<span class="op">(&amp;</span>pwm1<span class="op">))</span>  <span class="op">{</span></span>
-<span id="cb4-10"><a></a>    LOG_ERR<span class="op">(</span><span class="st">"PWM device is not ready."</span><span class="op">);</span></span>
-<span id="cb4-11"><a></a>    <span class="cf">return</span> <span class="op">-</span>ENODEV<span class="op">;</span></span>
-<span id="cb4-12"><a></a><span class="op">}</span></span>
-<span id="cb4-13"><a></a></span>
-<span id="cb4-14"><a></a><span class="co">// set the PWM duty cycle (pulse length)</span></span>
-<span id="cb4-15"><a></a>err <span class="op">=</span> pwm_set_pulse_dt<span class="op">(&amp;</span>pwm1<span class="op">,</span> pwm1<span class="op">.</span>period<span class="op">/</span><span class="dv">2</span><span class="op">);</span> <span class="co">// 50% duty cycle (be careful with integer division)</span></span>
-<span id="cb4-16"><a></a><span class="cf">if</span> <span class="op">(</span>err<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb4-17"><a></a>    LOG_ERR<span class="op">(</span><span class="st">"Could not set pwm1 driver [</span><span class="sc">%d</span><span class="st">]."</span><span class="op">,</span> err<span class="op">);</span></span>
-<span id="cb4-18"><a></a>    <span class="co">// maybe change to an ERROR state</span></span>
-<span id="cb4-19"><a></a><span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb4-1"><a aria-label="1"></a><span class="co">// load in the Zephyr library</span></span>
+<span id="cb4-2"><a aria-label="2"></a><span class="pp">#include </span><span class="im">&lt;zephyr/drivers/pwm.h&gt;</span></span>
+<span id="cb4-3"><a aria-label="3"></a></span>
+<span id="cb4-4"><a aria-label="4"></a><span class="co">// define structs based on DT aliases</span></span>
+<span id="cb4-5"><a aria-label="5"></a><span class="dt">static</span> <span class="dt">const</span> <span class="kw">struct</span> pwm_dt_spec pwm1 <span class="op">=</span> PWM_DT_SPEC_GET<span class="op">(</span>DT_ALIAS<span class="op">(</span>pwm1<span class="op">));</span></span>
+<span id="cb4-6"><a aria-label="6"></a><span class="dt">static</span> <span class="dt">const</span> <span class="kw">struct</span> pwm_dt_spec pwm2 <span class="op">=</span> PWM_DT_SPEC_GET<span class="op">(</span>DT_ALIAS<span class="op">(</span>pwm2<span class="op">));</span></span>
+<span id="cb4-7"><a aria-label="7"></a></span>
+<span id="cb4-8"><a aria-label="8"></a><span class="co">// check that the PWM controller is ready</span></span>
+<span id="cb4-9"><a aria-label="9"></a><span class="cf">if</span> <span class="op">(!</span>pwm_is_ready_dt<span class="op">(&amp;</span>pwm1<span class="op">))</span>  <span class="op">{</span></span>
+<span id="cb4-10"><a aria-label="10"></a>    LOG_ERR<span class="op">(</span><span class="st">"PWM device is not ready."</span><span class="op">);</span></span>
+<span id="cb4-11"><a aria-label="11"></a>    <span class="cf">return</span> <span class="op">-</span>ENODEV<span class="op">;</span></span>
+<span id="cb4-12"><a aria-label="12"></a><span class="op">}</span></span>
+<span id="cb4-13"><a aria-label="13"></a></span>
+<span id="cb4-14"><a aria-label="14"></a><span class="co">// set the PWM duty cycle (pulse length)</span></span>
+<span id="cb4-15"><a aria-label="15"></a>err <span class="op">=</span> pwm_set_pulse_dt<span class="op">(&amp;</span>pwm1<span class="op">,</span> pwm1<span class="op">.</span>period<span class="op">/</span><span class="dv">2</span><span class="op">);</span> <span class="co">// 50% duty cycle (be careful with integer division)</span></span>
+<span id="cb4-16"><a aria-label="16"></a><span class="cf">if</span> <span class="op">(</span>err<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb4-17"><a aria-label="17"></a>    LOG_ERR<span class="op">(</span><span class="st">"Could not set pwm1 driver [</span><span class="sc">%d</span><span class="st">]."</span><span class="op">,</span> err<span class="op">);</span></span>
+<span id="cb4-18"><a aria-label="18"></a>    <span class="co">// maybe change to an ERROR state</span></span>
+<span id="cb4-19"><a aria-label="19"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="changing-pwm-duty-cycle" class="slide level2">
 <h2>Changing PWM Duty Cycle</h2>
@@ -425,7 +440,7 @@ W10=
 'autoAnimateDuration': 1,
 'autoAnimateUnmatched': true,
 'jumpToSlide': true,
-'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
 'smaller': true,
  
         // Display controls in the bottom right corner
@@ -579,7 +594,7 @@ W10=
         margin: 0.1,
 
         math: {
-          mathjax: 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js',
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
           config: 'TeX-AMS_HTML-full',
           tex2jax: {
             inlineMath: [['\\(','\\)']],
@@ -664,13 +679,14 @@ W10=
           e.clearSelection();
         }
         const getTextToCopy = function(trigger) {
-            const codeEl = trigger.previousElementSibling.cloneNode(true);
-            for (const childEl of codeEl.children) {
-              if (isCodeAnnotation(childEl)) {
-                childEl.remove();
-              }
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
             }
-            return codeEl.innerText;
+          }
+          return codeEl.innerText;
         }
         const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
           text: getTextToCopy
@@ -690,7 +706,8 @@ W10=
               return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
           }
           // Inspect non-navigation links and adorn them if external
-         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
           for (var i=0; i<links.length; i++) {
             const link = links[i];
             if (!isInternal(link.href)) {
@@ -699,8 +716,69 @@ W10=
               if (link.dataset.originalHref !== undefined) {
                 link.href = link.dataset.originalHref;
               }
+              if (!link.classList.contains('no-external-icon')) {
+              }
             }
           }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
         function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
           const config = {
             allowHTML: true,
@@ -714,6 +792,7 @@ W10=
             interactiveBorder: 10,
             theme: 'light-border',
             placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
           };
           if (contentFn) {
             config.content = contentFn;

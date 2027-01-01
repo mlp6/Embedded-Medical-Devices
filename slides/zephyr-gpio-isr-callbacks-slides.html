@@ -6,24 +6,30 @@
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-fced259a1985fd972ecb57c7cd45153f.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5f292342ab800ddac2bca122714d00bd.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script>
 <link href="../site_libs/quarto-contrib/live-runtime/live-runtime.css" rel="stylesheet"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.7.31">
+  <meta name="generator" content="quarto-1.11.10">
 
   <meta name="author" content="Dr.&nbsp;Mark Palmeri, M.D., Ph.D.">
   <meta name="dcterms.date" content="2026-09-15">
   <title>Embedded Medical Devices – GPIO / ISR / Callbacks</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
   <style>
-    code{white-space: pre-wrap;}
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     ul.task-list{list-style: none;}
     ul.task-list li input[type="checkbox"] {
@@ -98,7 +104,7 @@
     code span.vs { color: #008000; } /* VerbatimString */
     code span.wa { color: #696969; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-f1d94928152c1c7297a88c13674de5fd.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-dcd005ab7c7c507956df097300071e7e.css">
   <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -207,7 +213,7 @@
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
 <div class="quarto-title-author-name">
-Dr.&nbsp;Mark Palmeri, M.D., Ph.D. 
+Dr.&nbsp;Mark Palmeri, M.D., Ph.D.
 </div>
         <p class="quarto-title-affiliation">
             Duke University
@@ -229,16 +235,16 @@ Dr.&nbsp;Mark Palmeri, M.D., Ph.D.
 </section>
 <section id="timing-of-read-in-main" class="slide level2">
 <h2>Timing of <code>read()</code> in <code>main()</code></h2>
-<div class="sourceCode" id="cb1"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb1-1"><a></a><span class="dt">void</span> main<span class="op">()</span> <span class="op">{</span></span>
-<span id="cb1-2"><a></a>    <span class="cf">while</span> <span class="op">(</span><span class="dv">1</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb1-3"><a></a>        <span class="co">// do stuff</span></span>
-<span id="cb1-4"><a></a>        k_msleep<span class="op">(</span><span class="dv">1000</span><span class="op">);</span></span>
-<span id="cb1-5"><a></a>        sw0_event <span class="op">=</span> command_to_read_digital_pin<span class="op">();</span></span>
-<span id="cb1-6"><a></a>        <span class="cf">if</span> <span class="op">(</span>sw0_event<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb1-7"><a></a>            <span class="co">// do stuff</span></span>
-<span id="cb1-8"><a></a>        <span class="op">}</span></span>
-<span id="cb1-9"><a></a>    <span class="op">}</span></span>
-<span id="cb1-10"><a></a><span class="op">}</span> </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb1-1"><a aria-label="1"></a><span class="dt">void</span> main<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb1-2"><a aria-label="2"></a>    <span class="cf">while</span> <span class="op">(</span><span class="dv">1</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-3"><a aria-label="3"></a>        <span class="co">// do stuff</span></span>
+<span id="cb1-4"><a aria-label="4"></a>        k_msleep<span class="op">(</span><span class="dv">1000</span><span class="op">);</span></span>
+<span id="cb1-5"><a aria-label="5"></a>        sw0_event <span class="op">=</span> command_to_read_digital_pin<span class="op">();</span></span>
+<span id="cb1-6"><a aria-label="6"></a>        <span class="cf">if</span> <span class="op">(</span>sw0_event<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-7"><a aria-label="7"></a>            <span class="co">// do stuff</span></span>
+<span id="cb1-8"><a aria-label="8"></a>        <span class="op">}</span></span>
+<span id="cb1-9"><a aria-label="9"></a>    <span class="op">}</span></span>
+<span id="cb1-10"><a aria-label="10"></a><span class="op">}</span> </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li><p>What if you press the button while the code is “sleeping”?</p></li>
 <li><p>What if “do stuff” is time consuming / blocking?</p></li>
@@ -329,6 +335,7 @@ Dr.&nbsp;Mark Palmeri, M.D., Ph.D.
 <div>
 <p></p><figure class=""><p></p>
 <div>
+
 <pre class="mermaid mermaid-js">stateDiagram-v2
     direction LR
 
@@ -380,19 +387,19 @@ Dr.&nbsp;Mark Palmeri, M.D., Ph.D.
 <li><p>Manually edited (YAML format), or</p></li>
 <li><p>Edited/visualized with the <a href="https://marketplace.visualstudio.com/items?itemName=nordic-semiconductor.nrf-devicetree">nRF DeviceTree</a> extension in VS Code</p></li>
 </ul>
-<div class="sourceCode" id="cb2"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a></a><span class="ex">/</span> {</span>
-<span id="cb2-2"><a></a>    <span class="ex">aliases</span> {</span>
-<span id="cb2-3"><a></a>        <span class="ex">sw0:</span> <span class="kw">&amp;</span><span class="ex">button0</span><span class="kw">;</span></span>
-<span id="cb2-4"><a></a>    <span class="er">}</span></span>
-<span id="cb2-5"><a></a></span>
-<span id="cb2-6"><a></a>    <span class="ex">buttons</span> {</span>
-<span id="cb2-7"><a></a>        <span class="ex">compatible</span> = <span class="st">"gpio-keys"</span><span class="kw">;</span></span>
-<span id="cb2-8"><a></a>        <span class="ex">button0:</span> button_0 {</span>
-<span id="cb2-9"><a></a>            <span class="ex">gpios</span> = <span class="op">&lt;&amp;</span>gpio0 8 <span class="er">(</span><span class="ex">GPIO_PULL_UP</span> <span class="kw">|</span> <span class="ex">GPIO_ACTIVE_LOW</span><span class="kw">)</span><span class="op">&gt;</span><span class="kw">;</span></span>
-<span id="cb2-10"><a></a>            <span class="ex">label</span> = <span class="st">"Push button"</span><span class="kw">;</span></span>
-<span id="cb2-11"><a></a>        <span class="er">}</span><span class="kw">;</span></span>
-<span id="cb2-12"><a></a>    <span class="er">}</span><span class="kw">;</span></span>
-<span id="cb2-13"><a></a><span class="er">}</span><span class="kw">;</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a aria-label="1"></a><span class="ex">/</span> {</span>
+<span id="cb2-2"><a aria-label="2"></a>    <span class="ex">aliases</span> {</span>
+<span id="cb2-3"><a aria-label="3"></a>        <span class="ex">sw0:</span> <span class="kw">&amp;</span><span class="ex">button0</span><span class="kw">;</span></span>
+<span id="cb2-4"><a aria-label="4"></a>    <span class="er">}</span></span>
+<span id="cb2-5"><a aria-label="5"></a></span>
+<span id="cb2-6"><a aria-label="6"></a>    <span class="ex">buttons</span> {</span>
+<span id="cb2-7"><a aria-label="7"></a>        <span class="ex">compatible</span> = <span class="st">"gpio-keys"</span><span class="kw">;</span></span>
+<span id="cb2-8"><a aria-label="8"></a>        <span class="ex">button0:</span> button_0 {</span>
+<span id="cb2-9"><a aria-label="9"></a>            <span class="ex">gpios</span> = <span class="op">&lt;&amp;</span>gpio0 8 <span class="er">(</span><span class="ex">GPIO_PULL_UP</span> <span class="kw">|</span> <span class="ex">GPIO_ACTIVE_LOW</span><span class="kw">)</span><span class="op">&gt;</span><span class="kw">;</span></span>
+<span id="cb2-10"><a aria-label="10"></a>            <span class="ex">label</span> = <span class="st">"Push button"</span><span class="kw">;</span></span>
+<span id="cb2-11"><a aria-label="11"></a>        <span class="er">}</span><span class="kw">;</span></span>
+<span id="cb2-12"><a aria-label="12"></a>    <span class="er">}</span><span class="kw">;</span></span>
+<span id="cb2-13"><a aria-label="13"></a><span class="er">}</span><span class="kw">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="what-is-active-state" class="slide level2">
 <h2>What is “ACTIVE” state?</h2>
@@ -405,9 +412,9 @@ Dr.&nbsp;Mark Palmeri, M.D., Ph.D.
 </section>
 <section id="collecting-gpio-information-from-the-devicetree-into-a-struct" class="slide level2">
 <h2>Collecting GPIO Information from the Devicetree into a struct</h2>
-<div class="sourceCode" id="cb3"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb3-1"><a></a><span class="co">// create this struct before main()</span></span>
-<span id="cb3-2"><a></a><span class="co">// initialize GPIO struct</span></span>
-<span id="cb3-3"><a></a><span class="dt">static</span> <span class="dt">const</span> <span class="kw">struct</span> gpio_dt_spec sw0 <span class="op">=</span> GPIO_DT_SPEC_GET<span class="op">(</span>DT_ALIAS<span class="op">(</span>sw0<span class="op">),</span> gpios<span class="op">);</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb3-1"><a aria-label="1"></a><span class="co">// create this struct before main()</span></span>
+<span id="cb3-2"><a aria-label="2"></a><span class="co">// initialize GPIO struct</span></span>
+<span id="cb3-3"><a aria-label="3"></a><span class="dt">static</span> <span class="dt">const</span> <span class="kw">struct</span> gpio_dt_spec sw0 <span class="op">=</span> GPIO_DT_SPEC_GET<span class="op">(</span>DT_ALIAS<span class="op">(</span>sw0<span class="op">),</span> gpios<span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li><p><a href="https://docs.zephyrproject.org/apidoc/latest/group__gpio__interface.html#ga2fa6bb5880f46984f9fc29c70f7d503e">GPIO_DT_SPEC_GET</a>: macro to get GPIO information from the DT</p></li>
 <li><p><code>DT_ALIAS</code>: reference the pin of interest by an alias (<code>sw0</code>) in the DT</p></li>
@@ -422,27 +429,27 @@ Dr.&nbsp;Mark Palmeri, M.D., Ph.D.
 </section>
 <section id="define-callback-function" class="slide level2">
 <h2>Define Callback Function</h2>
-<div class="sourceCode" id="cb4"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb4-1"><a></a><span class="co">// declare callback function</span></span>
-<span id="cb4-2"><a></a><span class="dt">void</span> sw0_callback<span class="op">(</span><span class="dt">const</span> <span class="kw">struct</span> device <span class="op">*</span>dev<span class="op">,</span> <span class="kw">struct</span> gpio_callback <span class="op">*</span>cb<span class="op">,</span> <span class="dt">uint32_t</span> pins<span class="op">);</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="sourceCode" id="cb5"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb5-1"><a></a><span class="co">// initialize GPIO callback struct</span></span>
-<span id="cb5-2"><a></a><span class="dt">static</span> <span class="kw">struct</span> gpio_callback sw0_cb<span class="op">;</span>  </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb4-1"><a aria-label="1"></a><span class="co">// declare callback function</span></span>
+<span id="cb4-2"><a aria-label="2"></a><span class="dt">void</span> sw0_callback<span class="op">(</span><span class="dt">const</span> <span class="kw">struct</span> device <span class="op">*</span>dev<span class="op">,</span> <span class="kw">struct</span> gpio_callback <span class="op">*</span>cb<span class="op">,</span> <span class="dt">uint32_t</span> pins<span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb5-1"><a aria-label="1"></a><span class="co">// initialize GPIO callback struct</span></span>
+<span id="cb5-2"><a aria-label="2"></a><span class="dt">static</span> <span class="kw">struct</span> gpio_callback sw0_cb<span class="op">;</span>  </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li><p><a href="https://docs.zephyrproject.org/apidoc/latest/structgpio__callback.html#details">gpio_callback</a>: struct prototype is defined in gpio.h</p></li>
 <li><p><code>sw0_cb</code>: name of the struct based on the <code>gpio_callback</code> prototype that will store the information about the callback function</p></li>
 </ul>
-<div class="sourceCode" id="cb6"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb6-1"><a></a><span class="pp">#include </span><span class="im">&lt;zephyr/sys/atomic.h&gt;</span></span>
-<span id="cb6-2"><a></a></span>
-<span id="cb6-3"><a></a><span class="co">// Declare atomic variable</span></span>
-<span id="cb6-4"><a></a><span class="dt">static</span> atomic_t sw0_event <span class="op">=</span> ATOMIC_INIT<span class="op">(</span><span class="dv">0</span><span class="op">);</span></span>
-<span id="cb6-5"><a></a></span>
-<span id="cb6-6"><a></a><span class="co">// define callback function</span></span>
-<span id="cb6-7"><a></a><span class="dt">void</span> sw0_callback<span class="op">(</span><span class="dt">const</span> <span class="kw">struct</span> device <span class="op">*</span>dev<span class="op">,</span> <span class="kw">struct</span> gpio_callback <span class="op">*</span>cb<span class="op">,</span> <span class="dt">uint32_t</span> pins<span class="op">)</span></span>
-<span id="cb6-8"><a></a><span class="op">{</span></span>
-<span id="cb6-9"><a></a>    <span class="co">// Set the event flag when the button is pressed</span></span>
-<span id="cb6-10"><a></a>    atomic_set<span class="op">(&amp;</span>sw0_event<span class="op">,</span> <span class="dv">1</span><span class="op">);</span> <span class="co">// conditional statement in main() can now do something based on the </span></span>
-<span id="cb6-11"><a></a>                               <span class="co">// event detection we can also use actual system kernel event flags, </span></span>
-<span id="cb6-12"><a></a>                               <span class="co">// but this is simpler (for now)</span></span>
-<span id="cb6-13"><a></a><span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb6-1"><a aria-label="1"></a><span class="pp">#include </span><span class="im">&lt;zephyr/sys/atomic.h&gt;</span></span>
+<span id="cb6-2"><a aria-label="2"></a></span>
+<span id="cb6-3"><a aria-label="3"></a><span class="co">// Declare atomic variable</span></span>
+<span id="cb6-4"><a aria-label="4"></a><span class="dt">static</span> atomic_t sw0_event <span class="op">=</span> ATOMIC_INIT<span class="op">(</span><span class="dv">0</span><span class="op">);</span></span>
+<span id="cb6-5"><a aria-label="5"></a></span>
+<span id="cb6-6"><a aria-label="6"></a><span class="co">// define callback function</span></span>
+<span id="cb6-7"><a aria-label="7"></a><span class="dt">void</span> sw0_callback<span class="op">(</span><span class="dt">const</span> <span class="kw">struct</span> device <span class="op">*</span>dev<span class="op">,</span> <span class="kw">struct</span> gpio_callback <span class="op">*</span>cb<span class="op">,</span> <span class="dt">uint32_t</span> pins<span class="op">)</span></span>
+<span id="cb6-8"><a aria-label="8"></a><span class="op">{</span></span>
+<span id="cb6-9"><a aria-label="9"></a>    <span class="co">// Set the event flag when the button is pressed</span></span>
+<span id="cb6-10"><a aria-label="10"></a>    atomic_set<span class="op">(&amp;</span>sw0_event<span class="op">,</span> <span class="dv">1</span><span class="op">);</span> <span class="co">// conditional statement in main() can now do something based on the </span></span>
+<span id="cb6-11"><a aria-label="11"></a>                               <span class="co">// event detection we can also use actual system kernel event flags, </span></span>
+<span id="cb6-12"><a aria-label="12"></a>                               <span class="co">// but this is simpler (for now)</span></span>
+<span id="cb6-13"><a aria-label="13"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="constraints-on-callback-functions" class="slide level2">
 <h2>Constraints on Callback Functions</h2>
@@ -453,42 +460,42 @@ Dr.&nbsp;Mark Palmeri, M.D., Ph.D.
 </section>
 <section id="within-main" class="slide level2">
 <h2>Within <code>main()</code></h2>
-<div class="sourceCode" id="cb7"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb7-1"><a></a><span class="co">// check if interface is ready</span></span>
-<span id="cb7-2"><a></a><span class="cf">if</span> <span class="op">(!</span>gpio_is_ready_dt<span class="op">(&amp;</span>sw0<span class="op">))</span> <span class="op">{</span></span>
-<span id="cb7-3"><a></a>    LOG_ERR<span class="op">(</span><span class="st">"gpio0 interface not ready."</span><span class="op">);</span>  <span class="co">// logging module output</span></span>
-<span id="cb7-4"><a></a>    <span class="cf">return</span> <span class="op">-</span>ENODEV<span class="op">;</span>  <span class="co">// exit code that will exit main()</span></span>
-<span id="cb7-5"><a></a><span class="op">}</span></span>
-<span id="cb7-6"><a></a></span>
-<span id="cb7-7"><a></a><span class="co">// configure GPIO pin</span></span>
-<span id="cb7-8"><a></a><span class="dt">int</span> err<span class="op">;</span></span>
-<span id="cb7-9"><a></a>err <span class="op">=</span> gpio_pin_configure_dt<span class="op">(&amp;</span>sw0<span class="op">,</span> GPIO_INPUT<span class="op">);</span></span>
-<span id="cb7-10"><a></a><span class="cf">if</span> <span class="op">(</span>err <span class="op">&lt;</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb7-11"><a></a>    LOG_ERR<span class="op">(</span><span class="st">"Cannot configure sw0 pin [</span><span class="sc">%d</span><span class="st">]."</span><span class="op">,</span> err<span class="op">);</span></span>
-<span id="cb7-12"><a></a>    <span class="cf">return</span> err<span class="op">;</span></span>
-<span id="cb7-13"><a></a>    <span class="co">// -ENOTSUP if any of the configuration options is not supported</span></span>
-<span id="cb7-14"><a></a>    <span class="co">// -EINVAL  Invalid argument</span></span>
-<span id="cb7-15"><a></a>    <span class="co">// -EIO I/O error when accessing an external GPIO chip</span></span>
-<span id="cb7-16"><a></a>    <span class="co">// -EWOULDBLOCK if operation would block</span></span>
-<span id="cb7-17"><a></a><span class="op">}</span></span>
-<span id="cb7-18"><a></a><span class="co">// associate callback with GPIO pin</span></span>
-<span id="cb7-19"><a></a>err <span class="op">=</span> gpio_pin_interrupt_configure_dt<span class="op">(&amp;</span>sw0<span class="op">,</span> GPIO_INT_EDGE_TO_ACTIVE<span class="op">);</span> <span class="co">// trigger on transition from INACTIVE -&gt; ACTIVE  </span></span>
-<span id="cb7-20"><a></a>                                                                      <span class="co">// ACTIVE could be HIGH or LOW</span></span>
-<span id="cb7-21"><a></a><span class="cf">if</span> <span class="op">(</span>err <span class="op">&lt;</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb7-22"><a></a>    LOG_ERR<span class="op">(</span><span class="st">"Cannot attach callback to sw0 [</span><span class="sc">%d</span><span class="st">]."</span><span class="op">,</span> err<span class="op">);</span></span>
-<span id="cb7-23"><a></a><span class="op">}</span></span>
-<span id="cb7-24"><a></a>gpio_init_callback<span class="op">(&amp;</span>sw0_cb<span class="op">,</span> sw0_callback<span class="op">,</span> BIT<span class="op">(</span>sw0<span class="op">.</span>pin<span class="op">));</span> <span class="co">// populate CB struct with information about the CB function and pin</span></span>
-<span id="cb7-25"><a></a>gpio_add_callback_dt<span class="op">(</span>sw0<span class="op">,</span> <span class="op">&amp;</span>sw0_cb<span class="op">);</span> <span class="co">// associate callback with GPIO pin</span></span>
-<span id="cb7-26"><a></a></span>
-<span id="cb7-27"><a></a></span>
-<span id="cb7-28"><a></a><span class="co">// test for the callback event state in your code...</span></span>
-<span id="cb7-29"><a></a><span class="cf">while</span> <span class="op">()</span> <span class="op">{</span></span>
-<span id="cb7-30"><a></a>    <span class="co">// Check if the button was pressed</span></span>
-<span id="cb7-31"><a></a>    <span class="cf">if</span> <span class="op">(</span>atomic_clear<span class="op">(&amp;</span>sw0_event<span class="op">))</span> <span class="op">{</span></span>
-<span id="cb7-32"><a></a>        <span class="co">// Button was pressed, do work here</span></span>
-<span id="cb7-33"><a></a>        LOG_INF<span class="op">(</span><span class="st">"Button press detected!"</span><span class="op">);</span></span>
-<span id="cb7-34"><a></a>        gpio_pin_toggle_dt<span class="op">(&amp;</span>led<span class="op">);</span></span>
-<span id="cb7-35"><a></a>    <span class="op">}</span></span>
-<span id="cb7-36"><a></a><span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb7-1"><a aria-label="1"></a><span class="co">// check if interface is ready</span></span>
+<span id="cb7-2"><a aria-label="2"></a><span class="cf">if</span> <span class="op">(!</span>gpio_is_ready_dt<span class="op">(&amp;</span>sw0<span class="op">))</span> <span class="op">{</span></span>
+<span id="cb7-3"><a aria-label="3"></a>    LOG_ERR<span class="op">(</span><span class="st">"gpio0 interface not ready."</span><span class="op">);</span>  <span class="co">// logging module output</span></span>
+<span id="cb7-4"><a aria-label="4"></a>    <span class="cf">return</span> <span class="op">-</span>ENODEV<span class="op">;</span>  <span class="co">// exit code that will exit main()</span></span>
+<span id="cb7-5"><a aria-label="5"></a><span class="op">}</span></span>
+<span id="cb7-6"><a aria-label="6"></a></span>
+<span id="cb7-7"><a aria-label="7"></a><span class="co">// configure GPIO pin</span></span>
+<span id="cb7-8"><a aria-label="8"></a><span class="dt">int</span> err<span class="op">;</span></span>
+<span id="cb7-9"><a aria-label="9"></a>err <span class="op">=</span> gpio_pin_configure_dt<span class="op">(&amp;</span>sw0<span class="op">,</span> GPIO_INPUT<span class="op">);</span></span>
+<span id="cb7-10"><a aria-label="10"></a><span class="cf">if</span> <span class="op">(</span>err <span class="op">&lt;</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb7-11"><a aria-label="11"></a>    LOG_ERR<span class="op">(</span><span class="st">"Cannot configure sw0 pin [</span><span class="sc">%d</span><span class="st">]."</span><span class="op">,</span> err<span class="op">);</span></span>
+<span id="cb7-12"><a aria-label="12"></a>    <span class="cf">return</span> err<span class="op">;</span></span>
+<span id="cb7-13"><a aria-label="13"></a>    <span class="co">// -ENOTSUP if any of the configuration options is not supported</span></span>
+<span id="cb7-14"><a aria-label="14"></a>    <span class="co">// -EINVAL  Invalid argument</span></span>
+<span id="cb7-15"><a aria-label="15"></a>    <span class="co">// -EIO I/O error when accessing an external GPIO chip</span></span>
+<span id="cb7-16"><a aria-label="16"></a>    <span class="co">// -EWOULDBLOCK if operation would block</span></span>
+<span id="cb7-17"><a aria-label="17"></a><span class="op">}</span></span>
+<span id="cb7-18"><a aria-label="18"></a><span class="co">// associate callback with GPIO pin</span></span>
+<span id="cb7-19"><a aria-label="19"></a>err <span class="op">=</span> gpio_pin_interrupt_configure_dt<span class="op">(&amp;</span>sw0<span class="op">,</span> GPIO_INT_EDGE_TO_ACTIVE<span class="op">);</span> <span class="co">// trigger on transition from INACTIVE -&gt; ACTIVE  </span></span>
+<span id="cb7-20"><a aria-label="20"></a>                                                                      <span class="co">// ACTIVE could be HIGH or LOW</span></span>
+<span id="cb7-21"><a aria-label="21"></a><span class="cf">if</span> <span class="op">(</span>err <span class="op">&lt;</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb7-22"><a aria-label="22"></a>    LOG_ERR<span class="op">(</span><span class="st">"Cannot attach callback to sw0 [</span><span class="sc">%d</span><span class="st">]."</span><span class="op">,</span> err<span class="op">);</span></span>
+<span id="cb7-23"><a aria-label="23"></a><span class="op">}</span></span>
+<span id="cb7-24"><a aria-label="24"></a>gpio_init_callback<span class="op">(&amp;</span>sw0_cb<span class="op">,</span> sw0_callback<span class="op">,</span> BIT<span class="op">(</span>sw0<span class="op">.</span>pin<span class="op">));</span> <span class="co">// populate CB struct with information about the CB function and pin</span></span>
+<span id="cb7-25"><a aria-label="25"></a>gpio_add_callback_dt<span class="op">(</span>sw0<span class="op">,</span> <span class="op">&amp;</span>sw0_cb<span class="op">);</span> <span class="co">// associate callback with GPIO pin</span></span>
+<span id="cb7-26"><a aria-label="26"></a></span>
+<span id="cb7-27"><a aria-label="27"></a></span>
+<span id="cb7-28"><a aria-label="28"></a><span class="co">// test for the callback event state in your code...</span></span>
+<span id="cb7-29"><a aria-label="29"></a><span class="cf">while</span> <span class="op">()</span> <span class="op">{</span></span>
+<span id="cb7-30"><a aria-label="30"></a>    <span class="co">// Check if the button was pressed</span></span>
+<span id="cb7-31"><a aria-label="31"></a>    <span class="cf">if</span> <span class="op">(</span>atomic_clear<span class="op">(&amp;</span>sw0_event<span class="op">))</span> <span class="op">{</span></span>
+<span id="cb7-32"><a aria-label="32"></a>        <span class="co">// Button was pressed, do work here</span></span>
+<span id="cb7-33"><a aria-label="33"></a>        LOG_INF<span class="op">(</span><span class="st">"Button press detected!"</span><span class="op">);</span></span>
+<span id="cb7-34"><a aria-label="34"></a>        gpio_pin_toggle_dt<span class="op">(&amp;</span>led<span class="op">);</span></span>
+<span id="cb7-35"><a aria-label="35"></a>    <span class="op">}</span></span>
+<span id="cb7-36"><a aria-label="36"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="some-useful-api-documentation" class="slide level2">
 <h2>Some useful API documentation</h2>
@@ -508,28 +515,28 @@ Dr.&nbsp;Mark Palmeri, M.D., Ph.D.
 </section>
 <section id="placed-outside-of-while-loop" class="slide level2">
 <h2>Placed outside of while loop</h2>
-<div class="sourceCode" id="cb8"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb8-1"><a></a><span class="co">// declare second callback function</span></span>
-<span id="cb8-2"><a></a><span class="dt">void</span> sw0_callback_2<span class="op">(</span><span class="dt">const</span> <span class="kw">struct</span> device <span class="op">*</span>dev<span class="op">,</span> <span class="kw">struct</span> gpio_callback <span class="op">*</span>cb<span class="op">,</span> <span class="dt">uint32_t</span> pins<span class="op">);</span></span>
-<span id="cb8-3"><a></a></span>
-<span id="cb8-4"><a></a><span class="co">// initialize second GPIO Callback Struct}</span></span>
-<span id="cb8-5"><a></a><span class="dt">static</span> <span class="kw">struct</span> gpio_callback sw0_cb_2<span class="op">;</span></span>
-<span id="cb8-6"><a></a></span>
-<span id="cb8-7"><a></a><span class="co">// define second callback function.</span></span>
-<span id="cb8-8"><a></a><span class="dt">void</span> sw0_callback_2<span class="op">(</span><span class="dt">const</span> <span class="kw">struct</span> device <span class="op">*</span>dev<span class="op">,</span> <span class="kw">struct</span> gpio_callback <span class="op">*</span>cb<span class="op">,</span> <span class="dt">uint32_t</span> pins<span class="op">)</span></span>
-<span id="cb8-9"><a></a><span class="op">{</span></span>
-<span id="cb8-10"><a></a>    atomic_set<span class="op">(&amp;</span>different_event<span class="op">,</span> <span class="dv">1</span><span class="op">)</span> <span class="op">;</span></span>
-<span id="cb8-11"><a></a>    <span class="co">//This callback now toggles a different event trigger</span></span>
-<span id="cb8-12"><a></a><span class="op">}</span></span>
-<span id="cb8-13"><a></a></span>
-<span id="cb8-14"><a></a><span class="co">//Associate the second callback function to the second callback struct</span></span>
-<span id="cb8-15"><a></a>gpio_init_callback<span class="op">(&amp;</span>sw0_cb_2<span class="op">,</span> sw0_callback_2<span class="op">,</span> BIT<span class="op">(</span>sw0<span class="op">.</span>pin<span class="op">));</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb8-1"><a aria-label="1"></a><span class="co">// declare second callback function</span></span>
+<span id="cb8-2"><a aria-label="2"></a><span class="dt">void</span> sw0_callback_2<span class="op">(</span><span class="dt">const</span> <span class="kw">struct</span> device <span class="op">*</span>dev<span class="op">,</span> <span class="kw">struct</span> gpio_callback <span class="op">*</span>cb<span class="op">,</span> <span class="dt">uint32_t</span> pins<span class="op">);</span></span>
+<span id="cb8-3"><a aria-label="3"></a></span>
+<span id="cb8-4"><a aria-label="4"></a><span class="co">// initialize second GPIO Callback Struct}</span></span>
+<span id="cb8-5"><a aria-label="5"></a><span class="dt">static</span> <span class="kw">struct</span> gpio_callback sw0_cb_2<span class="op">;</span></span>
+<span id="cb8-6"><a aria-label="6"></a></span>
+<span id="cb8-7"><a aria-label="7"></a><span class="co">// define second callback function.</span></span>
+<span id="cb8-8"><a aria-label="8"></a><span class="dt">void</span> sw0_callback_2<span class="op">(</span><span class="dt">const</span> <span class="kw">struct</span> device <span class="op">*</span>dev<span class="op">,</span> <span class="kw">struct</span> gpio_callback <span class="op">*</span>cb<span class="op">,</span> <span class="dt">uint32_t</span> pins<span class="op">)</span></span>
+<span id="cb8-9"><a aria-label="9"></a><span class="op">{</span></span>
+<span id="cb8-10"><a aria-label="10"></a>    atomic_set<span class="op">(&amp;</span>different_event<span class="op">,</span> <span class="dv">1</span><span class="op">)</span> <span class="op">;</span></span>
+<span id="cb8-11"><a aria-label="11"></a>    <span class="co">//This callback now toggles a different event trigger</span></span>
+<span id="cb8-12"><a aria-label="12"></a><span class="op">}</span></span>
+<span id="cb8-13"><a aria-label="13"></a></span>
+<span id="cb8-14"><a aria-label="14"></a><span class="co">//Associate the second callback function to the second callback struct</span></span>
+<span id="cb8-15"><a aria-label="15"></a>gpio_init_callback<span class="op">(&amp;</span>sw0_cb_2<span class="op">,</span> sw0_callback_2<span class="op">,</span> BIT<span class="op">(</span>sw0<span class="op">.</span>pin<span class="op">));</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The <a href="https://docs.zephyrproject.org/apidoc/latest/structgpio__callback.html">gpio_callback</a> struct is used to store information about the callback function. This includes the function and the GPIO pin that it is associated with.</p>
 </section>
 <section class="slide level2">
 
 <p>Once this is setup, the following syntax will switch the function associated with the button press:</p>
-<div class="sourceCode" id="cb9"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb9-1"><a></a>gpio_remove_callback_dt<span class="op">(</span>sw0<span class="op">,</span> <span class="op">&amp;</span>sw0_cb<span class="op">);</span></span>
-<span id="cb9-2"><a></a>gpio_add_callback_dt<span class="op">(</span>sw0<span class="op">,</span> <span class="op">&amp;</span>sw0_cb_2<span class="op">);</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb9-1"><a aria-label="1"></a>gpio_remove_callback_dt<span class="op">(</span>sw0<span class="op">,</span> <span class="op">&amp;</span>sw0_cb<span class="op">);</span></span>
+<span id="cb9-2"><a aria-label="2"></a>gpio_add_callback_dt<span class="op">(</span>sw0<span class="op">,</span> <span class="op">&amp;</span>sw0_cb_2<span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="deactivating-the-button" class="slide level2">
 <h2>Deactivating the Button</h2>
@@ -538,18 +545,18 @@ Dr.&nbsp;Mark Palmeri, M.D., Ph.D.
 <li><p>However, removing the callback like above will still cause the interrupt to trigger.</p></li>
 <li><p>Instead, it is best to remove the interrupt with <a href="https://docs.zephyrproject.org/apidoc/latest/group__gpio__interface.html#ga24f0b4ad30e6a8c81f51a2813478c793">gpio_pin_configure_dt</a>:</p></li>
 </ul>
-<div class="sourceCode" id="cb10"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb10-1"><a></a>gpio_pin_interrupt_configure_dt<span class="op">(&amp;</span>sw0<span class="op">,</span> GPIO_INT_DISABLE<span class="op">);</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb10-1"><a aria-label="1"></a>gpio_pin_interrupt_configure_dt<span class="op">(&amp;</span>sw0<span class="op">,</span> GPIO_INT_DISABLE<span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="callback-functions-should-not-test-for-state" class="slide level2">
 <h2>Callback Functions Should Not Test For State</h2>
-<div class="sourceCode" id="cb11"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb11-1"><a></a><span class="dt">void</span> callback_function<span class="op">(</span><span class="dt">const</span> <span class="kw">struct</span> device <span class="op">*</span>dev<span class="op">,</span> <span class="kw">struct</span> gpio_callback <span class="op">*</span>cb<span class="op">,</span> <span class="dt">uint32_t</span> pins<span class="op">)</span></span>
-<span id="cb11-2"><a></a><span class="op">{</span></span>
-<span id="cb11-3"><a></a>    <span class="cf">if</span> <span class="op">(</span>state <span class="op">==</span> AWAKE<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb11-4"><a></a>        state <span class="op">=</span> NEW_STATE_A<span class="op">;</span></span>
-<span id="cb11-5"><a></a>    <span class="op">}</span> <span class="cf">else</span> <span class="op">(</span>state <span class="op">==</span> SLEEP<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb11-6"><a></a>        state <span class="op">=</span> NEW_STATE_B<span class="op">;</span></span>
-<span id="cb11-7"><a></a>    <span class="op">}</span></span>
-<span id="cb11-8"><a></a><span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb11-1"><a aria-label="1"></a><span class="dt">void</span> callback_function<span class="op">(</span><span class="dt">const</span> <span class="kw">struct</span> device <span class="op">*</span>dev<span class="op">,</span> <span class="kw">struct</span> gpio_callback <span class="op">*</span>cb<span class="op">,</span> <span class="dt">uint32_t</span> pins<span class="op">)</span></span>
+<span id="cb11-2"><a aria-label="2"></a><span class="op">{</span></span>
+<span id="cb11-3"><a aria-label="3"></a>    <span class="cf">if</span> <span class="op">(</span>state <span class="op">==</span> AWAKE<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb11-4"><a aria-label="4"></a>        state <span class="op">=</span> NEW_STATE_A<span class="op">;</span></span>
+<span id="cb11-5"><a aria-label="5"></a>    <span class="op">}</span> <span class="cf">else</span> <span class="op">(</span>state <span class="op">==</span> SLEEP<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb11-6"><a aria-label="6"></a>        state <span class="op">=</span> NEW_STATE_B<span class="op">;</span></span>
+<span id="cb11-7"><a aria-label="7"></a>    <span class="op">}</span></span>
+<span id="cb11-8"><a aria-label="8"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li><p>Instead, have state-specific callbacks for each ISR:</p>
 <ul>
@@ -565,37 +572,37 @@ Dr.&nbsp;Mark Palmeri, M.D., Ph.D.
 </section>
 <section id="configure-gpio-pin-as-output" class="slide level2">
 <h2>Configure GPIO Pin as Output</h2>
-<div class="sourceCode" id="cb12"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb12-1"><a></a><span class="co">// led is a gpio struct you have already created from the devicetree</span></span>
-<span id="cb12-2"><a></a></span>
-<span id="cb12-3"><a></a><span class="co">// check if interface is ready</span></span>
-<span id="cb12-4"><a></a><span class="cf">if</span> <span class="op">(!</span>gpio_is_ready_dt<span class="op">(&amp;</span>led<span class="op">))</span> <span class="op">{</span></span>
-<span id="cb12-5"><a></a>    LOG_ERR<span class="op">(</span><span class="st">"gpio0 interface not ready."</span><span class="op">);</span>  <span class="co">// logging module output</span></span>
-<span id="cb12-6"><a></a>    <span class="cf">return</span> <span class="op">-</span>ENODEV<span class="op">;</span>  <span class="co">// exit code that will exit main()</span></span>
-<span id="cb12-7"><a></a><span class="op">}</span></span>
-<span id="cb12-8"><a></a></span>
-<span id="cb12-9"><a></a><span class="co">// configure GPIO pin</span></span>
-<span id="cb12-10"><a></a><span class="dt">int</span> err<span class="op">;</span></span>
-<span id="cb12-11"><a></a>err <span class="op">=</span> gpio_pin_configure_dt<span class="op">(&amp;</span>led<span class="op">,</span> GPIO_OUTPUT_ACTIVE<span class="op">);</span>  <span class="co">// ACTIVE referes to ON, not HIGH</span></span>
-<span id="cb12-12"><a></a><span class="cf">if</span> <span class="op">(</span>err <span class="op">&lt;</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb12-13"><a></a>    LOG_ERR<span class="op">(</span><span class="st">"Cannot configure GPIO output pin."</span><span class="op">);</span></span>
-<span id="cb12-14"><a></a>    <span class="cf">return</span> err<span class="op">;</span></span>
-<span id="cb12-15"><a></a><span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb12-1"><a aria-label="1"></a><span class="co">// led is a gpio struct you have already created from the devicetree</span></span>
+<span id="cb12-2"><a aria-label="2"></a></span>
+<span id="cb12-3"><a aria-label="3"></a><span class="co">// check if interface is ready</span></span>
+<span id="cb12-4"><a aria-label="4"></a><span class="cf">if</span> <span class="op">(!</span>gpio_is_ready_dt<span class="op">(&amp;</span>led<span class="op">))</span> <span class="op">{</span></span>
+<span id="cb12-5"><a aria-label="5"></a>    LOG_ERR<span class="op">(</span><span class="st">"gpio0 interface not ready."</span><span class="op">);</span>  <span class="co">// logging module output</span></span>
+<span id="cb12-6"><a aria-label="6"></a>    <span class="cf">return</span> <span class="op">-</span>ENODEV<span class="op">;</span>  <span class="co">// exit code that will exit main()</span></span>
+<span id="cb12-7"><a aria-label="7"></a><span class="op">}</span></span>
+<span id="cb12-8"><a aria-label="8"></a></span>
+<span id="cb12-9"><a aria-label="9"></a><span class="co">// configure GPIO pin</span></span>
+<span id="cb12-10"><a aria-label="10"></a><span class="dt">int</span> err<span class="op">;</span></span>
+<span id="cb12-11"><a aria-label="11"></a>err <span class="op">=</span> gpio_pin_configure_dt<span class="op">(&amp;</span>led<span class="op">,</span> GPIO_OUTPUT_ACTIVE<span class="op">);</span>  <span class="co">// ACTIVE referes to ON, not HIGH</span></span>
+<span id="cb12-12"><a aria-label="12"></a><span class="cf">if</span> <span class="op">(</span>err <span class="op">&lt;</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb12-13"><a aria-label="13"></a>    LOG_ERR<span class="op">(</span><span class="st">"Cannot configure GPIO output pin."</span><span class="op">);</span></span>
+<span id="cb12-14"><a aria-label="14"></a>    <span class="cf">return</span> err<span class="op">;</span></span>
+<span id="cb12-15"><a aria-label="15"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="set-pin-state" class="slide level2">
 <h2>Set Pin State</h2>
-<div class="sourceCode" id="cb13"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb13-1"><a></a><span class="pp">#define SLEEP_TIME_MS </span><span class="dv">1000</span></span>
-<span id="cb13-2"><a></a><span class="dt">bool</span> led_state <span class="op">=</span> <span class="kw">true</span><span class="op">;</span></span>
-<span id="cb13-3"><a></a></span>
-<span id="cb13-4"><a></a><span class="dt">int</span> ret <span class="op">=</span> gpio_pin_toggle_dt<span class="op">(&amp;</span>led<span class="op">);</span></span>
-<span id="cb13-5"><a></a><span class="co">// can explicitly set with gpio_pin_set_dt(&amp;led, led_state);</span></span>
-<span id="cb13-6"><a></a><span class="cf">if</span> <span class="op">(</span>ret <span class="op">&lt;</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb13-7"><a></a>    LOG_ERR<span class="op">(</span><span class="st">"Cannot toggle GPIO output pin."</span><span class="op">);</span></span>
-<span id="cb13-8"><a></a>    <span class="cf">return</span> ret<span class="op">;</span></span>
-<span id="cb13-9"><a></a><span class="op">}</span></span>
-<span id="cb13-10"><a></a></span>
-<span id="cb13-11"><a></a>led_state <span class="op">=</span> <span class="op">!</span>led_state<span class="op">;</span></span>
-<span id="cb13-12"><a></a>LOG_INF<span class="op">(</span><span class="st">"LED state: </span><span class="sc">%s\n</span><span class="st">"</span><span class="op">,</span> led_state <span class="op">?</span> <span class="st">"ON"</span> <span class="op">:</span> <span class="st">"OFF"</span><span class="op">);</span></span>
-<span id="cb13-13"><a></a>k_msleep<span class="op">(</span>SLEEP_TIME_MS<span class="op">);</span>  <span class="co">// this is BLOCKING</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb13-1"><a aria-label="1"></a><span class="pp">#define SLEEP_TIME_MS </span><span class="dv">1000</span></span>
+<span id="cb13-2"><a aria-label="2"></a><span class="dt">bool</span> led_state <span class="op">=</span> <span class="kw">true</span><span class="op">;</span></span>
+<span id="cb13-3"><a aria-label="3"></a></span>
+<span id="cb13-4"><a aria-label="4"></a><span class="dt">int</span> ret <span class="op">=</span> gpio_pin_toggle_dt<span class="op">(&amp;</span>led<span class="op">);</span></span>
+<span id="cb13-5"><a aria-label="5"></a><span class="co">// can explicitly set with gpio_pin_set_dt(&amp;led, led_state);</span></span>
+<span id="cb13-6"><a aria-label="6"></a><span class="cf">if</span> <span class="op">(</span>ret <span class="op">&lt;</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb13-7"><a aria-label="7"></a>    LOG_ERR<span class="op">(</span><span class="st">"Cannot toggle GPIO output pin."</span><span class="op">);</span></span>
+<span id="cb13-8"><a aria-label="8"></a>    <span class="cf">return</span> ret<span class="op">;</span></span>
+<span id="cb13-9"><a aria-label="9"></a><span class="op">}</span></span>
+<span id="cb13-10"><a aria-label="10"></a></span>
+<span id="cb13-11"><a aria-label="11"></a>led_state <span class="op">=</span> <span class="op">!</span>led_state<span class="op">;</span></span>
+<span id="cb13-12"><a aria-label="12"></a>LOG_INF<span class="op">(</span><span class="st">"LED state: </span><span class="sc">%s\n</span><span class="st">"</span><span class="op">,</span> led_state <span class="op">?</span> <span class="st">"ON"</span> <span class="op">:</span> <span class="st">"OFF"</span><span class="op">);</span></span>
+<span id="cb13-13"><a aria-label="13"></a>k_msleep<span class="op">(</span>SLEEP_TIME_MS<span class="op">);</span>  <span class="co">// this is BLOCKING</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="interrupt-configuration-flags" class="slide level2">
 <h2>Interrupt Configuration Flags</h2>
@@ -609,7 +616,6 @@ Dr.&nbsp;Mark Palmeri, M.D., Ph.D.
 </section>
 <section id="button-debouncing" class="slide level2">
 <h2>Button Debouncing</h2>
-<div title="What is debouncing?">
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -620,7 +626,6 @@ Dr.&nbsp;Mark Palmeri, M.D., Ph.D.
 </div>
 <div class="callout-content">
 <p>“Debouncing” is a technique used to ensure that only a single signal is registered when a button is pressed, despite the fact that mechanical buttons can produce multiple rapid on/off signals (bounces) when pressed or released.</p>
-</div>
 </div>
 </div>
 </div>
@@ -683,7 +688,7 @@ W10=
 'autoAnimateDuration': 1,
 'autoAnimateUnmatched': true,
 'jumpToSlide': true,
-'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
 'smaller': true,
  
         // Display controls in the bottom right corner
@@ -837,7 +842,7 @@ W10=
         margin: 0.1,
 
         math: {
-          mathjax: 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js',
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
           config: 'TeX-AMS_HTML-full',
           tex2jax: {
             inlineMath: [['\\(','\\)']],
@@ -922,13 +927,14 @@ W10=
           e.clearSelection();
         }
         const getTextToCopy = function(trigger) {
-            const codeEl = trigger.previousElementSibling.cloneNode(true);
-            for (const childEl of codeEl.children) {
-              if (isCodeAnnotation(childEl)) {
-                childEl.remove();
-              }
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
             }
-            return codeEl.innerText;
+          }
+          return codeEl.innerText;
         }
         const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
           text: getTextToCopy
@@ -948,7 +954,8 @@ W10=
               return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
           }
           // Inspect non-navigation links and adorn them if external
-         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
           for (var i=0; i<links.length; i++) {
             const link = links[i];
             if (!isInternal(link.href)) {
@@ -957,8 +964,69 @@ W10=
               if (link.dataset.originalHref !== undefined) {
                 link.href = link.dataset.originalHref;
               }
+              if (!link.classList.contains('no-external-icon')) {
+              }
             }
           }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
         function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
           const config = {
             allowHTML: true,
@@ -972,6 +1040,7 @@ W10=
             interactiveBorder: 10,
             theme: 'light-border',
             placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
           };
           if (contentFn) {
             config.content = contentFn;

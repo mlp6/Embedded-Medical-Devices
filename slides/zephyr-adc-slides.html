@@ -6,24 +6,30 @@
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-fced259a1985fd972ecb57c7cd45153f.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5f292342ab800ddac2bca122714d00bd.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script>
 <link href="../site_libs/quarto-contrib/live-runtime/live-runtime.css" rel="stylesheet"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.7.31">
+  <meta name="generator" content="quarto-1.11.10">
 
   <meta name="author" content="Dr.&nbsp;Mark Palmeri, M.D., Ph.D.">
   <meta name="dcterms.date" content="2026-02-16">
   <title>Embedded Medical Devices – Zephyr: Analog-to-Digital Conversion</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
   <style>
-    code{white-space: pre-wrap;}
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     ul.task-list{list-style: none;}
     ul.task-list li input[type="checkbox"] {
@@ -98,7 +104,7 @@
     code span.vs { color: #008000; } /* VerbatimString */
     code span.wa { color: #696969; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-f1d94928152c1c7297a88c13674de5fd.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-dcd005ab7c7c507956df097300071e7e.css">
   <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -204,7 +210,7 @@
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
 <div class="quarto-title-author-name">
-Dr.&nbsp;Mark Palmeri, M.D., Ph.D. 
+Dr.&nbsp;Mark Palmeri, M.D., Ph.D.
 </div>
         <p class="quarto-title-affiliation">
             Duke University
@@ -233,31 +239,55 @@ Dr.&nbsp;Mark Palmeri, M.D., Ph.D.
 </section>
 <section id="devicetree-overlay" class="slide level2">
 <h2>Devicetree Overlay</h2>
-<div class="sourceCode" id="cb1"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb1-1"><a></a>    <span class="co">// This is the root level of the DT</span></span>
-<span id="cb1-2"><a></a>    <span class="op">/</span> <span class="op">{</span></span>
-<span id="cb1-3"><a></a>        zephyr<span class="op">,</span>user <span class="op">{</span></span>
-<span id="cb1-4"><a></a>            io<span class="op">-</span>channels <span class="op">=</span> <span class="op">&lt;&amp;</span>adc <span class="dv">0</span><span class="op">&gt;;</span> <span class="co">// need to "activate" these channels for IO usage</span></span>
-<span id="cb1-5"><a></a>        <span class="op">};</span></span>
-<span id="cb1-6"><a></a>        aliases <span class="op">{</span></span>
-<span id="cb1-7"><a></a>            vadc <span class="op">=</span> <span class="op">&amp;</span>vadc<span class="op">;</span></span>
-<span id="cb1-8"><a></a>        <span class="op">}</span></span>
-<span id="cb1-9"><a></a>    <span class="op">}</span></span>
-<span id="cb1-10"><a></a></span>
-<span id="cb1-11"><a></a>    <span class="co">// This is modifying the existing ADC node in the DT</span></span>
-<span id="cb1-12"><a></a>    <span class="op">&amp;</span>adc <span class="op">{</span></span>
-<span id="cb1-13"><a></a>        <span class="pp">#</span><span class="er">address-cells = &lt;1&gt;;</span></span>
-<span id="cb1-14"><a></a>        <span class="pp">#</span><span class="er">size-cells = &lt;0&gt;;</span></span>
-<span id="cb1-15"><a></a></span>
-<span id="cb1-16"><a></a>        vadc<span class="op">:</span> channel@<span class="dv">0</span> <span class="op">{</span></span>
-<span id="cb1-17"><a></a>            reg <span class="op">=</span> <span class="op">&lt;</span><span class="dv">0</span><span class="op">&gt;;</span>  <span class="co">// channel number</span></span>
-<span id="cb1-18"><a></a>            zephyr<span class="op">,</span>reference <span class="op">=</span> <span class="st">"ADC_REF_INTERNAL"</span><span class="op">;</span>  <span class="co">// voltage ref for SA (0.6 V)</span></span>
-<span id="cb1-19"><a></a>            zephyr<span class="op">,</span>gain <span class="op">=</span> <span class="st">"ADC_GAIN_1_5"</span><span class="op">;</span> <span class="co">// gain factor to scale ref voltage (1/gain)</span></span>
-<span id="cb1-20"><a></a>            zephyr<span class="op">,</span>acquisition<span class="op">-</span>time <span class="op">=</span> <span class="op">&lt;</span>ADC_ACQ_TIME_DEFAULT<span class="op">&gt;;</span></span>
-<span id="cb1-21"><a></a>            zephyr<span class="op">,</span>input<span class="op">-</span>positive <span class="op">=</span> <span class="op">&lt;</span>NRF_SAADC_AIN0<span class="op">&gt;;</span> <span class="co">// P0.02</span></span>
-<span id="cb1-22"><a></a>            zephyr<span class="op">,</span>resolution <span class="op">=</span> <span class="op">&lt;</span><span class="dv">12</span><span class="op">&gt;;</span>  <span class="co">// bit depth</span></span>
-<span id="cb1-23"><a></a>        <span class="op">};</span></span>
-<span id="cb1-24"><a></a>        status <span class="op">=</span> <span class="st">"okay"</span><span class="op">;</span> <span class="co">// enable the ADC</span></span>
-<span id="cb1-25"><a></a>    <span class="op">};</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-llms-code-original="    // This is the root level of the DT
+    / {
+        zephyr,user {
+            io-channels = <&amp;adc 0>; // need to &quot;activate&quot; these channels for IO usage
+        };
+        aliases {
+            vadc = &amp;vadc;
+        }
+    }
+
+    // This is modifying the existing ADC node in the DT
+    &amp;adc {
+        #address-cells = <1>;
+        #size-cells = <0>;
+
+        vadc: channel@0 {
+            reg = <0>;  // channel number
+            zephyr,reference = &quot;ADC_REF_INTERNAL&quot;;  // voltage ref for SA (0.6 V)
+            zephyr,gain = &quot;ADC_GAIN_1_5&quot;; // gain factor to scale ref voltage (1/gain)
+            zephyr,acquisition-time = <ADC_ACQ_TIME_DEFAULT>;
+            zephyr,input-positive = <NRF_SAADC_AIN0>; // P0.02
+            zephyr,resolution = <12>;  // bit depth
+        };
+        status = &quot;okay&quot;; // enable the ADC
+    };"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb1-1"><a aria-label="1"></a>    <span class="co">// This is the root level of the DT</span></span>
+<span id="cb1-2"><a aria-label="2"></a>    <span class="op">/</span> <span class="op">{</span></span>
+<span id="cb1-3"><a aria-label="3"></a>        zephyr<span class="op">,</span>user <span class="op">{</span></span>
+<span id="cb1-4"><a aria-label="4"></a>            io<span class="op">-</span>channels <span class="op">=</span> <span class="op">&lt;&amp;</span>adc <span class="dv">0</span><span class="op">&gt;;</span> <span class="co">// need to "activate" these channels for IO usage</span></span>
+<span id="cb1-5"><a aria-label="5"></a>        <span class="op">};</span></span>
+<span id="cb1-6"><a aria-label="6"></a>        aliases <span class="op">{</span></span>
+<span id="cb1-7"><a aria-label="7"></a>            vadc <span class="op">=</span> <span class="op">&amp;</span>vadc<span class="op">;</span></span>
+<span id="cb1-8"><a aria-label="8"></a>        <span class="op">}</span></span>
+<span id="cb1-9"><a aria-label="9"></a>    <span class="op">}</span></span>
+<span id="cb1-10"><a aria-label="10"></a></span>
+<span id="cb1-11"><a aria-label="11"></a>    <span class="co">// This is modifying the existing ADC node in the DT</span></span>
+<span id="cb1-12"><a aria-label="12"></a>    <span class="op">&amp;</span>adc <span class="op">{</span></span>
+<span id="cb1-13"><a aria-label="13"></a>        <span class="pp">#</span><span class="er">address-cells = &lt;1&gt;;</span></span>
+<span id="cb1-14"><a aria-label="14"></a>        <span class="pp">#</span><span class="er">size-cells = &lt;0&gt;;</span></span>
+<span id="cb1-15"><a aria-label="15"></a></span>
+<span id="cb1-16"><a aria-label="16"></a>        vadc<span class="op">:</span> channel@<span class="dv">0</span> <span class="op">{</span></span>
+<span id="cb1-17"><a aria-label="17"></a>            reg <span class="op">=</span> <span class="op">&lt;</span><span class="dv">0</span><span class="op">&gt;;</span>  <span class="co">// channel number</span></span>
+<span id="cb1-18"><a aria-label="18"></a>            zephyr<span class="op">,</span>reference <span class="op">=</span> <span class="st">"ADC_REF_INTERNAL"</span><span class="op">;</span>  <span class="co">// voltage ref for SA (0.6 V)</span></span>
+<span id="cb1-19"><a aria-label="19"></a>            zephyr<span class="op">,</span>gain <span class="op">=</span> <span class="st">"ADC_GAIN_1_5"</span><span class="op">;</span> <span class="co">// gain factor to scale ref voltage (1/gain)</span></span>
+<span id="cb1-20"><a aria-label="20"></a>            zephyr<span class="op">,</span>acquisition<span class="op">-</span>time <span class="op">=</span> <span class="op">&lt;</span>ADC_ACQ_TIME_DEFAULT<span class="op">&gt;;</span></span>
+<span id="cb1-21"><a aria-label="21"></a>            zephyr<span class="op">,</span>input<span class="op">-</span>positive <span class="op">=</span> <span class="op">&lt;</span>NRF_SAADC_AIN0<span class="op">&gt;;</span> <span class="co">// P0.02</span></span>
+<span id="cb1-22"><a aria-label="22"></a>            zephyr<span class="op">,</span>resolution <span class="op">=</span> <span class="op">&lt;</span><span class="dv">12</span><span class="op">&gt;;</span>  <span class="co">// bit depth</span></span>
+<span id="cb1-23"><a aria-label="23"></a>        <span class="op">};</span></span>
+<span id="cb1-24"><a aria-label="24"></a>        status <span class="op">=</span> <span class="st">"okay"</span><span class="op">;</span> <span class="co">// enable the ADC</span></span>
+<span id="cb1-25"><a aria-label="25"></a>    <span class="op">};</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section class="slide level2">
 
@@ -295,34 +325,34 @@ Dr.&nbsp;Mark Palmeri, M.D., Ph.D.
 <img data-src="images/adc/reference_voltage_nrf52833.png" class="quarto-figure quarto-figure-center r-stretch"></section>
 <section id="main.c" class="slide level2">
 <h2><code>main.c</code></h2>
-<div class="sourceCode" id="cb2"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb2-1"><a></a><span class="co">/* Load the ADC library that you ennabled in prj.conf */</span></span>
-<span id="cb2-2"><a></a><span class="pp">#include </span><span class="im">&lt;zephyr/drivers/adc.h&gt;</span><span class="pp"> </span></span>
-<span id="cb2-3"><a></a></span>
-<span id="cb2-4"><a></a><span class="co">/* Define some macros to use some Zephyr macros to help read the DT</span></span>
-<span id="cb2-5"><a></a><span class="co">configuration based on the ADC channel alias (I have no idea why this</span></span>
-<span id="cb2-6"><a></a><span class="co">macro is not available in adc.h) */</span></span>
-<span id="cb2-7"><a></a><span class="pp">#define ADC_DT_SPEC_GET_BY_ALIAS</span><span class="op">(</span><span class="pp">adc_alias</span><span class="op">)</span><span class="pp">                    </span><span class="op">\</span></span>
-<span id="cb2-8"><a></a><span class="op">{</span><span class="pp">                                                            </span><span class="op">\</span></span>
-<span id="cb2-9"><a></a><span class="pp">    </span><span class="op">.</span><span class="pp">dev </span><span class="op">=</span><span class="pp"> DEVICE_DT_GET</span><span class="op">(</span><span class="pp">DT_PARENT</span><span class="op">(</span><span class="pp">DT_ALIAS</span><span class="op">(</span><span class="pp">adc_alias</span><span class="op">))),</span><span class="pp">      </span><span class="op">\</span></span>
-<span id="cb2-10"><a></a><span class="pp">    </span><span class="op">.</span><span class="pp">channel_id </span><span class="op">=</span><span class="pp"> DT_REG_ADDR</span><span class="op">(</span><span class="pp">DT_ALIAS</span><span class="op">(</span><span class="pp">adc_alias</span><span class="op">)),</span><span class="pp">            </span><span class="op">\</span></span>
-<span id="cb2-11"><a></a><span class="pp">    ADC_CHANNEL_CFG_FROM_DT_NODE</span><span class="op">(</span><span class="pp">DT_ALIAS</span><span class="op">(</span><span class="pp">adc_alias</span><span class="op">))</span><span class="pp">          </span><span class="op">\</span></span>
-<span id="cb2-12"><a></a><span class="op">}</span><span class="pp">                                                            </span><span class="op">\</span></span>
-<span id="cb2-13"><a></a></span>
-<span id="cb2-14"><a></a><span class="co">/* Intialize the ADC struct to store all the DT parameters */</span></span>
-<span id="cb2-15"><a></a><span class="dt">static</span> <span class="dt">const</span> <span class="kw">struct</span> adc_dt_spec adc_vadc <span class="op">=</span> ADC_DT_SPEC_GET_BY_ALIAS<span class="op">(</span>vadc<span class="op">);</span></span>
-<span id="cb2-16"><a></a></span>
-<span id="cb2-17"><a></a><span class="co">/* Check that the ADC interface is ready */</span></span>
-<span id="cb2-18"><a></a><span class="cf">if</span> <span class="op">(!</span>adc_is_ready_dt<span class="op">(&amp;</span>adc_vadc<span class="op">))</span> <span class="op">{</span></span>
-<span id="cb2-19"><a></a>    LOG_ERR<span class="op">(</span><span class="st">"ADC controller device(s) not ready"</span><span class="op">);</span></span>
-<span id="cb2-20"><a></a>    <span class="cf">return</span> <span class="op">-</span><span class="dv">1</span><span class="op">;</span></span>
-<span id="cb2-21"><a></a><span class="op">}</span></span>
-<span id="cb2-22"><a></a></span>
-<span id="cb2-23"><a></a><span class="co">/* Configure the ADC channel */</span></span>
-<span id="cb2-24"><a></a>err <span class="op">=</span> adc_channel_setup_dt<span class="op">(&amp;</span>adc_vadc<span class="op">);</span></span>
-<span id="cb2-25"><a></a><span class="cf">if</span> <span class="op">(</span>err <span class="op">&lt;</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb2-26"><a></a>    LOG_ERR<span class="op">(</span><span class="st">"Could not setup ADC channel (</span><span class="sc">%d</span><span class="st">)"</span><span class="op">,</span> err<span class="op">);</span></span>
-<span id="cb2-27"><a></a>    <span class="cf">return</span> err<span class="op">;</span></span>
-<span id="cb2-28"><a></a><span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb2-1"><a aria-label="1"></a><span class="co">/* Load the ADC library that you ennabled in prj.conf */</span></span>
+<span id="cb2-2"><a aria-label="2"></a><span class="pp">#include </span><span class="im">&lt;zephyr/drivers/adc.h&gt;</span><span class="pp"> </span></span>
+<span id="cb2-3"><a aria-label="3"></a></span>
+<span id="cb2-4"><a aria-label="4"></a><span class="co">/* Define some macros to use some Zephyr macros to help read the DT</span></span>
+<span id="cb2-5"><a aria-label="5"></a><span class="co">configuration based on the ADC channel alias (I have no idea why this</span></span>
+<span id="cb2-6"><a aria-label="6"></a><span class="co">macro is not available in adc.h) */</span></span>
+<span id="cb2-7"><a aria-label="7"></a><span class="pp">#define ADC_DT_SPEC_GET_BY_ALIAS</span><span class="op">(</span><span class="pp">adc_alias</span><span class="op">)</span><span class="pp">                    </span><span class="op">\</span></span>
+<span id="cb2-8"><a aria-label="8"></a><span class="op">{</span><span class="pp">                                                            </span><span class="op">\</span></span>
+<span id="cb2-9"><a aria-label="9"></a><span class="pp">    </span><span class="op">.</span><span class="pp">dev </span><span class="op">=</span><span class="pp"> DEVICE_DT_GET</span><span class="op">(</span><span class="pp">DT_PARENT</span><span class="op">(</span><span class="pp">DT_ALIAS</span><span class="op">(</span><span class="pp">adc_alias</span><span class="op">))),</span><span class="pp">      </span><span class="op">\</span></span>
+<span id="cb2-10"><a aria-label="10"></a><span class="pp">    </span><span class="op">.</span><span class="pp">channel_id </span><span class="op">=</span><span class="pp"> DT_REG_ADDR</span><span class="op">(</span><span class="pp">DT_ALIAS</span><span class="op">(</span><span class="pp">adc_alias</span><span class="op">)),</span><span class="pp">            </span><span class="op">\</span></span>
+<span id="cb2-11"><a aria-label="11"></a><span class="pp">    ADC_CHANNEL_CFG_FROM_DT_NODE</span><span class="op">(</span><span class="pp">DT_ALIAS</span><span class="op">(</span><span class="pp">adc_alias</span><span class="op">))</span><span class="pp">          </span><span class="op">\</span></span>
+<span id="cb2-12"><a aria-label="12"></a><span class="op">}</span><span class="pp">                                                            </span><span class="op">\</span></span>
+<span id="cb2-13"><a aria-label="13"></a></span>
+<span id="cb2-14"><a aria-label="14"></a><span class="co">/* Intialize the ADC struct to store all the DT parameters */</span></span>
+<span id="cb2-15"><a aria-label="15"></a><span class="dt">static</span> <span class="dt">const</span> <span class="kw">struct</span> adc_dt_spec adc_vadc <span class="op">=</span> ADC_DT_SPEC_GET_BY_ALIAS<span class="op">(</span>vadc<span class="op">);</span></span>
+<span id="cb2-16"><a aria-label="16"></a></span>
+<span id="cb2-17"><a aria-label="17"></a><span class="co">/* Check that the ADC interface is ready */</span></span>
+<span id="cb2-18"><a aria-label="18"></a><span class="cf">if</span> <span class="op">(!</span>adc_is_ready_dt<span class="op">(&amp;</span>adc_vadc<span class="op">))</span> <span class="op">{</span></span>
+<span id="cb2-19"><a aria-label="19"></a>    LOG_ERR<span class="op">(</span><span class="st">"ADC controller device(s) not ready"</span><span class="op">);</span></span>
+<span id="cb2-20"><a aria-label="20"></a>    <span class="cf">return</span> <span class="op">-</span><span class="dv">1</span><span class="op">;</span></span>
+<span id="cb2-21"><a aria-label="21"></a><span class="op">}</span></span>
+<span id="cb2-22"><a aria-label="22"></a></span>
+<span id="cb2-23"><a aria-label="23"></a><span class="co">/* Configure the ADC channel */</span></span>
+<span id="cb2-24"><a aria-label="24"></a>err <span class="op">=</span> adc_channel_setup_dt<span class="op">(&amp;</span>adc_vadc<span class="op">);</span></span>
+<span id="cb2-25"><a aria-label="25"></a><span class="cf">if</span> <span class="op">(</span>err <span class="op">&lt;</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-26"><a aria-label="26"></a>    LOG_ERR<span class="op">(</span><span class="st">"Could not setup ADC channel (</span><span class="sc">%d</span><span class="st">)"</span><span class="op">,</span> err<span class="op">);</span></span>
+<span id="cb2-27"><a aria-label="27"></a>    <span class="cf">return</span> err<span class="op">;</span></span>
+<span id="cb2-28"><a aria-label="28"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="reading-data-from-the-adc-buffer" class="slide level2">
 <h2>Reading Data from the ADC Buffer</h2>
@@ -331,13 +361,13 @@ Dr.&nbsp;Mark Palmeri, M.D., Ph.D.
 <li>The kernel must copy the data from the DMA buffer to a kernel-accessible buffer.</li>
 <li>An <code>adc_sequence</code> struct is used to store the buffer and buffer size.</li>
 </ul>
-<div class="sourceCode" id="cb3"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb3-1"><a></a><span class="co">// Note that the buffer must be int16_t (16-bit integer) to store the ADC data</span></span>
-<span id="cb3-2"><a></a><span class="dt">int16_t</span> buf<span class="op">;</span></span>
-<span id="cb3-3"><a></a></span>
-<span id="cb3-4"><a></a><span class="kw">struct</span> adc_sequence sequence <span class="op">=</span> <span class="op">{</span></span>
-<span id="cb3-5"><a></a>    <span class="op">.</span>buffer <span class="op">=</span> <span class="op">&amp;</span>buf<span class="op">,</span></span>
-<span id="cb3-6"><a></a>    <span class="op">.</span>buffer_size <span class="op">=</span> <span class="kw">sizeof</span><span class="op">(</span>buf<span class="op">),</span> <span class="co">// bytes</span></span>
-<span id="cb3-7"><a></a><span class="op">};</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb3-1"><a aria-label="1"></a><span class="co">// Note that the buffer must be int16_t (16-bit integer) to store the ADC data</span></span>
+<span id="cb3-2"><a aria-label="2"></a><span class="dt">int16_t</span> buf<span class="op">;</span></span>
+<span id="cb3-3"><a aria-label="3"></a></span>
+<span id="cb3-4"><a aria-label="4"></a><span class="kw">struct</span> adc_sequence sequence <span class="op">=</span> <span class="op">{</span></span>
+<span id="cb3-5"><a aria-label="5"></a>    <span class="op">.</span>buffer <span class="op">=</span> <span class="op">&amp;</span>buf<span class="op">,</span></span>
+<span id="cb3-6"><a aria-label="6"></a>    <span class="op">.</span>buffer_size <span class="op">=</span> <span class="kw">sizeof</span><span class="op">(</span>buf<span class="op">),</span> <span class="co">// bytes</span></span>
+<span id="cb3-7"><a aria-label="7"></a><span class="op">};</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section class="slide level2">
 
@@ -346,20 +376,20 @@ Dr.&nbsp;Mark Palmeri, M.D., Ph.D.
 <li>Initializing the ADC to make a measurement (each time you need to make a measurement).</li>
 <li>Read the resultant data and store it in the buffer (in the <code>adc_sequence</code> struct).</li>
 </ol>
-<div class="sourceCode" id="cb4"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb4-1"><a></a>LOG_INF<span class="op">(</span><span class="st">"Measuring </span><span class="sc">%s</span><span class="st"> (channel </span><span class="sc">%d</span><span class="st">)... "</span><span class="op">,</span> adc_vadc<span class="op">.</span>dev<span class="op">-&gt;</span>name<span class="op">,</span> adc_vadc<span class="op">.</span>channel_id<span class="op">);</span></span>
-<span id="cb4-2"><a></a></span>
-<span id="cb4-3"><a></a><span class="op">(</span><span class="dt">void</span><span class="op">)</span>adc_sequence_init_dt<span class="op">(&amp;</span>adc_vadc<span class="op">,</span> <span class="op">&amp;</span>sequence<span class="op">);</span></span>
-<span id="cb4-4"><a></a></span>
-<span id="cb4-5"><a></a><span class="dt">int</span> ret<span class="op">;</span></span>
-<span id="cb4-6"><a></a><span class="co">// adc_read_dt() takes the adc_dt_spec struct directly (no .dev member needed)</span></span>
-<span id="cb4-7"><a></a><span class="co">// Return values: 0 on success, -EINVAL (bad param), -ENOMEM (buffer too small),</span></span>
-<span id="cb4-8"><a></a><span class="co">//                -ENOTSUP (mode not supported), -EBUSY (previous sampling still in progress)</span></span>
-<span id="cb4-9"><a></a>ret <span class="op">=</span> adc_read_dt<span class="op">(&amp;</span>adc_vadc<span class="op">,</span> <span class="op">&amp;</span>sequence<span class="op">);</span></span>
-<span id="cb4-10"><a></a><span class="cf">if</span> <span class="op">(</span>ret <span class="op">&lt;</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb4-11"><a></a>    LOG_ERR<span class="op">(</span><span class="st">"Could not read (</span><span class="sc">%d</span><span class="st">)"</span><span class="op">,</span> ret<span class="op">);</span></span>
-<span id="cb4-12"><a></a><span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
-<span id="cb4-13"><a></a>    LOG_DBG<span class="op">(</span><span class="st">"Raw ADC Buffer: </span><span class="sc">%d</span><span class="st">"</span><span class="op">,</span> buf<span class="op">);</span></span>
-<span id="cb4-14"><a></a><span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb4-1"><a aria-label="1"></a>LOG_INF<span class="op">(</span><span class="st">"Measuring </span><span class="sc">%s</span><span class="st"> (channel </span><span class="sc">%d</span><span class="st">)... "</span><span class="op">,</span> adc_vadc<span class="op">.</span>dev<span class="op">-&gt;</span>name<span class="op">,</span> adc_vadc<span class="op">.</span>channel_id<span class="op">);</span></span>
+<span id="cb4-2"><a aria-label="2"></a></span>
+<span id="cb4-3"><a aria-label="3"></a><span class="op">(</span><span class="dt">void</span><span class="op">)</span>adc_sequence_init_dt<span class="op">(&amp;</span>adc_vadc<span class="op">,</span> <span class="op">&amp;</span>sequence<span class="op">);</span></span>
+<span id="cb4-4"><a aria-label="4"></a></span>
+<span id="cb4-5"><a aria-label="5"></a><span class="dt">int</span> ret<span class="op">;</span></span>
+<span id="cb4-6"><a aria-label="6"></a><span class="co">// adc_read_dt() takes the adc_dt_spec struct directly (no .dev member needed)</span></span>
+<span id="cb4-7"><a aria-label="7"></a><span class="co">// Return values: 0 on success, -EINVAL (bad param), -ENOMEM (buffer too small),</span></span>
+<span id="cb4-8"><a aria-label="8"></a><span class="co">//                -ENOTSUP (mode not supported), -EBUSY (previous sampling still in progress)</span></span>
+<span id="cb4-9"><a aria-label="9"></a>ret <span class="op">=</span> adc_read_dt<span class="op">(&amp;</span>adc_vadc<span class="op">,</span> <span class="op">&amp;</span>sequence<span class="op">);</span></span>
+<span id="cb4-10"><a aria-label="10"></a><span class="cf">if</span> <span class="op">(</span>ret <span class="op">&lt;</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb4-11"><a aria-label="11"></a>    LOG_ERR<span class="op">(</span><span class="st">"Could not read (</span><span class="sc">%d</span><span class="st">)"</span><span class="op">,</span> ret<span class="op">);</span></span>
+<span id="cb4-12"><a aria-label="12"></a><span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
+<span id="cb4-13"><a aria-label="13"></a>    LOG_DBG<span class="op">(</span><span class="st">"Raw ADC Buffer: </span><span class="sc">%d</span><span class="st">"</span><span class="op">,</span> buf<span class="op">);</span></span>
+<span id="cb4-14"><a aria-label="14"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="converting-the-adc-buffer-to-millivolts" class="slide level2">
 <h2>Converting the ADC Buffer to Millivolts</h2>
@@ -367,16 +397,16 @@ Dr.&nbsp;Mark Palmeri, M.D., Ph.D.
 <li>The ADC buffer yields a 16-bit integer, but the ADC was set to 12-bits in the DT.</li>
 <li>Converting the ADC buffer data to actual voltages requires scaling the ADC buffer data by the reference voltage and the gain factor.</li>
 </ul>
-<div class="sourceCode" id="cb5"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb5-1"><a></a><span class="dt">int32_t</span> val_mv<span class="op">;</span>  <span class="co">//note that adc_raw_to_millivolts_dt() takes a int32_t* to modify the value in place</span></span>
-<span id="cb5-2"><a></a>val_mv <span class="op">=</span> buf<span class="op">;</span>  <span class="co">// val_mv is now the raw ADC value</span></span>
-<span id="cb5-3"><a></a>ret <span class="op">=</span> adc_raw_to_millivolts_dt<span class="op">(&amp;</span>adc_vadc<span class="op">,</span> <span class="op">&amp;</span>val_mv<span class="op">);</span> <span class="co">// remember that the vadc struct containts all the DT parameters</span></span>
-<span id="cb5-4"><a></a><span class="co">// val_mv now contains the ADC value in millivolts</span></span>
-<span id="cb5-5"><a></a><span class="co">// add in some error checking</span></span>
-<span id="cb5-6"><a></a><span class="cf">if</span> <span class="op">(</span>ret <span class="op">&lt;</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb5-7"><a></a>    LOG_ERR<span class="op">(</span><span class="st">"Buffer cannot be converted to mV; returning raw buffer value."</span><span class="op">);</span></span>
-<span id="cb5-8"><a></a><span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
-<span id="cb5-9"><a></a>    LOG_INF<span class="op">(</span><span class="st">"ADC Value (mV): </span><span class="sc">%d</span><span class="st">"</span><span class="op">,</span> val_mv<span class="op">);</span></span>
-<span id="cb5-10"><a></a><span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb5-1"><a aria-label="1"></a><span class="dt">int32_t</span> val_mv<span class="op">;</span>  <span class="co">//note that adc_raw_to_millivolts_dt() takes a int32_t* to modify the value in place</span></span>
+<span id="cb5-2"><a aria-label="2"></a>val_mv <span class="op">=</span> buf<span class="op">;</span>  <span class="co">// val_mv is now the raw ADC value</span></span>
+<span id="cb5-3"><a aria-label="3"></a>ret <span class="op">=</span> adc_raw_to_millivolts_dt<span class="op">(&amp;</span>adc_vadc<span class="op">,</span> <span class="op">&amp;</span>val_mv<span class="op">);</span> <span class="co">// remember that the vadc struct containts all the DT parameters</span></span>
+<span id="cb5-4"><a aria-label="4"></a><span class="co">// val_mv now contains the ADC value in millivolts</span></span>
+<span id="cb5-5"><a aria-label="5"></a><span class="co">// add in some error checking</span></span>
+<span id="cb5-6"><a aria-label="6"></a><span class="cf">if</span> <span class="op">(</span>ret <span class="op">&lt;</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb5-7"><a aria-label="7"></a>    LOG_ERR<span class="op">(</span><span class="st">"Buffer cannot be converted to mV; returning raw buffer value."</span><span class="op">);</span></span>
+<span id="cb5-8"><a aria-label="8"></a><span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
+<span id="cb5-9"><a aria-label="9"></a>    LOG_INF<span class="op">(</span><span class="st">"ADC Value (mV): </span><span class="sc">%d</span><span class="st">"</span><span class="op">,</span> val_mv<span class="op">);</span></span>
+<span id="cb5-10"><a aria-label="10"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="reading-multiple-samples-at-specified-intervals" class="slide level2">
 <h2>Reading Multiple Samples at Specified Intervals</h2>
@@ -404,32 +434,32 @@ Dr.&nbsp;Mark Palmeri, M.D., Ph.D.
 </div>
 </div>
 </div>
-<div class="sourceCode" id="cb6"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb6-1"><a></a><span class="kw">struct</span> adc_sequence_options options <span class="op">=</span> <span class="op">{</span></span>
-<span id="cb6-2"><a></a>        <span class="op">.</span>extra_samplings <span class="op">=</span> BUFFER_ARRAY_LEN <span class="op">-</span> <span class="dv">1</span><span class="op">,</span>  <span class="co">// -1 b/c first sample is already in the buffer</span></span>
-<span id="cb6-3"><a></a>        <span class="op">.</span>interval_us <span class="op">=</span> <span class="dv">100</span><span class="op">,</span>  <span class="co">// 100 us between samples</span></span>
-<span id="cb6-4"><a></a>        <span class="co">// .callback = NULL,  // called after each sample is collected</span></span>
-<span id="cb6-5"><a></a><span class="op">};</span></span>
-<span id="cb6-6"><a></a></span>
-<span id="cb6-7"><a></a><span class="kw">struct</span> adc_sequence sequence <span class="op">=</span> <span class="op">{</span></span>
-<span id="cb6-8"><a></a>        <span class="op">.</span>options <span class="op">=</span> <span class="op">&amp;</span>options<span class="op">,</span>  <span class="co">// add the options to the sequence</span></span>
-<span id="cb6-9"><a></a>        <span class="op">.</span>buffer <span class="op">=</span> <span class="op">&amp;</span>buf<span class="op">,</span>  <span class="co">// buf is now a pointer to the first index of an array</span></span>
-<span id="cb6-10"><a></a>        <span class="op">.</span>buffer_size <span class="op">=</span> <span class="kw">sizeof</span><span class="op">(</span>buf<span class="op">),</span>  <span class="co">// need to specify the size of the buffer array in bytes</span></span>
-<span id="cb6-11"><a></a></span>
-<span id="cb6-12"><a></a>        <span class="co">/*  If the buffer is not global or local in scope, the buffer (array) name will just be a pointer to </span></span>
-<span id="cb6-13"><a></a><span class="co">            the first element of the array!  The buffer_size will need to be calculated as the product of the </span></span>
-<span id="cb6-14"><a></a><span class="co">            size (in bytes) of this first index and the length of the array (number of indices in the array)</span></span>
-<span id="cb6-15"><a></a></span>
-<span id="cb6-16"><a></a><span class="co">        .buffer_size = BUFFER_ARRAY_LEN * sizeof(buf),  // non-global/local array scope</span></span>
-<span id="cb6-17"><a></a><span class="co">        */</span></span>
-<span id="cb6-18"><a></a></span>
-<span id="cb6-19"><a></a><span class="op">};</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb6-1"><a aria-label="1"></a><span class="kw">struct</span> adc_sequence_options options <span class="op">=</span> <span class="op">{</span></span>
+<span id="cb6-2"><a aria-label="2"></a>        <span class="op">.</span>extra_samplings <span class="op">=</span> BUFFER_ARRAY_LEN <span class="op">-</span> <span class="dv">1</span><span class="op">,</span>  <span class="co">// -1 b/c first sample is already in the buffer</span></span>
+<span id="cb6-3"><a aria-label="3"></a>        <span class="op">.</span>interval_us <span class="op">=</span> <span class="dv">100</span><span class="op">,</span>  <span class="co">// 100 us between samples</span></span>
+<span id="cb6-4"><a aria-label="4"></a>        <span class="co">// .callback = NULL,  // called after each sample is collected</span></span>
+<span id="cb6-5"><a aria-label="5"></a><span class="op">};</span></span>
+<span id="cb6-6"><a aria-label="6"></a></span>
+<span id="cb6-7"><a aria-label="7"></a><span class="kw">struct</span> adc_sequence sequence <span class="op">=</span> <span class="op">{</span></span>
+<span id="cb6-8"><a aria-label="8"></a>        <span class="op">.</span>options <span class="op">=</span> <span class="op">&amp;</span>options<span class="op">,</span>  <span class="co">// add the options to the sequence</span></span>
+<span id="cb6-9"><a aria-label="9"></a>        <span class="op">.</span>buffer <span class="op">=</span> <span class="op">&amp;</span>buf<span class="op">,</span>  <span class="co">// buf is now a pointer to the first index of an array</span></span>
+<span id="cb6-10"><a aria-label="10"></a>        <span class="op">.</span>buffer_size <span class="op">=</span> <span class="kw">sizeof</span><span class="op">(</span>buf<span class="op">),</span>  <span class="co">// need to specify the size of the buffer array in bytes</span></span>
+<span id="cb6-11"><a aria-label="11"></a></span>
+<span id="cb6-12"><a aria-label="12"></a>        <span class="co">/*  If the buffer is not global or local in scope, the buffer (array) name will just be a pointer to </span></span>
+<span id="cb6-13"><a aria-label="13"></a><span class="co">            the first element of the array!  The buffer_size will need to be calculated as the product of the </span></span>
+<span id="cb6-14"><a aria-label="14"></a><span class="co">            size (in bytes) of this first index and the length of the array (number of indices in the array)</span></span>
+<span id="cb6-15"><a aria-label="15"></a></span>
+<span id="cb6-16"><a aria-label="16"></a><span class="co">        .buffer_size = BUFFER_ARRAY_LEN * sizeof(buf),  // non-global/local array scope</span></span>
+<span id="cb6-17"><a aria-label="17"></a><span class="co">        */</span></span>
+<span id="cb6-18"><a aria-label="18"></a></span>
+<span id="cb6-19"><a aria-label="19"></a><span class="op">};</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="adc-acquisition-time" class="slide level2">
 <h2>ADC Acquisition Time</h2>
 <ul>
 <li>Acquisition time for a single sample is specified in the DT ADC node:</li>
 </ul>
-<div class="sourceCode" id="cb7"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb7-1"><a></a>zephyr<span class="op">,</span>acquisition<span class="op">-</span>time <span class="op">=</span> <span class="op">&lt;</span>ADC_ACQ_TIME<span class="op">(</span>ADC_ACQ_TIME_MICROSECONDS<span class="op">,</span> <span class="dv">40</span><span class="op">)&gt;;</span> </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb7-1"><a aria-label="1"></a>zephyr<span class="op">,</span>acquisition<span class="op">-</span>time <span class="op">=</span> <span class="op">&lt;</span>ADC_ACQ_TIME<span class="op">(</span>ADC_ACQ_TIME_MICROSECONDS<span class="op">,</span> <span class="dv">40</span><span class="op">)&gt;;</span> </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>There are only a discrete number of valid acquisition times (<code>TACQ</code>):</li>
 </ul>
@@ -501,25 +531,25 @@ Dr.&nbsp;Mark Palmeri, M.D., Ph.D.
 <li>The asynchronous ADC API uses a <code>k_poll</code> signal to notify the kernel thread when the ADC sequence is complete.</li>
 <li>The signal must be initialized and passed to the <code>adc_read_async_dt()</code> function.</li>
 </ul>
-<div class="sourceCode" id="cb8"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb8-1"><a></a><span class="kw">struct</span> k_poll_signal adc_signal<span class="op">;</span></span>
-<span id="cb8-2"><a></a><span class="kw">struct</span> k_poll_event  evt <span class="op">=</span> K_POLL_EVENT_INITIALIZER<span class="op">(</span></span>
-<span id="cb8-3"><a></a>                                K_POLL_TYPE_SIGNAL<span class="op">,</span></span>
-<span id="cb8-4"><a></a>                                K_POLL_MODE_NOTIFY_ONLY<span class="op">,</span></span>
-<span id="cb8-5"><a></a>                                <span class="op">&amp;</span>adc_signal<span class="op">);</span></span>
-<span id="cb8-6"><a></a>k_poll_signal_init<span class="op">(&amp;</span>adc_signal<span class="op">);</span>    </span>
-<span id="cb8-7"><a></a></span>
-<span id="cb8-8"><a></a><span class="co">// adc_read_async_dt() takes the adc_dt_spec struct directly (no .dev member needed)</span></span>
-<span id="cb8-9"><a></a><span class="co">// Returns 0 if the sequence was started, or a negative error code on failure</span></span>
-<span id="cb8-10"><a></a><span class="dt">int</span> ret <span class="op">=</span> adc_read_async_dt<span class="op">(&amp;</span>adc_vadc<span class="op">,</span> <span class="op">&amp;</span>sequence<span class="op">,</span> <span class="op">&amp;</span>adc_signal<span class="op">);</span></span>
-<span id="cb8-11"><a></a><span class="cf">if</span> <span class="op">(</span>ret <span class="op">&lt;</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb8-12"><a></a>    LOG_ERR<span class="op">(</span><span class="st">"Could not start async ADC read (</span><span class="sc">%d</span><span class="st">)"</span><span class="op">,</span> ret<span class="op">);</span></span>
-<span id="cb8-13"><a></a><span class="op">}</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb8-1"><a aria-label="1"></a><span class="kw">struct</span> k_poll_signal adc_signal<span class="op">;</span></span>
+<span id="cb8-2"><a aria-label="2"></a><span class="kw">struct</span> k_poll_event  evt <span class="op">=</span> K_POLL_EVENT_INITIALIZER<span class="op">(</span></span>
+<span id="cb8-3"><a aria-label="3"></a>                                K_POLL_TYPE_SIGNAL<span class="op">,</span></span>
+<span id="cb8-4"><a aria-label="4"></a>                                K_POLL_MODE_NOTIFY_ONLY<span class="op">,</span></span>
+<span id="cb8-5"><a aria-label="5"></a>                                <span class="op">&amp;</span>adc_signal<span class="op">);</span></span>
+<span id="cb8-6"><a aria-label="6"></a>k_poll_signal_init<span class="op">(&amp;</span>adc_signal<span class="op">);</span>    </span>
+<span id="cb8-7"><a aria-label="7"></a></span>
+<span id="cb8-8"><a aria-label="8"></a><span class="co">// adc_read_async_dt() takes the adc_dt_spec struct directly (no .dev member needed)</span></span>
+<span id="cb8-9"><a aria-label="9"></a><span class="co">// Returns 0 if the sequence was started, or a negative error code on failure</span></span>
+<span id="cb8-10"><a aria-label="10"></a><span class="dt">int</span> ret <span class="op">=</span> adc_read_async_dt<span class="op">(&amp;</span>adc_vadc<span class="op">,</span> <span class="op">&amp;</span>sequence<span class="op">,</span> <span class="op">&amp;</span>adc_signal<span class="op">);</span></span>
+<span id="cb8-11"><a aria-label="11"></a><span class="cf">if</span> <span class="op">(</span>ret <span class="op">&lt;</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb8-12"><a aria-label="12"></a>    LOG_ERR<span class="op">(</span><span class="st">"Could not start async ADC read (</span><span class="sc">%d</span><span class="st">)"</span><span class="op">,</span> ret<span class="op">);</span></span>
+<span id="cb8-13"><a aria-label="13"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>You can then wait/test for the <code>k_poll</code> event to be signaled in your thread:</p>
-<div class="sourceCode" id="cb9"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb9-1"><a></a>k_poll<span class="op">(&amp;</span>evt<span class="op">,</span> <span class="dv">1</span><span class="op">,</span> K_FOREVER<span class="op">);</span>  <span class="co">// wait forever for the event</span></span>
-<span id="cb9-2"><a></a><span class="cf">if</span> <span class="op">(</span>evt<span class="op">.</span>state <span class="op">==</span> K_POLL_STATE_SIGNALED<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb9-3"><a></a>    <span class="co">// ADC sequence is complete; process data</span></span>
-<span id="cb9-4"><a></a><span class="op">}</span></span>
-<span id="cb9-5"><a></a>k_poll_signal_reset<span class="op">(&amp;</span>adc_signal<span class="op">);</span>  <span class="co">// reset the signal for next use</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource c number-lines code-with-copy"><code class="sourceCode c"><span id="cb9-1"><a aria-label="1"></a>k_poll<span class="op">(&amp;</span>evt<span class="op">,</span> <span class="dv">1</span><span class="op">,</span> K_FOREVER<span class="op">);</span>  <span class="co">// wait forever for the event</span></span>
+<span id="cb9-2"><a aria-label="2"></a><span class="cf">if</span> <span class="op">(</span>evt<span class="op">.</span>state <span class="op">==</span> K_POLL_STATE_SIGNALED<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb9-3"><a aria-label="3"></a>    <span class="co">// ADC sequence is complete; process data</span></span>
+<span id="cb9-4"><a aria-label="4"></a><span class="op">}</span></span>
+<span id="cb9-5"><a aria-label="5"></a>k_poll_signal_reset<span class="op">(&amp;</span>adc_signal<span class="op">);</span>  <span class="co">// reset the signal for next use</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -637,7 +667,7 @@ W10=
 'autoAnimateDuration': 1,
 'autoAnimateUnmatched': true,
 'jumpToSlide': true,
-'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
 'smaller': true,
  
         // Display controls in the bottom right corner
@@ -791,7 +821,7 @@ W10=
         margin: 0.1,
 
         math: {
-          mathjax: 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js',
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
           config: 'TeX-AMS_HTML-full',
           tex2jax: {
             inlineMath: [['\\(','\\)']],
@@ -876,13 +906,14 @@ W10=
           e.clearSelection();
         }
         const getTextToCopy = function(trigger) {
-            const codeEl = trigger.previousElementSibling.cloneNode(true);
-            for (const childEl of codeEl.children) {
-              if (isCodeAnnotation(childEl)) {
-                childEl.remove();
-              }
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
             }
-            return codeEl.innerText;
+          }
+          return codeEl.innerText;
         }
         const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
           text: getTextToCopy
@@ -902,7 +933,8 @@ W10=
               return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
           }
           // Inspect non-navigation links and adorn them if external
-         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
           for (var i=0; i<links.length; i++) {
             const link = links[i];
             if (!isInternal(link.href)) {
@@ -911,8 +943,69 @@ W10=
               if (link.dataset.originalHref !== undefined) {
                 link.href = link.dataset.originalHref;
               }
+              if (!link.classList.contains('no-external-icon')) {
+              }
             }
           }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
         function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
           const config = {
             allowHTML: true,
@@ -926,6 +1019,7 @@ W10=
             interactiveBorder: 10,
             theme: 'light-border',
             placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
           };
           if (contentFn) {
             config.content = contentFn;

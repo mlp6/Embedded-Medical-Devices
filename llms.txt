@@ -1,0 +1,61 @@
+# Embedded Medical Devices
+
+> Duke BME 554L - Fall 2026
+
+Course website for BME554L (Embedded Medical Devices) at Duke University. Students build embedded medical device firmware in C on the Nordic nRF52833DK with Zephyr RTOS (devicetree, GPIO and interrupts, timers, threads and kernel events, the State Machine Framework, ADC, PWM, serial buses and Bluetooth Low Energy) and document their work in technical reports.
+
+Each link is a Markdown copy of a course page. Learning Modules are lecture slides, shown as their notes version. Labs are the lab assignments. [llms-full.txt](https://mlp6.github.io/Embedded-Medical-Devices/llms-full.txt) has every page in one file.
+
+## Course Information
+
+- [Course Syllabus](https://mlp6.github.io/Embedded-Medical-Devices/course-syllabus.llms.md)
+- [BME Lab Policies](https://mlp6.github.io/Embedded-Medical-Devices/bme-lab-policies.llms.md)
+- [Software Installation & Tutorials](https://mlp6.github.io/Embedded-Medical-Devices/software-install-tutorials.llms.md)
+- [FAQ](https://mlp6.github.io/Embedded-Medical-Devices/faq.llms.md)
+
+## Learning Modules
+
+- [Introduction to Zephyr & Nordic SoCs](https://mlp6.github.io/Embedded-Medical-Devices/slides/zephyr-nrf52833dk-intro.llms.md)
+- [Event-Driven State Machines](https://mlp6.github.io/Embedded-Medical-Devices/slides/event-driven-state-machine.llms.md)
+- [Git Fundamentals](https://mlp6.github.io/Embedded-Medical-Devices/slides/git-fundamentals.llms.md)
+- [C Programming](https://mlp6.github.io/Embedded-Medical-Devices/slides/c-programming.llms.md)
+- [GPIO, ISR, and Callbacks](https://mlp6.github.io/Embedded-Medical-Devices/slides/zephyr-gpio-isr-callbacks.llms.md)
+- [Timers](https://mlp6.github.io/Embedded-Medical-Devices/slides/zephyr-timers.llms.md)
+- [Threads and Kernel Events](https://mlp6.github.io/Embedded-Medical-Devices/slides/zephyr-threads-events.llms.md)
+- [State Machine Framework (SMF)](https://mlp6.github.io/Embedded-Medical-Devices/slides/zephyr-smf.llms.md)
+- [Analog-to-Digital Conversion (ADC)](https://mlp6.github.io/Embedded-Medical-Devices/slides/zephyr-adc.llms.md)
+- [Pulse Width Modulation (PWM)](https://mlp6.github.io/Embedded-Medical-Devices/slides/zephyr-pwm.llms.md)
+- [Serial Communication (UART, I2C, SPI)](https://mlp6.github.io/Embedded-Medical-Devices/slides/zephyr-serial-communication.llms.md)
+- [Bluetooth Low Energy (BLE)](https://mlp6.github.io/Embedded-Medical-Devices/slides/zephyr-ble.llms.md)
+- [VBUS](https://mlp6.github.io/Embedded-Medical-Devices/slides/zephyr-vbus.llms.md)
+
+## Labs
+
+- [Event-Driven State Machine Lab](https://mlp6.github.io/Embedded-Medical-Devices/labs/event-driven-state-machine-lab.llms.md)
+- [State Diagram Git Lab](https://mlp6.github.io/Embedded-Medical-Devices/labs/state-diagram-git-lab.llms.md)
+- [C Programming Lab](https://mlp6.github.io/Embedded-Medical-Devices/labs/c-programming-lab.llms.md)
+- [GPIO, ISR, and Callbacks Lab](https://mlp6.github.io/Embedded-Medical-Devices/labs/zephyr-gpio-isr-callbacks-lab.llms.md)
+- [Timers Lab](https://mlp6.github.io/Embedded-Medical-Devices/labs/zephyr-timers-lab.llms.md)
+- [Threads and Kernel Events Lab](https://mlp6.github.io/Embedded-Medical-Devices/labs/zephyr-threads-events-lab.llms.md)
+- [State Machine Framework (SMF) Refactor Lab](https://mlp6.github.io/Embedded-Medical-Devices/labs/zephyr-smf-lab.llms.md)
+- [Analog-to-Digital Conversion (ADC) Lab](https://mlp6.github.io/Embedded-Medical-Devices/labs/zephyr-adc-lab.llms.md)
+- [Pulse Width Modulation (PWM) Lab](https://mlp6.github.io/Embedded-Medical-Devices/labs/zephyr-pwm-lab.llms.md)
+- [ECG, Temperature Sensor, and BLE Lab](https://mlp6.github.io/Embedded-Medical-Devices/labs/ecg-temp-ble-lab.llms.md)
+
+## Resources
+
+- [Git Version Control](https://mlp6.github.io/Embedded-Medical-Devices/resources/git.llms.md)
+- [Technical Report Guidelines](https://mlp6.github.io/Embedded-Medical-Devices/resources/technical_report.llms.md)
+- [State Diagrams](https://mlp6.github.io/Embedded-Medical-Devices/resources/state_diagram.llms.md)
+- [How to Generate ECG Waveforms](https://mlp6.github.io/Embedded-Medical-Devices/resources/how-to-generate-ecg-waveforms.llms.md)
+- [Zephyr: Debugging in VS Code](https://mlp6.github.io/Embedded-Medical-Devices/resources/debugging.llms.md)
+- [Teaching Assistant Expectations](https://mlp6.github.io/Embedded-Medical-Devices/resources/teaching_assistant_expectations.llms.md)
+- [nRF52833 Product Specifications](https://docs.nordicsemi.com/bundle/ps_nrf52833): external site
+- [Nordic Semiconductor Documentation](https://docs.nordicsemi.com/): external site
+- [3D Printable Enclosure for nRF52833 DK](https://github.com/mlp6/nRF-DK-enclosure): external site
+
+## Optional
+
+- [Embedded Medical Devices](https://mlp6.github.io/Embedded-Medical-Devices/index.llms.md)
+- [Timers and Atomic Operations Lab Grading Rubric](https://mlp6.github.io/Embedded-Medical-Devices/labs/timers-grading-rubric.llms.md)
+- [Timers Technical Report (ENTER NAME AND NET ID HERE)](https://mlp6.github.io/Embedded-Medical-Devices/labs/timers-lab-testing-notebook/timing_analysis.llms.md)
