@@ -45,4 +45,4 @@ jupyter notebook timing_analysis.ipynb
 - **Hardware focus:** Content assumes Nordic nRF52833DK, Zephyr RTOS, devicetree, and embedded C knowledge.
 - **The Jupyter notebook** in `labs/timers-lab-testing-notebook/` is a template showing students how to analyze lab data with NumPy, SciPy, Pandas, and Matplotlib.
 - **llms.txt:** `website: llms-txt: true` (Quarto ≥ 1.9) writes a `.llms.md` copy of each page; `scripts/build-llms-txt.py` runs after render and replaces Quarto's flat `llms.txt` with one that follows the sidebar, plus `llms-full.txt`. New pages show up there once they're added to the sidebar; anything not in the sidebar lands under `## Optional`.
-- **Task tracking:** Tasks related to this repo/course should go to Todoist under the **Duke** project, **BME554L** section (via the `td` CLI), not into `TODO.md`, unless explicitly asked to add them to `TODO.md`.
+- **Task tracking:** Tasks related to this repo/course should go to Todoist in the **Duke** project with the **BME554L** label (via the `td` CLI), not into `TODO.md`, unless explicitly asked to add them to `TODO.md`.

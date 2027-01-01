@@ -2,9 +2,9 @@
 
 ## Next
 
-- [ ] Send CTL folks Canvas API needs (due 2026-12-18)
+- [ ] Send CTL folks Canvas API needs (due 2027-01-04)
 
-## New Semester Tasks
+## New Semester Tasks (Spring 2027)
 
 - [ ] Update schedule & syllabus
 - [ ] Change late submission policy (tie to attendance)
@@ -18,7 +18,7 @@
 
 ## F27
 
-- [ ] Look into implementing `llms.txt` (https://llmstxt.org/) to help AI agents digest the course content
+- [x] Look into implementing `llms.txt` (https://llmstxt.org/) to help AI agents digest the course content
 - [ ] leverage Nordic MCP server (?) https://docs.nordicsemi.com/r/bundle/nordic-mcp/page/user_guide.html?tocId=l70NzOy9tXgzHxNo_xL_~A
 - [ ] add sequence diagram template to project repo
 - [ ] post `F26` specific project repo
@@ -29,6 +29,8 @@
 - [ ] add use of `i2c` and `shell` tools to sensors lecture
 - [ ] update hex unwrap function to accomodate different bit depths instead of hard-coded value
 - [ ] add jupyter notebook task to setup lab exercise
+- [ ] add debugging exercise to C programming lab (`labs/c-programming-lab.qmd`)
+- [ ] update BLE library links after migrating to GitHub (`slides/zephyr-ble.qmd`)
 
 
 ## Sophie & Amelia Hardware Emulation (Testing)
